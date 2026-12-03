@@ -2185,6 +2185,23 @@ html.bk-lock{overflow:hidden}
 @media (max-width:600px){ .bk{padding:22px 18px;border-radius:20px} .bk-f2{grid-template-columns:1fr} .bk-in{font-size:16px} .bk-pills button{height:38px;padding:0 12px;font-size:13.5px} .bk-it{grid-template-columns:48px minmax(0,1fr)} .bk-it strong{grid-column:2} }
 @media (prefers-reduced-motion:reduce){ .bk,.bk-ov,.bk-check{transition:none;animation:none} }
 </style>
+<style>
+/* v22: телефон — шапка закреплена всегда, телефоны на первом экране, одна кнопка «Каталог» (в шапке) */
+@media (max-width:760px){
+  .t59 .hdr{position:fixed;top:0;left:0;right:0;z-index:60}
+  .t59{padding-top:var(--hdr-h,146px)}
+  html{scroll-padding-top:calc(var(--hdr-h,146px) + 8px)}
+  .t59 .hero-in{display:flex;flex-direction:column;padding-top:12px}
+  .t59 .hero-in>.hv{order:-1;margin:0 auto 8px}
+  .t59 .hero-in>.hero-top{order:0}
+  .t59 .hero-in>.bento{order:1}
+  .t59 .hv .dp{margin:14px auto 6px}
+  .t59 .hv .s18{margin-top:18px}
+  .t59 .hv .s18-cap{margin-top:28px}
+  .t59 .hv .d3-cap{margin-top:8px}
+  .t59 .hc10-p{display:none!important}
+}
+</style>
 </head>
 <body>
 <div class="bg59" aria-hidden="true"><div class="bg59-grid"></div><div class="hero-orb o1"></div><div class="hero-orb o2"></div><div class="hero-orb o3"></div><div class="bg59-spot"></div></div>
@@ -4518,6 +4535,131 @@ window.T59_DHD="data:image/webp;base64,UklGRngVAgBXRUJQVlA4WAoAAAAQAAAArwQASwMAQ
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && ov.classList.contains('open')){ e.stopPropagation(); close(); } }, true);
 })();
 
+</script>
+<script>
+/* v22: высота закреплённой шапки на телефоне — чтобы контент не уезжал под неё */
+(function(){
+  var ro=null, cur=null;
+  function set(h){ document.documentElement.style.setProperty('--hdr-h', Math.round(h) + 'px'); }
+  function bind(){
+    var h=document.querySelector('.t59 .hdr'); if(!h || h===cur) return; cur=h; set(h.offsetHeight);
+    if(window.ResizeObserver){ if(ro) ro.disconnect(); ro=new ResizeObserver(function(){ set(cur.offsetHeight); }); ro.observe(h); }
+  }
+  bind(); addEventListener('resize', function(){ if(cur) set(cur.offsetHeight); });
+  var root=document.getElementById('root'); if(root) new MutationObserver(bind).observe(root,{childList:true,subtree:true});
+})();
+</script>
+<script>
+/* v23: карточка товара — после выбора цвета, памяти или SIM окно остаётся на том же месте
+   (в Safari на iPhone карточка после перерисовки прыгала к фото). Кнопка, на которую нажали,
+   остаётся под пальцем: сдвиг считается по её положению на экране, а не по числу прокрутки. */
+(function(){
+  var KEYS = ['data-pc', 'data-pmm', 'data-psim'], until = 0;
+  function scroller(el){
+    for (var n = el && el.parentElement; n && n !== document.body; n = n.parentElement){
+      var oy = getComputedStyle(n).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight + 1) return n;
+    }
+    return null;
+  }
+  document.addEventListener('touchstart', function(){ until = 0; }, { passive: true, capture: true });
+  document.addEventListener('wheel', function(){ until = 0; }, { passive: true, capture: true });
+  document.addEventListener('click', function(e){
+    var t = e.target; if (!t || !t.closest) return;
+    var box = t.closest('.ov .pm'); if (!box) return;
+    var key = null, btn = null;
+    for (var i = 0; i < KEYS.length && !btn; i++){ btn = t.closest('[' + KEYS[i] + ']'); if (btn) key = KEYS[i]; }
+    if (!btn) return;
+    var sel = '[' + key + '="' + btn.getAttribute(key) + '"]', top0 = btn.getBoundingClientRect().top;
+    var sc0 = scroller(btn), st0 = sc0 ? sc0.scrollTop : 0;
+    until = Date.now() + 1200;
+    function fix(){
+      if (Date.now() > until) return;
+      var nb = box.querySelector(sel); if (!nb) return;
+      var sc = scroller(nb) || sc0; if (!sc) return;
+      if (sc !== sc0 && sc0) sc0.scrollTop = st0;
+      var d = nb.getBoundingClientRect().top - top0;
+      if (Math.abs(d) > 1) sc.scrollTop += d;
+    }
+    setTimeout(function(){
+      fix();
+      requestAnimationFrame(function(){ fix(); requestAnimationFrame(fix); });
+      [60, 150, 300, 600, 1000].forEach(function(ms){ setTimeout(fix, ms); });
+      [].forEach.call(box.querySelectorAll('img'), function(im){ if (!im.complete) im.addEventListener('load', fix, { once: true }); });
+    }, 0);
+  }, true);
+  var st = document.createElement('style'); st.textContent = '.ov .pm,.ov .pm .pm-b{overflow-anchor:none}'; document.head.appendChild(st);
+})();
+</script>
+<script>
+/* v24: карточка товара на телефоне — фото листаются свайпом, цвета стоят прямо под фото */
+(function(){
+  /* ---------- цвета под фото ---------- */
+  var css = document.createElement('style');
+  css.textContent =
+    '.pm-qc{display:none}' +
+    '@media (max-width:760px){' +
+      '.pm-qc{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px 0 4px;position:relative;z-index:2}' +
+      '.pm-qc .pm-h{font-size:13px;font-weight:500;color:#9DA1A8}.pm-qc .pm-h b{color:#F4F4F2;font-weight:600}' +
+      '.pm-qc .pm-sw{justify-content:center}' +
+      '.pm-b .pm-opt.qc-src{display:none}' +
+      '.ov .pm .pm-gph{touch-action:pan-y}' +
+    '}' +
+    'html.lt .pm-qc .pm-h b{color:#0B0B0B}' +
+    '.pm-gimg.sw-drag{transition:none!important}.pm-gimg.sw-back{transition:transform .25s cubic-bezier(.2,.8,.2,1)!important}';
+  document.head.appendChild(css);
+
+  function inject(pm){
+    var vis = pm.querySelector('.pm-vis'), sw = pm.querySelector('.pm-b .pm-sw');
+    if (!vis || !sw || vis.querySelector('.pm-qc')) return;
+    var src = sw.closest('.pm-opt'); if (src) src.classList.add('qc-src');
+    var on = sw.querySelector('button.on'), name = on ? (on.getAttribute('aria-label') || '') : '';
+    var qc = document.createElement('div'); qc.className = 'pm-qc';
+    var h = document.createElement('div'); h.className = 'pm-h'; h.textContent = 'Цвет: ';
+    var b = document.createElement('b'); b.textContent = name; h.appendChild(b);
+    qc.appendChild(h); qc.appendChild(sw.cloneNode(true));
+    vis.appendChild(qc);
+  }
+  function hook(){
+    [].forEach.call(document.querySelectorAll('.ov .pm'), function(pm){
+      if (pm._qc) return; pm._qc = 1;
+      new MutationObserver(function(){ inject(pm); }).observe(pm, { childList: true });
+      inject(pm);
+    });
+  }
+  hook(); document.addEventListener('click', hook, true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook);
+
+  /* ---------- свайп по фото ---------- */
+  var x0 = 0, y0 = 0, host = null, img = null, mode = 0; /* 0 — ещё не ясно, 1 — листаем, -1 — прокрутка */
+  function lastImg(h){ var a = h.querySelectorAll('.pm-gimg, .p18-img'); return a[a.length - 1] || null; }
+  document.addEventListener('touchstart', function(e){
+    var t = e.target; host = null;
+    if (!t.closest || e.touches.length !== 1 || t.closest('button')) return;
+    var g = t.closest('.ov.open .pm-gph, .ov.open .p18-ph'); if (!g) return;
+    host = g.closest('.pm-vis, .p18-stage') || g;
+    if (!host.querySelector('.ga-btn')){ host = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; mode = 0; img = lastImg(g);
+  }, { passive: true, capture: true });
+  document.addEventListener('touchmove', function(e){
+    if (!host) return;
+    var dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
+    if (!mode){ if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) mode = 1; else if (Math.abs(dy) > 8) mode = -1; }
+    if (mode === 1){ if (e.cancelable) e.preventDefault();
+      if (img){ img.classList.add('sw-drag'); img.classList.remove('sw-back'); img.style.transform = 'translateX(' + Math.round(dx * .35) + 'px)'; } }
+  }, { passive: false, capture: true });
+  function end(e){
+    if (!host) return;
+    var h = host; host = null;
+    var dx = (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : x0) - x0;
+    if (img){ var im = img; im.classList.remove('sw-drag'); im.classList.add('sw-back'); im.style.transform = '';
+      setTimeout(function(){ im.classList.remove('sw-back'); }, 300); }
+    if (mode === 1 && Math.abs(dx) > 40){ var b = h.querySelector('.ga-' + (dx < 0 ? 'next' : 'prev')); if (b) b.click(); }
+    mode = 0; img = null;
+  }
+  document.addEventListener('touchend', end, { capture: true });
+  document.addEventListener('touchcancel', end, { capture: true });
+})();
 </script>
 </body>
 </html>
