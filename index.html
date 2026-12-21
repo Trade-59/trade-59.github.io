@@ -4953,5 +4953,128 @@ document.addEventListener('click', function(e){
   lay();
 })();
 </script>
+<style>
+/* v34: «Заказать» на карточках каталога — красная */
+.t59 .pc-act .btn,.t59 .pc-act .btn.btn-s{background:linear-gradient(180deg,#E8230F,#C51100)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 8px 18px -10px rgba(212,19,0,.9)}
+.t59 .pc-act .btn:hover{background:linear-gradient(180deg,#FF3B24,#D41300)!important;color:#fff!important}
+.t59 .pc-act .btn span,.t59 .pc-act .btn::before{color:#fff!important}
+
+/* v34: ремонт — компактнее: без лишней строки шагов, плитки устройств в две строки по горизонтали */
+.r5s .r5-how{display:none!important}
+.r5s .r5-hd{margin-bottom:0}
+.r5s .r7{margin-top:24px}
+.r5s .r7-main{display:flex;flex-direction:column;gap:12px}
+@media (min-width:761px){
+  .r5s .r7-t{flex-direction:row!important;justify-content:flex-start!important;text-align:left;gap:12px!important;min-height:64px!important;padding:10px 14px!important}
+  .r5s .r7-t .r5-ic{width:40px;height:40px;flex:0 0 auto}
+  .r5s .r7-t span:last-child{font-size:13px;line-height:1.25}
+}
+.r5s .o5-sum{padding:22px 22px 20px}
+.r5s .o5-sum .r{padding:10px 0}
+.r5s .o5-perks{margin-top:14px;padding-top:12px;gap:6px;font-size:12.5px}
+
+/* v34: трейд-ин по шагам — открыт один шаг, готовые свёрнуты в строку с выбором */
+.ti-wiz .ti-card{transition:border-color .25s}
+.ti-wiz .ti-card .ti-h{cursor:default}
+.ti-wiz .ti-card.ti-c-off .ti-h{cursor:pointer;margin-bottom:0!important}
+.ti-wiz .ti-card.ti-c-off>*:not(.ti-h){display:none!important}
+.ti-wiz .ti-card.ti-c-off{padding-top:16px!important;padding-bottom:16px!important}
+.ti-wiz .ti-card.ti-c-off:hover{border-color:rgba(255,255,255,.22)}
+.ti-wiz .ti-card.ti-c-done .ti-h i{background:#1f2a24!important;color:#3ECF8E!important;font-size:0}
+.ti-wiz .ti-card.ti-c-done .ti-h i::before{content:"✓";font-size:13px}
+.ti-wiz .ti-card.ti-c-todo{opacity:.55}
+.ti-wiz .ti-h .ti-pick{margin-left:auto;font-size:13px;font-weight:500;color:#C9CBD0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.ti-wiz .ti-h .ti-ed{font-size:12px;color:#FF3B24;margin-left:12px;white-space:nowrap}
+.ti-wiz .ti-card:not(.ti-c-off) .ti-pick,.ti-wiz .ti-card:not(.ti-c-done) .ti-ed{display:none}
+.ti-wiz .ti-c-todo .ti-pick{display:none}
+.ti-next{display:flex;justify-content:flex-end;margin-top:18px}
+.ti-next button{height:44px;padding:0 20px;border-radius:12px;border:0;background:#F4F4F2;color:#0B0B0B;font:600 14px/1 inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.ti-next button:hover{background:#fff}
+.ti-wiz .ti-steps{display:flex;flex-direction:column;gap:12px}
+@media (max-width:760px){ .ti-wiz .ti-h .ti-pick{max-width:45%} }
+</style>
+<script>
+/* v34: трейд-ин по шагам. Выбор последнего параметра шага сразу открывает следующий шаг;
+   в «Состоянии» есть необязательные пункты, поэтому там кнопка «Далее». Готовые шаги свёрнуты, по клику открываются снова. */
+(function(){
+  function start(){
+    var ti = document.querySelector('.ti'); if (!ti || ti.classList.contains('ti-wiz')) return !!ti;
+    var cards = [].slice.call(ti.querySelectorAll('.ti-steps > .ti-card')); if (cards.length < 4) return false;
+    ti.classList.add('ti-wiz');
+    var cur = 0, done = [false, false, false, false];
+    cards.forEach(function(c, i){
+      var h = c.querySelector('.ti-h');
+      var pk = document.createElement('span'); pk.className = 'ti-pick'; h.appendChild(pk);
+      var ed = document.createElement('span'); ed.className = 'ti-ed'; ed.textContent = 'Изменить'; h.appendChild(ed);
+      if (i < 3){ var nx = document.createElement('div'); nx.className = 'ti-next'; nx.innerHTML = '<button type="button" data-ti-next>Далее<span aria-hidden="true">→</span></button>'; c.appendChild(nx); }
+      h.addEventListener('click', function(){ if (i !== cur && (done[i] || (i > 0 && done[i - 1]) || i === 0)) go(i, true); });
+    });
+    function txt(c){
+      var on = [].slice.call(c.querySelectorAll('.ti-pills button.on')).map(function(b){ return b.textContent.trim(); });
+      var oth = c.querySelector('[data-f="other"]'); if (oth && oth.value.trim()) on.push(oth.value.trim());
+      return on.join(' · ');
+    }
+    function paint(){
+      cards.forEach(function(c, i){
+        c.classList.toggle('ti-c-off', i !== cur);
+        c.classList.toggle('ti-c-done', i !== cur && done[i]);
+        c.classList.toggle('ti-c-todo', i !== cur && !done[i]);
+        c.querySelector('.ti-pick').textContent = txt(c);
+      });
+    }
+    function go(i, scroll){
+      cur = i; paint();
+      if (scroll !== false){ var c = cards[i], r = c.getBoundingClientRect(), top = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h')) || 110) + 10;
+        if (r.top < top || r.top > innerHeight * .6) scrollBy({ top: r.top - top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+      if (i === 3){ var n = cards[3].querySelector('[data-f="name"]'); if (n && !n.value) setTimeout(function(){ n.focus({ preventScroll: true }); }, 350); }
+    }
+    function next(){ done[cur] = true; if (cur < 3) go(cur + 1); else paint(); }
+    /* последний обязательный выбор в шаге — переход дальше (после того как основной обработчик перерисовал шаг) */
+    ti.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b || !ti.contains(b)) return;
+      if (b.hasAttribute('data-ti-next')){ next(); return; }
+      var c = b.closest('.ti-card'), i = cards.indexOf(c); if (i < 0) return;
+      /* была ли нажата кнопка из последней группы выбора в шаге «Что хотите получить» */
+      var grp = b.closest('.ti-pills'), wl = i === 2 ? c.querySelectorAll('[data-p="want"] .ti-pills') : [], isLast = i === 2 && grp === wl[wl.length - 1];
+      setTimeout(function(){
+        if ((i === 0 && b.hasAttribute('data-mem')) || isLast) next();
+        else paint();
+      }, 0);
+    }, true); /* до основного обработчика: он перерисовывает шаг, и нажатая кнопка пропадает из разметки */
+    ti.addEventListener('input', function(){ cards[cur].querySelector('.ti-pick').textContent = txt(cards[cur]); });
+    paint();
+    return true;
+  }
+  if (!start()){ var n = 0, t = setInterval(function(){ if (start() || ++n > 40) clearInterval(t); }, 250); }
+})();
+</script>
+<style>
+/* v34: ремонт — пока устройство не выбрано, под плитками короткая памятка, чтобы не было пустого места */
+.ti-wiz .ti-c-off .ti-h small{display:none!important}
+.r7-info{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+.r7-info h3{margin:0;font-size:16px;font-weight:600;color:#fff}
+.r7-info ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.r7-info li{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);font-size:13px;line-height:1.35;color:#C9CBD0}
+.r7-info li i{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(255,59,36,.16);color:#FF6A4D;font-style:normal;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.r7-info li b{display:block;color:#fff;font-weight:600;margin-bottom:2px}
+.r7-info p{margin:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:#9DA1A8}
+.r7-info p span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#FF3B24;margin-right:8px;vertical-align:1px}
+.r7-info a{color:#F4F4F2}
+.r7-main .r7-step ~ .r7-step ~ .r7-info{display:none}
+.r5s .r7:not(:has(.r7-step ~ .r7-step)) .o5-perks{display:none}
+@media (max-width:760px){ .r7-info ol{grid-template-columns:1fr} }
+</style>
+<script>
+(function(){
+  var info = document.createElement('div'); info.className = 'r7-info';
+  info.innerHTML = '<h3>Как проходит ремонт</h3><ol>' +
+    '<li><i>1</i><span><b>Устройство и модель</b>Выберите выше, что ремонтируем</span></li>' +
+    '<li><i>2</i><span><b>Что случилось</b>Отметьте проблему или опишите своими словами</span></li>' +
+    '<li><i>3</i><span><b>Мастер перезвонит</b>Стоимость назовём до начала ремонта</span></li></ol>' +
+    '<p><span>Приём ежедневно 10:00–22:00, ул. Революции, 22</span><span>Можно сдать в <a href="#tradein">трейд-ин</a> вместо ремонта</span></p>';
+  function mount(){ var m = document.querySelector('#repair .r7-main'); if (m && info.parentNode !== m || (m && m.lastElementChild !== info)) m.appendChild(info); }
+  mount(); var root = document.getElementById('root'); if (root) new MutationObserver(mount).observe(root, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
