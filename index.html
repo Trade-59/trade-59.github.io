@@ -4864,7 +4864,7 @@ document.addEventListener('click', function(e){
       setTimeout(function(){ if (b) b.click(); else { var c = document.getElementById('catalog'); c && c.scrollIntoView({ block: 'start' }); } }, 40); }
   });
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && ov.classList.contains('open') && !document.querySelector('.ov.open:not(.pm-page)')) back(null);
+    if (e.key === 'Escape' && ov.classList.contains('open') && !document.querySelector('.ov.open:not(.pm-page), .bk-ov.open')) back(null);
   }, true); /* до общего обработчика Escape: если поверх открыта корзина — закрывается только она */
 
   /* переход по разделам сайта, пока открыта страница товара: страницу закрываем, раздел открываем */
@@ -4877,6 +4877,80 @@ document.addEventListener('click', function(e){
   /* вход на сайт по ссылке на товар */
   var id0 = hashId();
   if (id0 && window.T59_openPmId){ fromPop = true; if (!window.T59_openPmId(id0)) fromPop = false; }
+})();
+</script>
+<style>
+/* v33: страница товара (компьютер) — порядок: название и цена, выбор (цвет, память, SIM) одним блоком,
+   кнопки покупки в один ряд, преимущества, затем характеристики. */
+@media (min-width:761px){
+  .ov.pm-page .pm .pm-b.pg-lay{gap:18px!important}
+  .pg-head{display:flex;flex-direction:column;gap:10px}
+  .pg-head .pm-p{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-top:4px}
+  .ov.pm-page .pm .pg-head .pm-p .num{font-size:36px!important;font-weight:700;letter-spacing:-.03em}
+  .pg-head .pm-p small{margin-top:0!important;font-size:13px}
+  .pg-cfg{display:flex;flex-direction:column;gap:18px;padding:20px 22px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.07)}
+  .pg-cfg .pm-opt{margin:0}
+  .pg-cfg .pm-opt + .pm-opt{padding-top:16px;border-top:1px solid rgba(255,255,255,.07)}
+  .pg-cfg .pm-h{margin-bottom:10px}
+  .pg-cfg .sim7{margin:0}
+  .pg-act{display:flex;flex-direction:column;gap:10px}
+  .pg-act .pm-row{display:grid!important;grid-template-columns:auto minmax(0,1.25fr) minmax(0,1fr);gap:10px;margin:0!important;align-items:stretch}
+  .pg-act .pm-row .ob,.pg-act .pm-row .qty{height:54px;width:100%;margin:0}
+  .pg-act .pm-row .qty{width:auto}
+  .pg-act .pm-row .ob{white-space:nowrap;padding-left:12px!important;padding-right:12px!important}
+  .pg-act .pg-book{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:auto!important;padding:6px 0!important;border:0!important;background:none!important;box-shadow:none!important;color:#C9CBD0;font-size:14px;font-weight:500;cursor:pointer;align-self:flex-start}
+  .pg-act .pg-book:hover{color:#FF3B24}
+  .ov.pm-page .pm .pg-perks{display:flex!important;flex-wrap:wrap;gap:8px;font-size:13px;color:#C9CBD0}
+  .pg-perks span{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 9px;border-radius:999px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);line-height:1.2;white-space:nowrap}
+  .pg-perks span::before{content:""!important;flex:0 0 auto;width:16px!important;height:16px!important;margin:0!important;border-radius:50%;background:rgba(62,207,142,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.2 4.7-4.8' fill='none' stroke='%233ECF8E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat!important}
+  .pg-spec{display:flex;flex-direction:column;gap:0;margin-top:6px;border-radius:20px;border:1px solid rgba(255,255,255,.08);overflow:hidden}
+  .pg-spec h3{margin:0;padding:16px 20px 0;font-size:16px;font-weight:600;color:#F4F4F2;letter-spacing:-.01em}
+  .ov.pm-page .pm .pg-spec .k7-key{gap:0!important;padding:8px 0 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .ov.pm-page .pm .pg-spec .k7-key>div{padding:6px 20px!important;background:none!important;border:0!important;border-radius:0!important}
+  .ov.pm-page .pm .pg-spec .k7-key>div + div{border-left:1px solid rgba(255,255,255,.08)!important}
+  .ov.pm-page .pm .pg-spec .sp7{border:0!important;border-radius:0!important;background:none!important}
+  .ov.pm-page .pm .pg-spec .sp7 summary{padding:14px 20px!important;font-weight:500;color:#C9CBD0}
+  .ov.pm-page .pm .pg-spec .sp7 .pm-spec{padding:0 20px 18px}
+}
+</style>
+<script>
+/* v33: перекладывает готовую разметку карточки после каждой перерисовки (только страница товара на компьютере) */
+(function(){
+  var ov = document.querySelector('.ov.pm-page'); if (!ov) return;
+  var pm = ov.querySelector('.pm');
+  var mq = matchMedia('(min-width:761px)');
+  function el(tag, cls){ var e = document.createElement(tag); e.className = cls; return e; }
+  function lay(){
+    if (!mq.matches) return;
+    var b = pm.querySelector('.pm-b'); if (!b || b.classList.contains('pg-lay')) return;
+    var title = b.querySelector('.pm-n'), price = b.querySelector('.pm-p'), buy = b.querySelector('.pm-buy');
+    if (!title || !price || !buy) return;
+    var titleBox = title.parentNode, sim = b.querySelector('.sim7'), simTxt = titleBox.querySelector('.pm-c');
+    var key = b.querySelector('.k7-key'), spec = b.querySelector('.sp7'), perks = b.querySelector('.pm-perks');
+    var row = b.querySelector('.pm-row'), row2 = b.querySelector('.pm-row2');
+    var buyNow = b.querySelector('[data-pm-buy]'), book = b.querySelector('[data-pm-book]');
+
+    var head = el('div', 'pg-head'); head.appendChild(title); if (simTxt) head.appendChild(simTxt); head.appendChild(price);
+    var cfg = el('div', 'pg-cfg');
+    [].forEach.call(buy.querySelectorAll('.pm-opt'), function(o){ cfg.appendChild(o); });
+    if (sim){
+      var on = sim.querySelector('.on'), o = el('div', 'pm-opt pg-sim');
+      o.innerHTML = '<div class="pm-h">SIM-карта: <b></b></div>'; o.querySelector('b').textContent = on ? on.textContent : '';
+      o.appendChild(sim); cfg.appendChild(o);
+    }
+    var act = el('div', 'pg-act');
+    if (row){ if (buyNow) row.appendChild(buyNow); act.appendChild(row); }
+    if (book){ book.classList.add('pg-book'); act.appendChild(book); }
+    if (perks) perks.classList.add('pg-perks');
+    var sp = el('div', 'pg-spec'); sp.innerHTML = '<h3>Характеристики</h3>';
+    if (key) sp.appendChild(key); if (spec) sp.appendChild(spec);
+
+    while (b.firstChild) b.removeChild(b.firstChild);
+    [head, cfg.children.length ? cfg : null, act, perks, sp.children.length > 1 ? sp : null].forEach(function(n){ if (n) b.appendChild(n); });
+    b.classList.add('pg-lay');
+  }
+  new MutationObserver(lay).observe(pm, { childList: true });
+  lay();
 })();
 </script>
 </body>
