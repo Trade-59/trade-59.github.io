@@ -3337,7 +3337,8 @@ render();
   /* ---------- overlays ---------- */
   var lastFocus=null, openOv=null;
   function openOverlay(ov){
-    if(openOv && openOv!==ov) closeOverlay(openOv,true);
+    /* страница товара (pm-page) не закрывается, когда поверх открывают корзину или бронь */
+    if(openOv && openOv!==ov && !openOv.classList.contains('pm-page')) closeOverlay(openOv,true);
     lastFocus=document.activeElement; openOv=ov;
     ov.classList.add('open'); document.body.classList.add('lock');
     setTimeout(function(){ var f=ov.querySelector('[data-close]'); f&&f.focus(); },60);
@@ -3345,12 +3346,12 @@ render();
   function closeOverlay(ov,keep){
     ov=ov||openOv; if(!ov) return;
     ov.classList.remove('open'); openOv=null;
-    if(!keep){ document.body.classList.remove('lock'); if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+    if(!keep){ if(ov.classList.contains('pm-page') || !document.querySelector('.ov.pm-page.open')) document.body.classList.remove('lock'); if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
   }
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && openOv) closeOverlay(); });
 
   /* ---------- product modal ---------- */
-  var pmOv=document.createElement('div'); pmOv.className='ov'; pmOv.innerHTML='<div class="pm" role="dialog" aria-modal="true" aria-labelledby="pmN"></div>';
+  var pmOv=document.createElement('div'); pmOv.className='ov pm-page'; pmOv.innerHTML='<div class="pm" role="region" aria-labelledby="pmN"></div>';
   document.body.appendChild(pmOv);
   var pm=pmOv.firstChild, pmData=null, pmQ=1;
   function D7(name){ try { return ITEMS.filter(function(i){ return i.name===name; })[0]||null; } catch(e){ return null; } }
@@ -3422,7 +3423,7 @@ render();
     pmData={name:it.name,cfg:it.cfg,brand:it.brand,price:it.price,k:'phone'}; pmQ=1; pmSel={c:0,m:0,s:0,open:false,v:''}; renderPm._p=null; renderPm(); openOverlay(pmOv); return true; };
   pmOv.addEventListener('toggle', function(e){ if(e.target.classList && e.target.classList.contains('sp7')) pmSel.open=e.target.open; }, true);
   pmOv.addEventListener('click', function(e){
-    if(e.target===pmOv || e.target.closest('[data-close]')) return closeOverlay(pmOv);
+    if(e.target.closest('[data-close]')) return closeOverlay(pmOv);
     var q=e.target.closest('[data-q]');
     if(q){ pmQ=Math.max(1,Math.min(9,pmQ+(+q.getAttribute('data-q')))); pm.querySelector('.qty span').textContent=pmQ; return; }
     var pc=e.target.closest('[data-pc]'); if(pc){ pmSel.c=+pc.getAttribute('data-pc'); pmSel.anim=true; renderPm(); return; }
@@ -4743,6 +4744,357 @@ document.addEventListener('click', function(e){
   }
   vis.style.setProperty('--pmg-dx', dx + 'px');
 }, true);
+</script>
+<style>
+/* v32: товар открывается отдельной страницей (а не всплывающим окном) — на телефоне и на компьютере.
+   Шапка сайта остаётся сверху, у страницы свой адрес #/p/<id>, кнопка «Назад» браузера возвращает в каталог. */
+.ov.pm-page{top:var(--pg-top,0px);z-index:19;display:block;padding:0!important;overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;background:#0A0B0C;backdrop-filter:none;-webkit-backdrop-filter:none;transition:opacity .25s ease,visibility 0s .25s}
+.ov.pm-page.open{transition:opacity .25s ease}
+.ov.pm-page .pm{position:relative;width:min(1200px,calc(100% - 80px))!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0 auto 72px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;gap:48px;align-items:start;background:transparent!important;border-radius:0!important;box-shadow:none!important;transform:none!important;opacity:1}
+.ov.pm-page .pm .pm-x{display:none!important}
+.ov.pm-page .pm .pm-vis{position:sticky;top:16px;height:min(680px,calc(100vh - var(--pg-top,0px) - 120px))!important;min-height:480px!important;border-radius:28px;border:1px solid rgba(255,255,255,.08)}
+.ov.pm-page .pm .pm-b{overflow:visible!important;padding:8px 0 0!important}
+.ov.pm-page .pm .pm-n{font-size:40px;padding-right:0}
+.pg-bar{width:min(1200px,calc(100% - 80px));margin:0 auto;padding:20px 0 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+.pg-back{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px 0 12px;border-radius:19px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#F4F4F2;font:500 14px/1 inherit;font-family:inherit;cursor:pointer;transition:background .2s,border-color .2s}
+.pg-back:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28)}
+.pg-back svg{transition:transform .25s}
+.pg-back:hover svg{transform:translateX(-3px)}
+.pg-crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px;color:#9DA1A8;min-width:0}
+.pg-crumbs a,.pg-crumbs button{color:#C9CBD0;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.pg-crumbs a:hover,.pg-crumbs button:hover{color:#FF3B24}
+.pg-crumbs i{font-style:normal;color:#5E626A}
+.pg-crumbs span{color:#F4F4F2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
+/* широкая карточка iPhone Duo */
+.ov.pm-page .pm.pm-wide{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important}
+@media (min-width:761px){
+  .ov.pm-page .pm.pm-wide .pm-vis[data-id="ipduo"] .pm-gph{height:calc(100% - 210px)!important}
+  .ov.pm-page .pm.pm-wide .pm-b{padding:8px 0 0!important;gap:14px!important}
+  .ov.pm-page .pm.pm-wide .pm-n{font-size:36px!important}
+  .ov.pm-page .pm.pm-wide .pm-gph::after{bottom:2px!important}
+}
+@media (max-width:1000px) and (min-width:761px){
+  .ov.pm-page .pm,.ov.pm-page .pm.pm-wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:28px;width:calc(100% - 48px)!important}
+  .pg-bar{width:calc(100% - 48px)}
+}
+@media (max-width:760px){
+  .ov.pm-page:not(.cd-ov){padding:0!important}
+  .ov.pm-page .pm,.ov.pm-page .pm.pm-wide{width:100%!important;grid-template-columns:minmax(0,1fr)!important;gap:0;margin-bottom:40px}
+  .ov.pm-page .pm .pm-vis{position:relative;top:0;height:auto!important;min-height:0!important;border-radius:0;border:0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .ov.pm-page .pm .pm-b{padding:20px 16px 0!important}
+  .ov.pm-page .pm .pm-n{font-size:26px}
+  .pg-bar{width:100%;padding:10px 16px;gap:10px}
+  .pg-back{height:34px;padding:0 12px 0 8px;font-size:13px}
+  .pg-crumbs{font-size:12px}
+  .pg-crumbs .pg-c-cat,.pg-crumbs .pg-c-cat+i{display:none}
+}
+</style>
+<script>
+/* v32: страница товара. Окно товара (.ov.pm-page) показывается как страница под шапкой сайта:
+   свой адрес #/p/<id> (можно отправить ссылкой), «Назад» в браузере и на странице возвращает к каталогу,
+   переход по разделам из шапки закрывает страницу. */
+(function(){
+  var ov = document.querySelector('.ov.pm-page'); if (!ov) return;
+  var pm = ov.querySelector('.pm');
+  var hdr = document.querySelector('.t59 .hdr');
+  function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+  var items = []; try { items = ITEMS; } catch(e){}
+  var types = []; try { types = TYPES; } catch(e){}
+  function byName(n){ for (var i = 0; i < items.length; i++) if (items[i].name === n) return items[i]; return null; }
+  function typeLabel(id){ for (var i = 0; i < types.length; i++) if (types[i].id === id) return types[i].label; return ''; }
+
+  var bar = document.createElement('div'); bar.className = 'pg-bar';
+  bar.innerHTML = '<button type="button" class="pg-back" data-pg-back><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Назад</button><nav class="pg-crumbs" aria-label="Вы здесь"></nav>';
+  ov.insertBefore(bar, pm);
+  var crumbs = bar.querySelector('.pg-crumbs');
+
+  var cur = null;          /* товар на странице */
+  var fromPop = false;
+
+  function setTop(){ var b = hdr ? Math.max(0, Math.round(hdr.getBoundingClientRect().bottom)) : 0; document.documentElement.style.setProperty('--pg-top', b + 'px'); }
+  addEventListener('resize', function(){ if (ov.classList.contains('open')) setTop(); });
+
+  function hashFor(it){ return '#/p/' + it.id; }
+  function hashId(){ var m = location.hash.match(/^#\/p\/([\w-]+)/); return m ? m[1] : null; }
+
+  function onShow(){
+    var n = pm.querySelector('#pmN'), it = n ? byName(n.textContent) : null;
+    if (it === cur && it) return;
+    var switching = cur !== null; cur = it;
+    var cat = it ? typeLabel(it.cat) : '';
+    crumbs.innerHTML = '<a href="#top" data-pg-to="top">Главная</a><i>/</i><a href="#catalog" data-pg-to="catalog">Каталог</a>' +
+      (cat ? '<i class="pg-c-cat">/</i><button type="button" class="pg-c-cat" data-pg-ty="' + esc(it.cat) + '">' + esc(cat) + '</button>' : '') +
+      '<i>/</i><span>' + esc(n ? n.textContent : '') + '</span>';
+    document.title = (n ? n.textContent + ' — ' : '') + 'Trade59';
+    setTop(); ov.scrollTop = 0;
+    /* с сайта на товар — новая запись истории; с товара на товар — замена, чтобы «Назад» вёл на сайт */
+    if (it && !fromPop && location.hash !== hashFor(it)){
+      if (switching && history.state && history.state.t59p) history.replaceState({ t59p: it.id }, '', hashFor(it));
+      else history.pushState({ t59p: it.id }, '', hashFor(it));
+    }
+    fromPop = false;
+  }
+  var baseTitle = document.title;
+  function onHide(){ cur = null; document.title = baseTitle; }
+
+  /* открытие и закрытие окна товара — по классу open; смена товара на открытой странице — по содержимому */
+  new MutationObserver(function(){
+    if (ov.classList.contains('open')) onShow(); else if (cur !== null || document.title !== baseTitle) onHide();
+  }).observe(ov, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(function(){ if (ov.classList.contains('open')) onShow(); }).observe(pm, { childList: true });
+
+  function hide(){ if (ov.classList.contains('open') && window.T59) window.T59.closeOverlay(ov); }
+  /* «Назад»: если страницу открыли с сайта — шаг назад в истории, если по ссылке — просто в каталог */
+  function back(to){
+    if (history.state && history.state.t59p) history.back();
+    else { history.replaceState(null, '', location.pathname + location.search); hide(); }
+    if (to){ setTimeout(function(){ var el = document.getElementById(to); if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 30); }
+  }
+  addEventListener('popstate', function(){
+    var id = hashId();
+    if (id && window.T59_openPmId){ fromPop = true; if (!window.T59_openPmId(id)) fromPop = false; return; }
+    hide();
+  });
+
+  bar.addEventListener('click', function(e){
+    if (e.target.closest('[data-pg-back]')){ back(null); return; }
+    var to = e.target.closest('[data-pg-to]'); if (to){ e.preventDefault(); back(to.getAttribute('data-pg-to')); return; }
+    var ty = e.target.closest('[data-pg-ty]');
+    if (ty){ back(null); var b = document.querySelector('.hs-slot [data-ty="' + ty.getAttribute('data-pg-ty') + '"]');
+      setTimeout(function(){ if (b) b.click(); else { var c = document.getElementById('catalog'); c && c.scrollIntoView({ block: 'start' }); } }, 40); }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && ov.classList.contains('open') && !document.querySelector('.ov.open:not(.pm-page), .bk-ov.open')) back(null);
+  }, true); /* до общего обработчика Escape: если поверх открыта корзина — закрывается только она */
+
+  /* переход по разделам сайта, пока открыта страница товара: страницу закрываем, раздел открываем */
+  document.addEventListener('click', function(e){
+    if (!ov.classList.contains('open') || ov.contains(e.target)) return;
+    var t = e.target.closest && e.target.closest('a[href^="#"]:not([href^="#/"]), [data-ty], .hs-r:not(.hs-item), [data-to-cat]');
+    if (t) hide();
+  }, true);
+
+  /* вход на сайт по ссылке на товар */
+  var id0 = hashId();
+  if (id0 && window.T59_openPmId){ fromPop = true; if (!window.T59_openPmId(id0)) fromPop = false; }
+})();
+</script>
+<style>
+/* v33: страница товара (компьютер) — порядок: название и цена, выбор (цвет, память, SIM) одним блоком,
+   кнопки покупки в один ряд, преимущества, затем характеристики. */
+@media (min-width:761px){
+  .ov.pm-page .pm .pm-b.pg-lay{gap:18px!important}
+  .pg-head{display:flex;flex-direction:column;gap:10px}
+  .pg-head .pm-p{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-top:4px}
+  .ov.pm-page .pm .pg-head .pm-p .num{font-size:36px!important;font-weight:700;letter-spacing:-.03em}
+  .pg-head .pm-p small{margin-top:0!important;font-size:13px}
+  .pg-cfg{display:flex;flex-direction:column;gap:18px;padding:20px 22px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.07)}
+  .pg-cfg .pm-opt{margin:0}
+  .pg-cfg .pm-opt + .pm-opt{padding-top:16px;border-top:1px solid rgba(255,255,255,.07)}
+  .pg-cfg .pm-h{margin-bottom:10px}
+  .pg-cfg .sim7{margin:0}
+  .pg-act{display:flex;flex-direction:column;gap:10px}
+  .pg-act .pm-row{display:grid!important;grid-template-columns:auto minmax(0,1.25fr) minmax(0,1fr);gap:10px;margin:0!important;align-items:stretch}
+  .pg-act .pm-row .ob,.pg-act .pm-row .qty{height:54px;width:100%;margin:0}
+  .pg-act .pm-row .qty{width:auto}
+  .pg-act .pm-row .ob{white-space:nowrap;padding-left:12px!important;padding-right:12px!important}
+  .pg-act .pg-book{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:auto!important;padding:6px 0!important;border:0!important;background:none!important;box-shadow:none!important;color:#C9CBD0;font-size:14px;font-weight:500;cursor:pointer;align-self:flex-start}
+  .pg-act .pg-book:hover{color:#FF3B24}
+  .ov.pm-page .pm .pg-perks{display:flex!important;flex-wrap:wrap;gap:8px;font-size:13px;color:#C9CBD0}
+  .pg-perks span{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 9px;border-radius:999px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);line-height:1.2;white-space:nowrap}
+  .pg-perks span::before{content:""!important;flex:0 0 auto;width:16px!important;height:16px!important;margin:0!important;border-radius:50%;background:rgba(62,207,142,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.2 4.7-4.8' fill='none' stroke='%233ECF8E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat!important}
+  .pg-spec{display:flex;flex-direction:column;gap:0;margin-top:6px;border-radius:20px;border:1px solid rgba(255,255,255,.08);overflow:hidden}
+  .pg-spec h3{margin:0;padding:16px 20px 0;font-size:16px;font-weight:600;color:#F4F4F2;letter-spacing:-.01em}
+  .ov.pm-page .pm .pg-spec .k7-key{gap:0!important;padding:8px 0 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .ov.pm-page .pm .pg-spec .k7-key>div{padding:6px 20px!important;background:none!important;border:0!important;border-radius:0!important}
+  .ov.pm-page .pm .pg-spec .k7-key>div + div{border-left:1px solid rgba(255,255,255,.08)!important}
+  .ov.pm-page .pm .pg-spec .sp7{border:0!important;border-radius:0!important;background:none!important}
+  .ov.pm-page .pm .pg-spec .sp7 summary{padding:14px 20px!important;font-weight:500;color:#C9CBD0}
+  .ov.pm-page .pm .pg-spec .sp7 .pm-spec{padding:0 20px 18px}
+}
+</style>
+<script>
+/* v33: перекладывает готовую разметку карточки после каждой перерисовки (только страница товара на компьютере) */
+(function(){
+  var ov = document.querySelector('.ov.pm-page'); if (!ov) return;
+  var pm = ov.querySelector('.pm');
+  var mq = matchMedia('(min-width:761px)');
+  function el(tag, cls){ var e = document.createElement(tag); e.className = cls; return e; }
+  function lay(){
+    if (!mq.matches) return;
+    var b = pm.querySelector('.pm-b'); if (!b || b.classList.contains('pg-lay')) return;
+    var title = b.querySelector('.pm-n'), price = b.querySelector('.pm-p'), buy = b.querySelector('.pm-buy');
+    if (!title || !price || !buy) return;
+    var titleBox = title.parentNode, sim = b.querySelector('.sim7'), simTxt = titleBox.querySelector('.pm-c');
+    var key = b.querySelector('.k7-key'), spec = b.querySelector('.sp7'), perks = b.querySelector('.pm-perks');
+    var row = b.querySelector('.pm-row'), row2 = b.querySelector('.pm-row2');
+    var buyNow = b.querySelector('[data-pm-buy]'), book = b.querySelector('[data-pm-book]');
+
+    var head = el('div', 'pg-head'); head.appendChild(title); if (simTxt) head.appendChild(simTxt); head.appendChild(price);
+    var cfg = el('div', 'pg-cfg');
+    [].forEach.call(buy.querySelectorAll('.pm-opt'), function(o){ cfg.appendChild(o); });
+    if (sim){
+      var on = sim.querySelector('.on'), o = el('div', 'pm-opt pg-sim');
+      o.innerHTML = '<div class="pm-h">SIM-карта: <b></b></div>'; o.querySelector('b').textContent = on ? on.textContent : '';
+      o.appendChild(sim); cfg.appendChild(o);
+    }
+    var act = el('div', 'pg-act');
+    if (row){ if (buyNow) row.appendChild(buyNow); act.appendChild(row); }
+    if (book){ book.classList.add('pg-book'); act.appendChild(book); }
+    if (perks) perks.classList.add('pg-perks');
+    var sp = el('div', 'pg-spec'); sp.innerHTML = '<h3>Характеристики</h3>';
+    if (key) sp.appendChild(key); if (spec) sp.appendChild(spec);
+
+    while (b.firstChild) b.removeChild(b.firstChild);
+    [head, cfg.children.length ? cfg : null, act, perks, sp.children.length > 1 ? sp : null].forEach(function(n){ if (n) b.appendChild(n); });
+    b.classList.add('pg-lay');
+  }
+  new MutationObserver(lay).observe(pm, { childList: true });
+  lay();
+})();
+</script>
+<style>
+/* v34: «Заказать» на карточках каталога — красная */
+.t59 .pc-act .btn,.t59 .pc-act .btn.btn-s{background:linear-gradient(180deg,#E8230F,#C51100)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 8px 18px -10px rgba(212,19,0,.9)}
+.t59 .pc-act .btn:hover{background:linear-gradient(180deg,#FF3B24,#D41300)!important;color:#fff!important}
+.t59 .pc-act .btn span,.t59 .pc-act .btn::before{color:#fff!important}
+
+/* v34: ремонт — компактнее: без лишней строки шагов, плитки устройств в две строки по горизонтали */
+.r5s .r5-how{display:none!important}
+.r5s .r5-hd{margin-bottom:0}
+.r5s .r7{margin-top:24px}
+.r5s .r7-main{display:flex;flex-direction:column;gap:12px}
+@media (min-width:761px){
+  .r5s .r7-t{flex-direction:row!important;justify-content:flex-start!important;text-align:left;gap:12px!important;min-height:64px!important;padding:10px 14px!important}
+  .r5s .r7-t .r5-ic{width:40px;height:40px;flex:0 0 auto}
+  .r5s .r7-t span:last-child{font-size:13px;line-height:1.25}
+}
+.r5s .o5-sum{padding:22px 22px 20px}
+.r5s .o5-sum .r{padding:10px 0}
+.r5s .o5-perks{margin-top:14px;padding-top:12px;gap:6px;font-size:12.5px}
+
+/* v34: трейд-ин по шагам — открыт один шаг, готовые свёрнуты в строку с выбором */
+.ti-wiz .ti-card{transition:border-color .25s}
+.ti-wiz .ti-card .ti-h{cursor:default}
+.ti-wiz .ti-card.ti-c-off .ti-h{cursor:pointer;margin-bottom:0!important}
+.ti-wiz .ti-card.ti-c-off>*:not(.ti-h){display:none!important}
+.ti-wiz .ti-card.ti-c-off{padding-top:16px!important;padding-bottom:16px!important}
+.ti-wiz .ti-card.ti-c-off:hover{border-color:rgba(255,255,255,.22)}
+.ti-wiz .ti-card.ti-c-done .ti-h i{background:#1f2a24!important;color:#3ECF8E!important;font-size:0}
+.ti-wiz .ti-card.ti-c-done .ti-h i::before{content:"✓";font-size:13px}
+.ti-wiz .ti-card.ti-c-todo{opacity:.55}
+.ti-wiz .ti-h .ti-pick{margin-left:auto;font-size:13px;font-weight:500;color:#C9CBD0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.ti-wiz .ti-h .ti-ed{font-size:12px;color:#FF3B24;margin-left:12px;white-space:nowrap}
+.ti-wiz .ti-card:not(.ti-c-off) .ti-pick,.ti-wiz .ti-card:not(.ti-c-done) .ti-ed{display:none}
+.ti-wiz .ti-c-todo .ti-pick{display:none}
+.ti-next{display:flex;justify-content:flex-end;margin-top:18px}
+.ti-next button{height:44px;padding:0 20px;border-radius:12px;border:0;background:#F4F4F2;color:#0B0B0B;font:600 14px/1 inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.ti-next button:hover{background:#fff}
+.ti-wiz .ti-steps{display:flex;flex-direction:column;gap:12px}
+@media (max-width:760px){ .ti-wiz .ti-h .ti-pick{max-width:45%} }
+</style>
+<script>
+/* v34: трейд-ин по шагам. Выбор последнего параметра шага сразу открывает следующий шаг;
+   в «Состоянии» есть необязательные пункты, поэтому там кнопка «Далее». Готовые шаги свёрнуты, по клику открываются снова. */
+(function(){
+  function start(){
+    var ti = document.querySelector('.ti'); if (!ti || ti.classList.contains('ti-wiz')) return !!ti;
+    var cards = [].slice.call(ti.querySelectorAll('.ti-steps > .ti-card')); if (cards.length < 4) return false;
+    ti.classList.add('ti-wiz');
+    var cur = 0, done = [false, false, false, false];
+    cards.forEach(function(c, i){
+      var h = c.querySelector('.ti-h');
+      var pk = document.createElement('span'); pk.className = 'ti-pick'; h.appendChild(pk);
+      var ed = document.createElement('span'); ed.className = 'ti-ed'; ed.textContent = 'Изменить'; h.appendChild(ed);
+      if (i < 3){ var nx = document.createElement('div'); nx.className = 'ti-next'; nx.innerHTML = '<button type="button" data-ti-next>Далее<span aria-hidden="true">→</span></button>'; c.appendChild(nx); }
+      h.addEventListener('click', function(){ if (i !== cur && (done[i] || (i > 0 && done[i - 1]) || i === 0)) go(i, true); });
+    });
+    function txt(c){
+      var on = [].slice.call(c.querySelectorAll('.ti-pills button.on')).map(function(b){ return b.textContent.trim(); });
+      var oth = c.querySelector('[data-f="other"]'); if (oth && oth.value.trim()) on.push(oth.value.trim());
+      return on.join(' · ');
+    }
+    function paint(){
+      cards.forEach(function(c, i){
+        c.classList.toggle('ti-c-off', i !== cur);
+        c.classList.toggle('ti-c-done', i !== cur && done[i]);
+        c.classList.toggle('ti-c-todo', i !== cur && !done[i]);
+        c.querySelector('.ti-pick').textContent = txt(c);
+      });
+    }
+    function go(i, scroll){
+      cur = i; paint();
+      if (scroll !== false){ var c = cards[i], r = c.getBoundingClientRect(), top = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h')) || 110) + 10;
+        if (r.top < top || r.top > innerHeight * .6) scrollBy({ top: r.top - top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+      if (i === 3){ var n = cards[3].querySelector('[data-f="name"]'); if (n && !n.value) setTimeout(function(){ n.focus({ preventScroll: true }); }, 350); }
+    }
+    function next(){ done[cur] = true; if (cur < 3) go(cur + 1); else paint(); }
+    /* последний обязательный выбор в шаге — переход дальше (после того как основной обработчик перерисовал шаг) */
+    ti.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b || !ti.contains(b)) return;
+      if (b.hasAttribute('data-ti-next')){ next(); return; }
+      var c = b.closest('.ti-card'), i = cards.indexOf(c); if (i < 0) return;
+      /* была ли нажата кнопка из последней группы выбора в шаге «Что хотите получить» */
+      var grp = b.closest('.ti-pills'), wl = i === 2 ? c.querySelectorAll('[data-p="want"] .ti-pills') : [], isLast = i === 2 && grp === wl[wl.length - 1];
+      setTimeout(function(){
+        if ((i === 0 && b.hasAttribute('data-mem')) || isLast) next();
+        else paint();
+      }, 0);
+    }, true); /* до основного обработчика: он перерисовывает шаг, и нажатая кнопка пропадает из разметки */
+    ti.addEventListener('input', function(){ cards[cur].querySelector('.ti-pick').textContent = txt(cards[cur]); });
+    paint();
+    return true;
+  }
+  if (!start()){ var n = 0, t = setInterval(function(){ if (start() || ++n > 40) clearInterval(t); }, 250); }
+})();
+</script>
+<style>
+/* v34: ремонт — пока устройство не выбрано, под плитками короткая памятка, чтобы не было пустого места */
+.ti-wiz .ti-c-off .ti-h small{display:none!important}
+.r7-info{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+.r7-info h3{margin:0;font-size:16px;font-weight:600;color:#fff}
+.r7-info ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.r7-info li{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);font-size:13px;line-height:1.35;color:#C9CBD0}
+.r7-info li i{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(255,59,36,.16);color:#FF6A4D;font-style:normal;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.r7-info li b{display:block;color:#fff;font-weight:600;margin-bottom:2px}
+.r7-info p{margin:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:#9DA1A8}
+.r7-info p span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#FF3B24;margin-right:8px;vertical-align:1px}
+.r7-info a{color:#F4F4F2}
+.r7-main .r7-step ~ .r7-step ~ .r7-info{display:none}
+.r5s .r7:not(:has(.r7-step ~ .r7-step)) .o5-perks{display:none}
+@media (max-width:760px){ .r7-info ol{grid-template-columns:1fr} }
+</style>
+<script>
+(function(){
+  var info = document.createElement('div'); info.className = 'r7-info';
+  info.innerHTML = '<h3>Как проходит ремонт</h3><ol>' +
+    '<li><i>1</i><span><b>Устройство и модель</b>Выберите выше, что ремонтируем</span></li>' +
+    '<li><i>2</i><span><b>Что случилось</b>Отметьте проблему или опишите своими словами</span></li>' +
+    '<li><i>3</i><span><b>Мастер перезвонит</b>Стоимость назовём до начала ремонта</span></li></ol>' +
+    '<p><span>Приём ежедневно 10:00–22:00, ул. Революции, 22</span><span>Можно сдать в <a href="#tradein">трейд-ин</a> вместо ремонта</span></p>';
+  function mount(){ var m = document.querySelector('#repair .r7-main'); if (m && info.parentNode !== m || (m && m.lastElementChild !== info)) m.appendChild(info); }
+  mount(); var root = document.getElementById('root'); if (root) new MutationObserver(mount).observe(root, { childList: true, subtree: true });
+})();
+</script>
+<style>
+/* v35: живая Яндекс Карта вместо схемы в «Контактах». В рамке (превью, артефакт) сторонние карты не грузятся — там остаётся схема. */
+.c5-map.c5-live svg,.c5-map.c5-live .c5-lbl,.c5-map.c5-live .c5-note{display:none}
+.c5-map .c5-ymap{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;border-radius:inherit;background:#0E0F12}
+.c5-map.c5-live{position:relative;overflow:hidden}
+/* тёмная карта: виджет Яндекса светлый, затемняем фильтром (инверсия + возврат оттенков, красная метка остаётся красной) */
+.c5-map .c5-ymap{filter:invert(.92) hue-rotate(180deg) saturate(.85) brightness(.95) contrast(.95)}
+.c5-map.c5-live .c5-open{z-index:2}
+</style>
+<script>
+(function(){
+  try { if (window.self !== window.top) return; } catch(e){ return; }
+  var SRC = 'https://yandex.ru/map-widget/v1/?oid=231406460041&ol=biz&z=17&theme=dark';
+  var fr = document.createElement('iframe');
+  fr.className = 'c5-ymap'; fr.src = SRC; fr.title = 'Trade59 на Яндекс Картах: Пермь, ул. Революции, 22';
+  fr.loading = 'lazy'; fr.setAttribute('allowfullscreen', ''); fr.referrerPolicy = 'no-referrer-when-downgrade';
+  function mount(){ var m = document.querySelector('.c5-map'); if (m && fr.parentNode !== m){ m.classList.add('c5-live'); m.insertBefore(fr, m.firstChild); } }
+  mount(); var root = document.getElementById('root'); if (root) new MutationObserver(mount).observe(root, { childList: true, subtree: true });
+})();
 </script>
 </body>
 </html>
