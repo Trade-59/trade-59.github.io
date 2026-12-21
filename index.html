@@ -5083,12 +5083,13 @@ document.addEventListener('click', function(e){
 .c5-map.c5-live{position:relative;overflow:hidden}
 /* тёмная карта: виджет Яндекса светлый, затемняем фильтром (инверсия + возврат оттенков, красная метка остаётся красной) */
 .c5-map .c5-ymap{filter:invert(.92) hue-rotate(180deg) saturate(.85) brightness(.95) contrast(.95)}
-.c5-map.c5-live .c5-open{z-index:2}
+.c5-map.c5-live::after,.c5-map.c5-live .c5-open{display:none}
 </style>
 <script>
 (function(){
   try { if (window.self !== window.top) return; } catch(e){ return; }
-  var SRC = 'https://yandex.ru/map-widget/v1/?oid=231406460041&ol=biz&z=17&theme=dark';
+  /* просто карта с меткой магазина, без всплывающей карточки организации */
+  var SRC = 'https://yandex.ru/map-widget/v1/?ll=56.258675%2C58.004743&z=16&pt=56.258675%2C58.004743%2Cpm2rdm';
   var fr = document.createElement('iframe');
   fr.className = 'c5-ymap'; fr.src = SRC; fr.title = 'Trade59 на Яндекс Картах: Пермь, ул. Революции, 22';
   fr.loading = 'lazy'; fr.setAttribute('allowfullscreen', ''); fr.referrerPolicy = 'no-referrer-when-downgrade';
