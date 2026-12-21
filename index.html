@@ -5077,21 +5077,58 @@ document.addEventListener('click', function(e){
 })();
 </script>
 <style>
-/* v35: живая Яндекс Карта вместо схемы в «Контактах». В рамке (превью, артефакт) сторонние карты не грузятся — там остаётся схема. */
-.c5-map.c5-live svg,.c5-map.c5-live .c5-lbl,.c5-map.c5-live .c5-note{display:none}
-.c5-map .c5-ymap{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;border-radius:inherit;background:#0E0F12}
+/* v35: живая Яндекс Карта в «Контактах» вместо схемы. В рамке (превью, артефакт) сторонние карты не грузятся — там остаётся схема.
+   С ключом JavaScript API (T59_YMAPS_KEY) — своя тёмная карта с красной меткой; без ключа — стандартный виджет Яндекса. */
+.c5-map.c5-live svg,.c5-map.c5-live .c5-note{display:none}
 .c5-map.c5-live{position:relative;overflow:hidden}
-.c5-map.c5-live::after,.c5-map.c5-live .c5-open{display:none}
+.c5-map .c5-ymap{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;border-radius:inherit;background:#0E0F12}
+.c5-map.c5-widget::after,.c5-map.c5-widget .c5-open,.c5-map.c5-widget .c5-lbl{display:none}
+.c5-map.c5-js .c5-lbl{display:none}
+.c5-map.c5-js::after{background:linear-gradient(180deg,transparent 70%,rgba(10,11,12,.8))}
+.c5-pin{position:relative;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.c5-pin b{padding:6px 12px;border-radius:10px;background:rgba(18,19,22,.92);border:1px solid rgba(255,255,255,.12);color:#fff;font:600 13px/1.2 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(0,0,0,.8)}
+.c5-pin b small{display:block;font-weight:400;font-size:11.5px;color:#9DA1A8;margin-top:2px}
+.c5-pin svg{display:block;filter:drop-shadow(0 6px 10px rgba(255,59,36,.45))}
 </style>
 <script>
+/* Ключ JavaScript API Яндекс Карт (кабинет разработчика, ограничение по HTTP Referer: trade-59.github.io, trade59.ru) */
+window.T59_YMAPS_KEY = window.T59_YMAPS_KEY || '';
 (function(){
   try { if (window.self !== window.top) return; } catch(e){ return; }
-  /* просто карта с меткой магазина, без всплывающей карточки организации */
-  var SRC = 'https://yandex.ru/map-widget/v1/?ll=56.258675%2C58.004743&z=16&pt=56.258675%2C58.004743%2Cpm2rdm';
-  var fr = document.createElement('iframe');
-  fr.className = 'c5-ymap'; fr.src = SRC; fr.title = 'Trade59 на Яндекс Картах: Пермь, ул. Революции, 22';
-  fr.loading = 'lazy'; fr.setAttribute('allowfullscreen', ''); fr.referrerPolicy = 'no-referrer-when-downgrade';
-  function mount(){ var m = document.querySelector('.c5-map'); if (m && fr.parentNode !== m){ m.classList.add('c5-live'); m.insertBefore(fr, m.firstChild); } }
+  var LON = 56.258675, LAT = 58.004743; /* Пермь, ул. Революции, 22 — координаты организации Trade59 в Яндексе */
+  var box = null;
+  function widget(){
+    var fr = document.createElement('iframe');
+    fr.className = 'c5-ymap'; fr.title = 'Trade59 на Яндекс Картах: Пермь, ул. Революции, 22'; fr.loading = 'lazy';
+    fr.src = 'https://yandex.ru/map-widget/v1/?ll=' + LON + '%2C' + LAT + '&z=16&pt=' + LON + '%2C' + LAT + '%2Cpm2rdm';
+    return fr;
+  }
+  function jsMap(){
+    var el = document.createElement('div'); el.className = 'c5-ymap';
+    /* карта внутри ссылки: перетаскивание и клики по карте не должны уводить на Яндекс */
+    el.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); });
+    var sc = document.createElement('script');
+    sc.src = 'https://api-maps.yandex.ru/v3/?apikey=' + encodeURIComponent(window.T59_YMAPS_KEY) + '&lang=ru_RU';
+    sc.onload = function(){
+      ymaps3.ready.then(function(){
+        var map = new ymaps3.YMap(el, { location: { center: [LON, LAT], zoom: 16 }, theme: 'dark', behaviors: ['drag', 'pinchZoom', 'dblClick'] });
+        map.addChild(new ymaps3.YMapDefaultSchemeLayer({}));
+        map.addChild(new ymaps3.YMapDefaultFeaturesLayer({}));
+        var pin = document.createElement('div'); pin.className = 'c5-pin';
+        pin.innerHTML = '<b>Trade59<small>ул. Революции, 22</small></b><svg width="30" height="38" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 37C7 28 1 21 1 14a14 14 0 0 1 28 0c0 7-6 14-14 23z" fill="#FF3B24"/><circle cx="15" cy="14" r="5" fill="#fff"/></svg>';
+        map.addChild(new ymaps3.YMapMarker({ coordinates: [LON, LAT] }, pin));
+      }).catch(fallback);
+    };
+    sc.onerror = fallback;
+    document.head.appendChild(sc);
+    return el;
+  }
+  function fallback(){ if (!box) return; var m = box.parentNode; if (m){ m.classList.remove('c5-js'); m.classList.add('c5-widget'); var w = widget(); m.replaceChild(w, box); box = w; } }
+  function mount(){
+    var m = document.querySelector('.c5-map'); if (!m) return;
+    if (!box){ var js = !!window.T59_YMAPS_KEY; box = js ? jsMap() : widget(); m.classList.add('c5-live', js ? 'c5-js' : 'c5-widget'); }
+    if (box.parentNode !== m){ m.classList.add('c5-live', box.tagName === 'IFRAME' ? 'c5-widget' : 'c5-js'); m.insertBefore(box, m.firstChild); }
+  }
   mount(); var root = document.getElementById('root'); if (root) new MutationObserver(mount).observe(root, { childList: true, subtree: true });
 })();
 </script>
