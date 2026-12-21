@@ -3337,7 +3337,8 @@ render();
   /* ---------- overlays ---------- */
   var lastFocus=null, openOv=null;
   function openOverlay(ov){
-    if(openOv && openOv!==ov) closeOverlay(openOv,true);
+    /* страница товара (pm-page) не закрывается, когда поверх открывают корзину или бронь */
+    if(openOv && openOv!==ov && !openOv.classList.contains('pm-page')) closeOverlay(openOv,true);
     lastFocus=document.activeElement; openOv=ov;
     ov.classList.add('open'); document.body.classList.add('lock');
     setTimeout(function(){ var f=ov.querySelector('[data-close]'); f&&f.focus(); },60);
@@ -3345,12 +3346,12 @@ render();
   function closeOverlay(ov,keep){
     ov=ov||openOv; if(!ov) return;
     ov.classList.remove('open'); openOv=null;
-    if(!keep){ document.body.classList.remove('lock'); if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+    if(!keep){ if(ov.classList.contains('pm-page') || !document.querySelector('.ov.pm-page.open')) document.body.classList.remove('lock'); if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
   }
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && openOv) closeOverlay(); });
 
   /* ---------- product modal ---------- */
-  var pmOv=document.createElement('div'); pmOv.className='ov'; pmOv.innerHTML='<div class="pm" role="dialog" aria-modal="true" aria-labelledby="pmN"></div>';
+  var pmOv=document.createElement('div'); pmOv.className='ov pm-page'; pmOv.innerHTML='<div class="pm" role="region" aria-labelledby="pmN"></div>';
   document.body.appendChild(pmOv);
   var pm=pmOv.firstChild, pmData=null, pmQ=1;
   function D7(name){ try { return ITEMS.filter(function(i){ return i.name===name; })[0]||null; } catch(e){ return null; } }
@@ -3422,7 +3423,7 @@ render();
     pmData={name:it.name,cfg:it.cfg,brand:it.brand,price:it.price,k:'phone'}; pmQ=1; pmSel={c:0,m:0,s:0,open:false,v:''}; renderPm._p=null; renderPm(); openOverlay(pmOv); return true; };
   pmOv.addEventListener('toggle', function(e){ if(e.target.classList && e.target.classList.contains('sp7')) pmSel.open=e.target.open; }, true);
   pmOv.addEventListener('click', function(e){
-    if(e.target===pmOv || e.target.closest('[data-close]')) return closeOverlay(pmOv);
+    if(e.target.closest('[data-close]')) return closeOverlay(pmOv);
     var q=e.target.closest('[data-q]');
     if(q){ pmQ=Math.max(1,Math.min(9,pmQ+(+q.getAttribute('data-q')))); pm.querySelector('.qty span').textContent=pmQ; return; }
     var pc=e.target.closest('[data-pc]'); if(pc){ pmSel.c=+pc.getAttribute('data-pc'); pmSel.anim=true; renderPm(); return; }
@@ -4743,6 +4744,140 @@ document.addEventListener('click', function(e){
   }
   vis.style.setProperty('--pmg-dx', dx + 'px');
 }, true);
+</script>
+<style>
+/* v32: товар открывается отдельной страницей (а не всплывающим окном) — на телефоне и на компьютере.
+   Шапка сайта остаётся сверху, у страницы свой адрес #/p/<id>, кнопка «Назад» браузера возвращает в каталог. */
+.ov.pm-page{top:var(--pg-top,0px);z-index:19;display:block;padding:0!important;overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;background:#0A0B0C;backdrop-filter:none;-webkit-backdrop-filter:none;transition:opacity .25s ease,visibility 0s .25s}
+.ov.pm-page.open{transition:opacity .25s ease}
+.ov.pm-page .pm{position:relative;width:min(1200px,calc(100% - 80px))!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0 auto 72px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;gap:48px;align-items:start;background:transparent!important;border-radius:0!important;box-shadow:none!important;transform:none!important;opacity:1}
+.ov.pm-page .pm .pm-x{display:none!important}
+.ov.pm-page .pm .pm-vis{position:sticky;top:16px;height:min(680px,calc(100vh - var(--pg-top,0px) - 120px))!important;min-height:480px!important;border-radius:28px;border:1px solid rgba(255,255,255,.08)}
+.ov.pm-page .pm .pm-b{overflow:visible!important;padding:8px 0 0!important}
+.ov.pm-page .pm .pm-n{font-size:40px;padding-right:0}
+.pg-bar{width:min(1200px,calc(100% - 80px));margin:0 auto;padding:20px 0 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+.pg-back{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px 0 12px;border-radius:19px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#F4F4F2;font:500 14px/1 inherit;font-family:inherit;cursor:pointer;transition:background .2s,border-color .2s}
+.pg-back:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28)}
+.pg-back svg{transition:transform .25s}
+.pg-back:hover svg{transform:translateX(-3px)}
+.pg-crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px;color:#9DA1A8;min-width:0}
+.pg-crumbs a,.pg-crumbs button{color:#C9CBD0;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.pg-crumbs a:hover,.pg-crumbs button:hover{color:#FF3B24}
+.pg-crumbs i{font-style:normal;color:#5E626A}
+.pg-crumbs span{color:#F4F4F2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
+/* широкая карточка iPhone Duo */
+.ov.pm-page .pm.pm-wide{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important}
+@media (min-width:761px){
+  .ov.pm-page .pm.pm-wide .pm-vis[data-id="ipduo"] .pm-gph{height:calc(100% - 210px)!important}
+  .ov.pm-page .pm.pm-wide .pm-b{padding:8px 0 0!important;gap:14px!important}
+  .ov.pm-page .pm.pm-wide .pm-n{font-size:36px!important}
+  .ov.pm-page .pm.pm-wide .pm-gph::after{bottom:2px!important}
+}
+@media (max-width:1000px) and (min-width:761px){
+  .ov.pm-page .pm,.ov.pm-page .pm.pm-wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:28px;width:calc(100% - 48px)!important}
+  .pg-bar{width:calc(100% - 48px)}
+}
+@media (max-width:760px){
+  .ov.pm-page:not(.cd-ov){padding:0!important}
+  .ov.pm-page .pm,.ov.pm-page .pm.pm-wide{width:100%!important;grid-template-columns:minmax(0,1fr)!important;gap:0;margin-bottom:40px}
+  .ov.pm-page .pm .pm-vis{position:relative;top:0;height:auto!important;min-height:0!important;border-radius:0;border:0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .ov.pm-page .pm .pm-b{padding:20px 16px 0!important}
+  .ov.pm-page .pm .pm-n{font-size:26px}
+  .pg-bar{width:100%;padding:10px 16px;gap:10px}
+  .pg-back{height:34px;padding:0 12px 0 8px;font-size:13px}
+  .pg-crumbs{font-size:12px}
+  .pg-crumbs .pg-c-cat,.pg-crumbs .pg-c-cat+i{display:none}
+}
+</style>
+<script>
+/* v32: страница товара. Окно товара (.ov.pm-page) показывается как страница под шапкой сайта:
+   свой адрес #/p/<id> (можно отправить ссылкой), «Назад» в браузере и на странице возвращает к каталогу,
+   переход по разделам из шапки закрывает страницу. */
+(function(){
+  var ov = document.querySelector('.ov.pm-page'); if (!ov) return;
+  var pm = ov.querySelector('.pm');
+  var hdr = document.querySelector('.t59 .hdr');
+  function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+  var items = []; try { items = ITEMS; } catch(e){}
+  var types = []; try { types = TYPES; } catch(e){}
+  function byName(n){ for (var i = 0; i < items.length; i++) if (items[i].name === n) return items[i]; return null; }
+  function typeLabel(id){ for (var i = 0; i < types.length; i++) if (types[i].id === id) return types[i].label; return ''; }
+
+  var bar = document.createElement('div'); bar.className = 'pg-bar';
+  bar.innerHTML = '<button type="button" class="pg-back" data-pg-back><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Назад</button><nav class="pg-crumbs" aria-label="Вы здесь"></nav>';
+  ov.insertBefore(bar, pm);
+  var crumbs = bar.querySelector('.pg-crumbs');
+
+  var cur = null;          /* товар на странице */
+  var fromPop = false;
+
+  function setTop(){ var b = hdr ? Math.max(0, Math.round(hdr.getBoundingClientRect().bottom)) : 0; document.documentElement.style.setProperty('--pg-top', b + 'px'); }
+  addEventListener('resize', function(){ if (ov.classList.contains('open')) setTop(); });
+
+  function hashFor(it){ return '#/p/' + it.id; }
+  function hashId(){ var m = location.hash.match(/^#\/p\/([\w-]+)/); return m ? m[1] : null; }
+
+  function onShow(){
+    var n = pm.querySelector('#pmN'), it = n ? byName(n.textContent) : null;
+    if (it === cur && it) return;
+    var switching = cur !== null; cur = it;
+    var cat = it ? typeLabel(it.cat) : '';
+    crumbs.innerHTML = '<a href="#top" data-pg-to="top">Главная</a><i>/</i><a href="#catalog" data-pg-to="catalog">Каталог</a>' +
+      (cat ? '<i class="pg-c-cat">/</i><button type="button" class="pg-c-cat" data-pg-ty="' + esc(it.cat) + '">' + esc(cat) + '</button>' : '') +
+      '<i>/</i><span>' + esc(n ? n.textContent : '') + '</span>';
+    document.title = (n ? n.textContent + ' — ' : '') + 'Trade59';
+    setTop(); ov.scrollTop = 0;
+    /* с сайта на товар — новая запись истории; с товара на товар — замена, чтобы «Назад» вёл на сайт */
+    if (it && !fromPop && location.hash !== hashFor(it)){
+      if (switching && history.state && history.state.t59p) history.replaceState({ t59p: it.id }, '', hashFor(it));
+      else history.pushState({ t59p: it.id }, '', hashFor(it));
+    }
+    fromPop = false;
+  }
+  var baseTitle = document.title;
+  function onHide(){ cur = null; document.title = baseTitle; }
+
+  /* открытие и закрытие окна товара — по классу open; смена товара на открытой странице — по содержимому */
+  new MutationObserver(function(){
+    if (ov.classList.contains('open')) onShow(); else if (cur !== null || document.title !== baseTitle) onHide();
+  }).observe(ov, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(function(){ if (ov.classList.contains('open')) onShow(); }).observe(pm, { childList: true });
+
+  function hide(){ if (ov.classList.contains('open') && window.T59) window.T59.closeOverlay(ov); }
+  /* «Назад»: если страницу открыли с сайта — шаг назад в истории, если по ссылке — просто в каталог */
+  function back(to){
+    if (history.state && history.state.t59p) history.back();
+    else { history.replaceState(null, '', location.pathname + location.search); hide(); }
+    if (to){ setTimeout(function(){ var el = document.getElementById(to); if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 30); }
+  }
+  addEventListener('popstate', function(){
+    var id = hashId();
+    if (id && window.T59_openPmId){ fromPop = true; if (!window.T59_openPmId(id)) fromPop = false; return; }
+    hide();
+  });
+
+  bar.addEventListener('click', function(e){
+    if (e.target.closest('[data-pg-back]')){ back(null); return; }
+    var to = e.target.closest('[data-pg-to]'); if (to){ e.preventDefault(); back(to.getAttribute('data-pg-to')); return; }
+    var ty = e.target.closest('[data-pg-ty]');
+    if (ty){ back(null); var b = document.querySelector('.hs-slot [data-ty="' + ty.getAttribute('data-pg-ty') + '"]');
+      setTimeout(function(){ if (b) b.click(); else { var c = document.getElementById('catalog'); c && c.scrollIntoView({ block: 'start' }); } }, 40); }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && ov.classList.contains('open') && !document.querySelector('.ov.open:not(.pm-page)')) back(null);
+  }, true); /* до общего обработчика Escape: если поверх открыта корзина — закрывается только она */
+
+  /* переход по разделам сайта, пока открыта страница товара: страницу закрываем, раздел открываем */
+  document.addEventListener('click', function(e){
+    if (!ov.classList.contains('open') || ov.contains(e.target)) return;
+    var t = e.target.closest && e.target.closest('a[href^="#"]:not([href^="#/"]), [data-ty], .hs-r:not(.hs-item), [data-to-cat]');
+    if (t) hide();
+  }, true);
+
+  /* вход на сайт по ссылке на товар */
+  var id0 = hashId();
+  if (id0 && window.T59_openPmId){ fromPop = true; if (!window.T59_openPmId(id0)) fromPop = false; }
+})();
 </script>
 </body>
 </html>
