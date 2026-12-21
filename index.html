@@ -5076,5 +5076,23 @@ document.addEventListener('click', function(e){
   mount(); var root = document.getElementById('root'); if (root) new MutationObserver(mount).observe(root, { childList: true, subtree: true });
 })();
 </script>
+<style>
+/* v35: живая Яндекс Карта вместо схемы в «Контактах». В рамке (превью, артефакт) сторонние карты не грузятся — там остаётся схема. */
+.c5-map.c5-live svg,.c5-map.c5-live .c5-lbl,.c5-map.c5-live .c5-note{display:none}
+.c5-map .c5-ymap{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;border-radius:inherit;background:#0E0F12}
+.c5-map.c5-live{position:relative;overflow:hidden}
+.c5-map.c5-live .c5-open{z-index:2}
+</style>
+<script>
+(function(){
+  try { if (window.self !== window.top) return; } catch(e){ return; }
+  var SRC = 'https://yandex.ru/map-widget/v1/?oid=231406460041&ol=biz&z=17&theme=dark';
+  var fr = document.createElement('iframe');
+  fr.className = 'c5-ymap'; fr.src = SRC; fr.title = 'Trade59 на Яндекс Картах: Пермь, ул. Революции, 22';
+  fr.loading = 'lazy'; fr.setAttribute('allowfullscreen', ''); fr.referrerPolicy = 'no-referrer-when-downgrade';
+  function mount(){ var m = document.querySelector('.c5-map'); if (m && fr.parentNode !== m){ m.classList.add('c5-live'); m.insertBefore(fr, m.firstChild); } }
+  mount(); var root = document.getElementById('root'); if (root) new MutationObserver(mount).observe(root, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
