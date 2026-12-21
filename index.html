@@ -5132,5 +5132,17 @@ window.T59_YMAPS_KEY = window.T59_YMAPS_KEY || 'aef40eef-5e98-440e-9ad1-0b9f7ded
   mount(); var root = document.getElementById('root'); if (root) new MutationObserver(mount).observe(root, { childList: true, subtree: true });
 })();
 </script>
+<style>
+/* v36: страница товара (компьютер) — шире страница, большое фото на всю высоту экрана, без пустоты под ним */
+@media (min-width:1001px){
+  .ov.pm-page .pm,.ov.pm-page .pg-bar{width:min(1360px,calc(100% - 80px))!important}
+  .ov.pm-page .pm,.ov.pm-page .pm.pm-wide{grid-template-columns:minmax(0,1.35fr) minmax(400px,1fr)!important;gap:40px}
+  .ov.pm-page .pm .pm-vis{top:12px;height:calc(100vh - var(--pg-top,0px) - 96px)!important;min-height:560px!important;max-height:900px}
+  .ov.pm-page .pm .pm-vis.pm-gal{padding:28px 24px 22px!important;gap:16px}
+  .ov.pm-page .pm .pm-gph,.ov.pm-page .pm .pm-vis.pm-gal[data-id] .pm-gph{flex:1 1 auto;width:calc(100% - 150px)!important;max-width:none!important;height:auto!important;min-height:0}
+  .ov.pm-page .pm .pm-gph img{width:100%!important;height:100%!important;object-fit:contain}
+  .ov.pm-page .pm .pm-gth button{width:64px!important;height:64px!important}
+}
+</style>
 </body>
 </html>
