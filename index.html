@@ -5196,22 +5196,25 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
   .ov.pm-page{top:var(--hdr-h,57px)!important}
   .ov.pm-page .pg-bar{padding:8px 16px!important}
   .ov.pm-page .pm .pm-vis.pm-gal{padding:12px 0 14px!important;gap:10px!important}
-  .ov.pm-page .pm .pm-gph,.ov.pm-page .pm .pm-vis.pm-gal[data-id] .pm-gph{width:calc(100% - 32px)!important;max-width:none!important;height:min(58vh,440px)!important;margin:0 auto}
+  .ov.pm-page .pm .pm-gph,.ov.pm-page .pm .pm-vis.pm-gal[data-id] .pm-gph{width:calc(100% - 120px)!important;max-width:none!important;height:min(48vh,380px)!important;margin:0 auto}
   .ov.pm-page .pm .pm-gph img{width:100%!important;height:100%!important;object-fit:contain}
   .ov.pm-page .pm .ga-btn{width:36px!important;height:36px!important;background:rgba(10,11,12,.55)!important;color:#fff!important;border:0!important;box-shadow:none!important}
+  .ov.pm-page .pm .ga-btn{top:calc(31px + min(24vh,190px))!important;transform:translateY(-50%)!important}
   .ov.pm-page .pm .ga-prev{left:8px!important}.ov.pm-page .pm .ga-next{right:8px!important}
   .ov.pm-page .pm .pm-gth{padding:0!important;background:none!important;border:0!important;gap:6px}
   .ov.pm-page .pm .pm-gth button{width:44px!important;height:44px!important}
-  .ov.pm-page .pm .pm-qc{margin:2px 0 0!important;flex-direction:row!important;gap:12px!important}
+  .ov.pm-page .pm .pm-qc{margin:2px auto 0!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%;text-align:center}
+  .ov.pm-page .pm .pm-qc .pm-sw{justify-content:center!important;margin:0 auto}
   .ov.pm-page .pm .pm-b{padding-top:16px!important;gap:16px!important}
   .ov.pm-page .pm .pm-n,.ov.pm-page .pm.pm-wide .pm-n{font-size:38px!important}
   .ov.pm-page .pm .pm-p .num{font-size:34px!important}
 
   /* нижняя плашка «Купить» */
   .ov .pm .pm-row{padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important;gap:8px!important}
-  .ov .pm .pm-rp{font-size:24px!important}
-  .ov .pm .pm-row .ob{height:46px!important;font-size:16px!important}
-  .ov .pm .pm-row .ob-l{flex:0 0 46px!important}
+  .ov .pm .pm-rp{flex:1 1 auto!important;font-size:32px!important}
+  .ov .pm .pm-row .ob{height:44px!important;font-size:16px!important}
+  .ov .pm .pm-row .ob-r{flex:0 0 132px!important}
+  .ov .pm .pm-row .ob-l{flex:0 0 44px!important}
   .ov.pm-page .pm{margin-bottom:84px!important}
   /* плашка «Оформить заказ»: итог и кнопка в одну строку */
   .ov .cd-f{display:grid!important;grid-template-columns:auto 1fr;align-items:center;gap:6px 14px;padding:10px 16px calc(10px + env(safe-area-inset-bottom))!important}
