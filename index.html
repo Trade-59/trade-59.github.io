@@ -5169,5 +5169,72 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
   .ov .cd-sc{padding:0 16px 20px}.ov .cd-f{padding:12px 16px calc(12px + env(safe-area-inset-bottom))!important}.ov .cd-tot b{font-size:34px!important}
 }
 </style>
+<style>
+/* v38: телефон — шапка в одну строку из значков, крупное фото товара, компактные нижние плашки */
+@media(max-width:760px){
+  .t59 .hdr-top{display:none!important}
+  .t59 .hdr .hdr-in{flex-wrap:nowrap!important;height:56px!important;padding-top:0!important;padding-bottom:0!important;gap:6px!important}
+  .t59 .hdr .logo{margin-right:auto}
+  .t59 .hdr .logo img{height:32px;width:auto}
+  .t59 .hs-slot{order:0!important;flex:0 0 auto!important;flex-basis:auto!important;display:contents!important}
+  .t59 .hs{display:contents!important}
+  .t59 .hdr-r{display:contents!important}
+  .t59 .hdr .hs-q{order:1;flex:0 0 40px!important;width:40px;height:40px!important;padding:0!important;justify-content:center;border-radius:var(--r1)!important;background:none!important;border:1px solid rgba(255,255,255,.25)!important;color:#fff!important;cursor:pointer}
+  .t59 .hdr .hs-q input{display:none}
+  .t59 .hdr .tel-ico{order:2;width:40px!important;height:40px!important;border-radius:var(--r1)!important}
+  .t59 .hdr .cart-btn{order:3;width:40px!important;height:40px!important;border-radius:var(--r1)!important}
+  .t59 .hdr .hs-cat{order:4;width:40px;height:40px!important;padding:0!important;justify-content:center;font-size:0!important;gap:0!important}
+  .t59 .hdr .hs-cat .hs-bars{margin:0}
+  .t59 .hdr .hs-menu{top:56px!important;left:0!important;right:0!important;width:auto!important}
+  /* поиск открыт: поле во всю ширину под шапкой */
+  .t59 .hdr.v38-q .hs-q{position:absolute!important;left:16px;right:16px;top:62px;width:auto!important;height:48px!important;padding:0 14px!important;justify-content:flex-start;background:#15171b!important;z-index:40;cursor:text}
+  .t59 .hdr.v38-q .hs-q input{display:block;font-size:16px!important}
+  .t59 .hdr.v38-q{padding-bottom:58px}
+  .t59 .hdr .hs-sug{top:52px!important}
+
+  /* страница товара: фото крупно, во всю ширину */
+  .ov.pm-page{top:var(--hdr-h,57px)!important}
+  .ov.pm-page .pg-bar{padding:8px 16px!important}
+  .ov.pm-page .pm .pm-vis.pm-gal{padding:12px 0 14px!important;gap:10px!important}
+  .ov.pm-page .pm .pm-gph,.ov.pm-page .pm .pm-vis.pm-gal[data-id] .pm-gph{width:calc(100% - 32px)!important;max-width:none!important;height:min(58vh,440px)!important;margin:0 auto}
+  .ov.pm-page .pm .pm-gph img{width:100%!important;height:100%!important;object-fit:contain}
+  .ov.pm-page .pm .ga-btn{width:36px!important;height:36px!important;background:rgba(10,11,12,.55)!important;color:#fff!important;border:0!important;box-shadow:none!important}
+  .ov.pm-page .pm .ga-prev{left:8px!important}.ov.pm-page .pm .ga-next{right:8px!important}
+  .ov.pm-page .pm .pm-gth{padding:0!important;background:none!important;border:0!important;gap:6px}
+  .ov.pm-page .pm .pm-gth button{width:44px!important;height:44px!important}
+  .ov.pm-page .pm .pm-qc{margin:2px 0 0!important;flex-direction:row!important;gap:12px!important}
+  .ov.pm-page .pm .pm-b{padding-top:16px!important;gap:16px!important}
+  .ov.pm-page .pm .pm-n,.ov.pm-page .pm.pm-wide .pm-n{font-size:38px!important}
+  .ov.pm-page .pm .pm-p .num{font-size:34px!important}
+
+  /* нижняя плашка «Купить» */
+  .ov .pm .pm-row{padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important;gap:8px!important}
+  .ov .pm .pm-rp{font-size:24px!important}
+  .ov .pm .pm-row .ob{height:46px!important;font-size:16px!important}
+  .ov .pm .pm-row .ob-l{flex:0 0 46px!important}
+  .ov.pm-page .pm{margin-bottom:84px!important}
+  /* плашка «Оформить заказ»: итог и кнопка в одну строку */
+  .ov .cd-f{display:grid!important;grid-template-columns:auto 1fr;align-items:center;gap:6px 14px;padding:10px 16px calc(10px + env(safe-area-inset-bottom))!important}
+  .ov .cd-tot{margin:0!important;flex-direction:column;align-items:flex-start!important;gap:0}
+  .ov .cd-tot span{font-size:12px;color:var(--mut)}
+  .ov .cd-tot b{font-size:28px!important}
+  .ov .cd .cd-f .ob-w{height:48px!important;font-size:16px!important}
+  .ov .cd-legal{grid-column:1/-1;margin:0!important;font-size:11.5px!important}
+}
+</style>
+<script>
+/* v38: на телефоне лупа в шапке открывает поле поиска под шапкой */
+(function(){
+  var mq = matchMedia('(max-width:760px)');
+  document.addEventListener('click', function(e){
+    if (!mq.matches) return;
+    var hdr = document.querySelector('.t59 .hdr'); if (!hdr) return;
+    var q = e.target.closest && e.target.closest('.hdr .hs-q');
+    if (q && !hdr.classList.contains('v38-q')){ hdr.classList.add('v38-q'); var i = q.querySelector('input'); if (i) i.focus(); return; }
+    if (!q && hdr.classList.contains('v38-q') && !(e.target.closest && e.target.closest('.hs-sug'))){ var inp = hdr.querySelector('.hs-q input'); if (!inp || !inp.value.trim()) hdr.classList.remove('v38-q'); }
+  }, true);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ var h = document.querySelector('.t59 .hdr.v38-q'); if (h) h.classList.remove('v38-q'); } });
+})();
+</script>
 </body>
 </html>
