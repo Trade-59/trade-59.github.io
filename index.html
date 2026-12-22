@@ -2314,7 +2314,7 @@ html.bk-lock{overflow:hidden}
 <button type="button" class="s18-ph" data-c="glacier" style="left:45.479%;top:0.125%;width:31.383%;aspect-ratio:401/1091;z-index:3;--i:2;--glow:rgba(120,165,235,.6);--tx:36.9%" aria-label="iPhone 18 Pro, голубой — открыть карточку"><img class="s18-im" loading="lazy" src="img/hero/glacier.webp" alt="" draggable="false"><span class="s18-tip">iPhone 18 Pro Glacier<i>голубой</i></span></button>
 <button type="button" class="s18-ph" data-c="burgundy" style="left:68.617%;top:0.000%;width:31.383%;aspect-ratio:401/1091;z-index:4;--i:3;--glow:rgba(230,70,120,.55);--tx:50.0%" aria-label="iPhone 18 Pro, бордовый — открыть карточку"><img class="s18-im" loading="lazy" src="img/hero/burgundy.webp" alt="" draggable="false"><span class="s18-tip">iPhone 18 Pro Burgundy<i>бордовый</i></span></button>
 </div></div>
-<div class="s18-cap"><span class="s18-new">Новинка</span><b>iPhone 18 Pro</b><span class="s18-dots" role="group" aria-label="Цвета"><button type="button" data-c="black" style="--d:#34363B" aria-label="Black, чёрный" title="Black"></button><button type="button" data-c="silver" style="--d:#D6D7DA" aria-label="Silver, серебристый" title="Silver"></button><button type="button" data-c="glacier" style="--d:#86A4CC" aria-label="Glacier, голубой" title="Glacier"></button><button type="button" data-c="burgundy" style="--d:#7A2440" aria-label="Burgundy, бордовый" title="Burgundy"></button></span><span class="s18-hint"><span class="h-fine">Наведите на телефон, нажмите — откроется карточка</span><span class="h-touch">Нажмите на телефон, чтобы открыть карточку</span></span></div>
+<div class="s18-cap"><span class="s18-new">Новинка</span><b>iPhone 18 Pro</b><span class="s18-dots" role="group" aria-label="Цвета"><button type="button" data-c="black" style="--d:#34363B" aria-label="Black, чёрный" title="Black"></button><button type="button" data-c="silver" style="--d:#D6D7DA" aria-label="Silver, серебристый" title="Silver"></button><button type="button" data-c="glacier" style="--d:#86A4CC" aria-label="Glacier, голубой" title="Glacier"></button><button type="button" data-c="burgundy" style="--d:#7A2440" aria-label="Burgundy, бордовый" title="Burgundy"></button></span><button type="button" class="d3-more s18-buy">Подробнее</button></div>
 </div></div>
 <div class="bento">
 <div class="bx bx-rate">
@@ -3427,6 +3427,7 @@ window.T59_IMG18={"black": {"side": "img/p/ip18pro-black-side.webp", "pair": "im
     black:    { ru: 'чёрный', en: 'Black', sw: '#34363B', glow: '#4A4D55' },
     burgundy: { ru: 'бордовый', en: 'Burgundy', sw: '#7A2440', glow: '#8E2F4E' }
   };
+  var rootEl0 = document.getElementById('root');
   var I18 = ITEMS.filter(function(i){ return i.id === 'ip18pro'; })[0];
   var MEM = I18.mem.map(function(m){ return m[0]; }), SIMS = I18.sim;
   function rub18(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽'; }
@@ -3529,6 +3530,10 @@ window.T59_IMG18={"black": {"side": "img/p/ip18pro-black-side.webp", "pair": "im
       ], { duration: 760, easing: 'cubic-bezier(.3,.8,.25,1)' });
     });
   }
+  /* кнопка с ценой под iPhone 18 Pro на главной, как у iPhone Duo */
+  function buyLabel(){ document.querySelectorAll('.s18-buy').forEach(function(b){ b.textContent = 'Купить за ' + rub18(I18.price); }); }
+  buyLabel(); if (rootEl0) new MutationObserver(buyLabel).observe(rootEl0, { childList: true });
+  document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('.s18-buy'); if (b && window.T59_openPmId){ e.stopPropagation(); window.T59_openPmId('ip18pro'); } }, true);
   window.T59open18 = open18; window.T59_open18 = open18;
 
   function fitRect(img){ var r = img.getBoundingClientRect(), nw = img.naturalWidth, nh = img.naturalHeight; if (!nw || !nh) return r;
