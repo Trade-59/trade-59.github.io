@@ -3531,7 +3531,7 @@ window.T59_IMG18={"black": {"side": "img/p/ip18pro-black-side.webp", "pair": "im
     });
   }
   /* кнопка с ценой под iPhone 18 Pro на главной, как у iPhone Duo */
-  function buyLabel(){ document.querySelectorAll('.s18-buy').forEach(function(b){ b.textContent = 'Купить за ' + rub18(I18.price); }); }
+  function buyLabel(){ document.querySelectorAll('.s18-buy').forEach(function(b){ b.textContent = 'Купить'; var pr = b.previousElementSibling; if (!pr || !pr.classList.contains('hp-price')) { pr = document.createElement('span'); pr.className = 'hp-price num'; b.parentNode.insertBefore(pr, b); } pr.textContent = rub18(I18.price); }); }
   buyLabel(); if (rootEl0) new MutationObserver(buyLabel).observe(rootEl0, { childList: true });
   document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('.s18-buy'); if (b && window.T59_openPmId){ e.stopPropagation(); window.T59_openPmId('ip18pro'); } }, true);
   window.T59open18 = open18; window.T59_open18 = open18;
@@ -3942,7 +3942,7 @@ window.T59_DHD="img/hero/t59-dhd.webp";
       (window.T59_D3P ? '<img class="d3-poster" src="' + window.T59_D3P + '" alt="iPhone Duo" draggable="false">' : '') +
       '<span class="d3-load" aria-hidden="true"><i></i><em></em></span>' +
     '</div>' +
-    '<div class="d3-cap"><span class="s18-new">Новинка</span><b>iPhone Duo</b><button type="button" class="d3-more">Подробнее</button><span class="d3-hint">Нажмите на телефон — он сложится</span></div>';
+    '<div class="d3-cap"><span class="s18-new">Новинка</span><b>iPhone Duo</b>' + (function(){ var i = ITEMS.filter(function(x){ return x.id === 'ipduo'; })[0]; return i ? '<span class="hp-price num">' + rub(i.price) + '</span>' : ''; })() + '<button type="button" class="d3-more">Купить</button><span class="d3-hint">Нажмите на телефон — он сложится</span></div>';
   var stage = el.querySelector('.d3-stage'), hint = el.querySelector('.d3-hint');
   var api = null, open = true, pending = false;
   function label(){
@@ -3974,7 +3974,7 @@ window.T59_DHD="img/hero/t59-dhd.webp";
   var dp = document.createElement('div'); dp.className = 'dp';
   dp.innerHTML = '<button type="button" class="dp-stage" aria-label="iPhone Duo — открыть карточку">' +
       (window.T59_DHP ? '<img class="dp-img" loading="lazy" src="' + window.T59_DHP + '" alt="iPhone Duo Star White" draggable="false">' : '') + '</button>' +
-    '<div class="d3-cap"><span class="s18-new">Новинка</span><b>iPhone Duo</b><button type="button" class="d3-more dp-more">' + (function(){ var i = LISTP('ipduo'); return i ? 'Купить за ' + i : 'Подробнее'; })() + '</button></div>';
+    '<div class="d3-cap"><span class="s18-new">Новинка</span><b>iPhone Duo</b>' + (function(){ var i = LISTP('ipduo'); return i ? '<span class="hp-price num">' + i + '</span><button type="button" class="d3-more dp-more">Купить</button>' : '<button type="button" class="d3-more dp-more">Подробнее</button>'; })() + '</div>';
   function openDuo(src){ track(src, 'dph'); if (window.T59_openPmId) window.T59_openPmId('ipduo'); }
   dp.querySelector('.dp-stage').addEventListener('click', function(){ openDuo('hero_tap'); });
   dp.querySelector('.dp-more').addEventListener('click', function(){ openDuo('hero_more'); });
@@ -3983,7 +3983,7 @@ window.T59_DHD="img/hero/t59-dhd.webp";
   var dh = document.createElement('div'); dh.className = 'dp dh';
   dh.innerHTML = '<button type="button" class="dp-stage" aria-label="iPhone Duo — открыть карточку">' +
       (window.T59_DHD ? '<img class="dp-img" loading="lazy" src="' + window.T59_DHD + '" alt="iPhone Duo в руках" draggable="false">' : '') + '</button>' +
-    '<div class="d3-cap"><span class="s18-new">Новинка</span><b>iPhone Duo</b><button type="button" class="d3-more dp-more">' + (function(){ var i = LISTP('ipduo'); return i ? 'Купить за ' + i : 'Подробнее'; })() + '</button></div>';
+    '<div class="d3-cap"><span class="s18-new">Новинка</span><b>iPhone Duo</b>' + (function(){ var i = LISTP('ipduo'); return i ? '<span class="hp-price num">' + i + '</span><button type="button" class="d3-more dp-more">Купить</button>' : '<button type="button" class="d3-more dp-more">Подробнее</button>'; })() + '</div>';
   dh.querySelector('.dp-stage').addEventListener('click', function(){ track('hero_tap', 'dhd'); if (window.T59_openPmId) window.T59_openPmId('ipduo'); });
   dh.querySelector('.dp-more').addEventListener('click', function(){ track('hero_more', 'dhd'); if (window.T59_openPmId) window.T59_openPmId('ipduo'); });
 
@@ -5168,6 +5168,10 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
   .ov .cd{width:100%!important}.ov .cd-h{padding:14px 16px 8px!important}.ov .cd-h h2{font-size:38px!important}
   .ov .cd-sc{padding:0 16px 20px}.ov .cd-f{padding:12px 16px calc(12px + env(safe-area-inset-bottom))!important}.ov .cd-tot b{font-size:34px!important}
 }
+</style>
+<style>/* v40: цена на главном экране крупно, кнопка просто «Купить» */
+.t59 .hp-price{font-family:var(--fd);font-weight:800;font-size:34px;line-height:1;color:#fff;white-space:nowrap}
+@media(max-width:760px){.t59 .hp-price{font-size:30px}}
 </style>
 <style>
 /* v38: телефон — шапка в одну строку из значков, крупное фото товара, компактные нижние плашки */
