@@ -5248,5 +5248,26 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ var h = document.querySelector('.t59 .hdr.v38-q'); if (h) h.classList.remove('v38-q'); } });
 })();
 </script>
+<style>
+/* v41: все окна открываются по центру экрана; спокойная анимация переключателей */
+.ov:not(.pm-page),.ov.cd-ov,.p18-ov,.inf-ov,.adm-ov{align-items:center!important;justify-content:center!important;padding:16px!important}
+.ov .cd{height:auto!important;max-height:min(880px,calc(100dvh - 32px))!important;width:min(560px,100%)!important;border-radius:20px!important;box-shadow:0 40px 100px -30px rgba(0,0,0,.8)!important}
+.ov:not(.pm-page) .p18,.inf-ov .inf,.adm-ov .adm,.ov .cd{max-height:calc(100dvh - 32px)!important;border-radius:20px!important}
+.ov:not(.open) .p18,.inf-ov:not(.open) .inf,.adm-ov:not(.open) .adm,.cd-ov:not(.open) .cd{transform:scale(.96) translateY(8px)!important;opacity:0!important}
+.ov.open .p18,.inf-ov.open .inf,.adm-ov.open .adm,.cd-ov.open .cd{transform:none!important;opacity:1!important}
+.ov .p18,.inf-ov .inf,.adm-ov .adm,.cd-ov .cd{transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s ease!important}
+@media(max-width:760px){
+  .ov:not(.pm-page),.ov.cd-ov,.p18-ov,.inf-ov,.adm-ov{padding:10px!important}
+  .ov .cd,.ov:not(.pm-page) .p18,.inf-ov .inf,.adm-ov .adm{width:100%!important;max-height:calc(100dvh - 20px)!important}
+}
+/* переключатели памяти, SIM, цвета: без «уплывающей» плашки, выбор загорается на месте */
+.pm-mem i,.p18-mem i{display:none!important}
+.ov .pm-mem button,.ov .sim7 button,.p18-mem button,.ov .pm-sw button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .12s ease!important}
+.ov .pm-mem button:active,.ov .sim7 button:active,.p18-mem button:active,.ov .pm-sw button:active{transform:scale(.95)!important}
+.ov .pm-mem button.on,.ov .sim7 button.on,.p18-mem button.on{animation:v41-on .35s ease-out}
+@keyframes v41-on{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}100%{box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+@keyframes v9-bump{0%{opacity:.35}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ov .pm-mem button.on,.ov .sim7 button.on,.p18-mem button.on{animation:none}}
+</style>
 </body>
 </html>
