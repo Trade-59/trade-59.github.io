@@ -2811,7 +2811,7 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 }
 </style>
 <style>
-/* v44: каталог с trade59.ru. Фото на белом фоне лежат на белой плитке */
+/* v44: каталог с trade59.ru. Плитки каталога белые, на странице товара белый фон только у фото, снятых на белом */
 .r5-glasses::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.7%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%226.5%22%20cy=%2214%22%20r=%223.5%22/%3E%3Ccircle%20cx=%2217.5%22%20cy=%2214%22%20r=%223.5%22/%3E%3Cpath%20d=%22M10%2013.5a2%202%200%200%201%204%200M3%2013l2-6M21%2013l-2-6%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.7%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%226.5%22%20cy=%2214%22%20r=%223.5%22/%3E%3Ccircle%20cx=%2217.5%22%20cy=%2214%22%20r=%223.5%22/%3E%3Cpath%20d=%22M10%2013.5a2%202%200%200%201%204%200M3%2013l2-6M21%2013l-2-6%22/%3E%3C/svg%3E")}
 .r5-acc::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.7%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M9%203v5M15%203v5M6%208h12v3a6%206%200%200%201-12%200zM12%2017v4%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.7%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M9%203v5M15%203v5M6%208h12v3a6%206%200%200%201-12%200zM12%2017v4%22/%3E%3C/svg%3E")}
 .t59 .pc .pc-img.wh{background:#fff!important}
@@ -2823,6 +2823,8 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 .pm-vis.wh .pm-gimg{filter:none!important}
 .pm-vis.wh .pm-chip:not(.lg2){color:#3A3D43!important;background:none!important;border-color:transparent!important}
 .pm-vis.wh .pm-gth{background:none!important;border-color:transparent!important}.pm-vis.wh .pm-gth button{background:#fff!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)!important}.pm-vis.wh .pm-gth button.on{box-shadow:inset 0 0 0 2px #15171B!important}
+.pm-vis.wh .pm-qc,.pm-vis.wh .pm-qc *{color:#3A3D43!important}
+.pm-gth:has(button:only-child),.pc-brand:empty,.pm-chip:empty{display:none!important}
 .ov .ci-t.wh{background:#fff!important}
 .ov .pm-mem button.na,.ov .sim7 button.na{opacity:.45;border-style:dashed!important}.ov .pm-sw button.na{opacity:.35}
 </style>
@@ -3208,7 +3210,7 @@ ITEMS.forEach((i) => {
   if (Array.isArray(i.vars) && i.vars.length) { i.vmap = {}; i.vars.forEach((v) => { if (v[3] > 0) i.vmap[v.slice(0, 3).join('|')] = v[3]; }); }
   if (i.vmap) i.price = Math.min(...Object.values(i.vmap)); else if (i.mem.length) i.price = i.mem[0][1];
   const f = T59_first(i);
-  i.cfg = [i.mem.length ? i.mem[f.m][0] : '', i.colors.length ? i.colors[f.c][0] : ''].filter(Boolean).join(', ');
+  i.cfg = [i.mem.length ? i.mem[f.m][0] : '', i.sim.length > 1 ? i.sim[f.s][0] : '', i.colors.length ? i.colors[f.c][0] : ''].filter(Boolean).join(', ');
 });
 /* фото: { id: { цвет: { ракурс: путь } } }. Ракурс берётся из конца имени файла, иначе f1, f2… Порядок — как в каталоге */
 window.T59_GAL = {};
@@ -3274,7 +3276,7 @@ function cat7(self, s) {
   list = list.slice().sort((a, b) => sort === 'cheap' ? a.price - b.price : sort === 'exp' ? b.price - a.price : (b.pop || 0) - (a.pop || 0));
   const total = list.length;
 
-  const rows = list.slice(0, lim).map((i) => ({ ...i, priceStr: rub(i.price), cls: 'pc', short: shortName(i),
+  const rows = list.slice(0, lim).map((i) => ({ ...i, brand: i.brand === 'Другие бренды' ? '' : i.brand, priceStr: rub(i.price), cls: 'pc', short: shortName(i),
     order: () => window.T59_order(i.id), cta: 'Заказать', dc: i.colors && i.colors[0] ? i.colors[0][1] : '#2A2C30', badge: i.badge || '' }));
   const sorts = [['pop', 'Популярные'], ['cheap', 'Дешевле'], ['exp', 'Дороже']].map((o) => ({ label: o[1], cls: 'k7-s' + (o[0] === sort ? ' on' : ''), pick: () => self.setState({ kSort: o[0] }) }));
   const word = (n) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'товар' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'товара' : 'товаров'; };
@@ -3584,10 +3586,10 @@ render();
     pm.innerHTML=
       '<button class="pm-x" type="button" data-close aria-label="Закрыть">'+ICON_X+'</button>'+
       (function(){ var G=(window.T59_GAL||{})[it.id], gc=G&&col&&G[col[0]];
-        if(!gc) return '<div class="pm-vis" data-k="'+kind(d.name)+'"><span class="pm-chip">'+esc(it.brand)+'</span><div class="pc-ph" aria-hidden="true" style="--dc:'+(col?col[1]:'#2A2C30')+'">'+esc(shortName(it))+'</div></div>';
+        if(!gc) return '<div class="pm-vis" data-k="'+kind(d.name)+'"><span class="pm-chip">'+esc(it.brand==='Другие бренды'?'':it.brand)+'</span><div class="pc-ph" aria-hidden="true" style="--dc:'+(col?col[1]:'#2A2C30')+'">'+esc(shortName(it))+'</div></div>';
         var vs=Object.keys(gc); if(vs.indexOf(pmSel.v)<0) pmSel.v=vs[0];
         var VN={pair:'Спереди и сзади',angle:'Вполоборота',side:'Сзади и сбоку',cam:'Камеры крупно',hand:'В руке'}; if(it.k==='laptop') VN={pair:'Спереди',angle:'Клавиатура',side:'Сбоку'}; if(it.id==='ipduo') VN={pair:'Раскрыт',angle:'Толщина',hand:'В руках',cam:'Как ноутбук',side:'Спереди и сзади'}; if(it.k==='watch') VN={pair:'Вполоборота',angle:'Спереди'}; if(it.k==='tablet') VN={pair:'Спереди и сзади',angle:'Камеры'}; if(it.brand==='Samsung') VN={pair:'Спереди и сзади',angle:'Спереди',side:'Сзади',pen:'С S Pen'}; if(it.k==='buds') VN={pair:'В кейсе',angle:'Спереди и сзади',side:'Над кейсом'};
-        return '<div class="pm-vis pm-gal'+(T59_white(gc[pmSel.v])?' wh':'')+'" data-k="'+kind(d.name)+'" data-id="'+esc(it.id||'')+'"><span class="pm-chip">'+esc(it.brand)+'</span><div class="pm-gph"><img class="pm-gimg'+' gx'+(pmSel.v==='hand'&&it.id!=='ipduo'?' hand':'')+(pmSel.anim?' in':'')+'" src="'+esc(gc[pmSel.v])+'" alt="'+esc([d.name,col[0],VN[pmSel.v]].filter(Boolean).join(', '))+'" draggable="false"></div>'+
+        return '<div class="pm-vis pm-gal'+(T59_white(gc[pmSel.v])?' wh':'')+'" data-k="'+kind(d.name)+'" data-id="'+esc(it.id||'')+'"><span class="pm-chip">'+esc(it.brand==='Другие бренды'?'':it.brand)+'</span><div class="pm-gph"><img class="pm-gimg'+' gx'+(pmSel.v==='hand'&&it.id!=='ipduo'?' hand':'')+(pmSel.anim?' in':'')+'" src="'+esc(gc[pmSel.v])+'" alt="'+esc([d.name,col[0],VN[pmSel.v]].filter(Boolean).join(', '))+'" draggable="false"></div>'+
           '<div class="pm-gth" role="group" aria-label="Ракурс">'+vs.map(function(v,k){return '<button type="button" data-pv="'+v+'" class="'+(v===pmSel.v?'on':'')+'" aria-label="'+(VN[v]||'Фото '+(k+1))+'" title="'+(VN[v]||'Фото '+(k+1))+'"><img src="'+esc(T59_sm(gc[v]))+'" alt=""></button>';}).join('')+'</div></div>'; })()+
       '<div class="pm-b">'+
         '<div><h2 class="pm-n" id="pmN" tabindex="-1">'+esc(d.name)+'</h2>'+
@@ -4081,10 +4083,10 @@ window.T59_LOGO_W={"Apple": "img/logo/w-apple.svg", "PlayStation": "img/logo/w-p
     document.querySelectorAll('.pc').forEach(function(c){ var n = c.querySelector('.pc-n'); if (!n) return;
       var it = byName(n.textContent.trim()); if (!it) return;
       var br = c.querySelector('.pc-brand');
-      if (br && logo(brandOf(it)) && !br.classList.contains('lg2')){ br.classList.add('lg2'); br.textContent = ''; br.appendChild(ico(brandOf(it), (views(it) || []).some(function(v){ return T59_white(v.src); }))); }
+      if (br && logo(brandOf(it)) && !br.classList.contains('lg2')){ br.classList.add('lg2'); br.textContent = ''; br.appendChild(ico(brandOf(it), !!views(it))); }
       var vs = views(it); if (!vs) return;
       var im = c.querySelector('.pc-img'); if (!im) return; im.querySelectorAll('.pc-pic:not(.gx)').forEach(function(x){ x.remove(); }); if (im.querySelector('.pc-pic')) return;
-      var p = document.createElement('img'); p.className = 'pc-pic gx'; p.alt = ''; p.draggable = false; p.loading = 'lazy'; p.decoding = 'async'; p.src = vs[0].src; p.dataset.v = vs[0].v; im.appendChild(p); im.classList.toggle('wh', T59_white(p.src));
+      var p = document.createElement('img'); p.className = 'pc-pic gx'; p.alt = ''; p.draggable = false; p.loading = 'lazy'; p.decoding = 'async'; p.src = vs[0].src; p.dataset.v = vs[0].v; im.appendChild(p); im.classList.add('wh');
       if (vs.length > 1){ var bar = document.createElement('span'); bar.className = 'qv-bar'; bar.innerHTML = vs.map(function(x, k){ return '<i' + (k ? '' : ' class="on"') + '></i>'; }).join(''); im.appendChild(bar); im.classList.add('qv'); }
     });
     document.querySelectorAll('.k7-b').forEach(function(b){ var t = b.firstChild && b.firstChild.nodeType === 3 ? b.firstChild.nodeValue.trim() : ''; if (t && logo(t) && !b.querySelector('.lg2i')){ var i = ico(t); i.className = 'lg2i'; b.insertBefore(i, b.firstChild); } });

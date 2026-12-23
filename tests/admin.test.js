@@ -83,14 +83,15 @@ test('просмотр всех разделов и товаров ничего 
 });
 
 test('цена, тексты и контакты публикуются одним коммитом и видны на сайте', async () => {
-  const g = github(), page = await open(g); await enter(page); await ready(page);
-  await page.fill('[type=search]', 'steam deck'); await page.locator('.it-e input').first().fill('61 500');
+  /* товар с выбором памяти и одной ценой для всех цветов */
+  const g = github(), flat = g.catalog().items.find((i) => i.mem && i.mem.length > 1 && !i.vars && !i.sim).id, page = await open(g); await enter(page); await ready(page);
+  await page.fill('[type=search]', 'steam deck oled 512'); await page.locator('.it-e input').first().fill('61 500');
   await go(page, '#/texts'); await label(page, 'Заголовок').first().fill('Техника <b>в Перми</b>');
   await go(page, '#/shop'); await label(page, 'Главный телефон').fill('8 (912) 000-11-22'); await label(page, 'Адрес').fill('ул. Ленина, 5'); await label(page, 'Город').click(); await label(page, 'Открываемся').fill('09:00');
-  await go(page, '#/buy'); await go(page, '#/item/ip17'); await label(page, 'Цена, ₽').nth(1).fill('61990'); await page.waitForTimeout(250);
+  await go(page, '#/buy'); await go(page, '#/item/' + flat); await label(page, 'Цена, ₽').nth(1).fill('4990'); await page.waitForTimeout(250);
   await publish(page); await page.waitForFunction(() => /Сохранено|Обновлено/.test(document.querySelector('.state').textContent));
-  assert.equal(g.messages.length, 1); const c = g.catalog(), deck = c.items.find((i) => i.id === 'deck'), ip = c.items.find((i) => i.id === 'ip17');
-  assert.equal(deck.price, 61500); assert.equal(ip.mem[0][1], 61990); assert.equal(ip.price, 61990); assert.equal(c.items.length, data(read('data/catalog.js')).items.length); assert.equal(g.site().shop.tel, '+79120001122');
+  assert.equal(g.messages.length, 1); const c = g.catalog(), deck = c.items.find((i) => i.id === 'deck'), ip = c.items.find((i) => i.id === flat);
+  assert.equal(deck.price, 61500); assert.equal(ip.mem[0][1], 4990); assert.equal(ip.price, 4990); assert.equal(c.items.length, data(read('data/catalog.js')).items.length); assert.equal(g.site().shop.tel, '+79120001122');
   override = { 'data/catalog.js': g.file('data/catalog.js'), 'data/site.js': g.file('data/site.js') };
   try {
     const site = await page.context().newPage(); await site.goto(base + '/'); await site.waitForFunction(() => window.T59);
@@ -124,7 +125,7 @@ test('новый товар с фото: белый фон убирается, �
 
 test('чужие правки за это время сохраняются, даже если успели между проверкой и записью', async () => {
   const g = github(), page = await open(g); await enter(page); await ready(page);
-  await page.fill('[type=search]', 'steam deck'); await page.locator('.it-e input').first().fill('50000'); await page.waitForTimeout(200);
+  await page.fill('[type=search]', 'steam deck oled 512'); await page.locator('.it-e input').first().fill('50000'); await page.waitForTimeout(200);
   g.edit('catalog', (d) => { d.items.find((i) => i.id === 'neo').price = 111; }); g.race = () => g.edit('site', (d) => { d.shop.city = 'Другой'; });
   await publish(page); await page.waitForFunction(() => /Сохранено|Обновлено/.test(document.querySelector('.state').textContent));
   const p = (id) => g.catalog().items.find((i) => i.id === id).price; assert.equal(p('deck'), 50000); assert.equal(p('neo'), 111); assert.equal(g.site().shop.city, 'Другой');
@@ -132,7 +133,7 @@ test('чужие правки за это время сохраняются, д�
 });
 
 test('таблица вариантов: цена и списки кнопок собираются из неё, цвет переименовывается вместе', async () => {
-  const g = github(); g.edit('catalog', (d) => { const i = d.items.find((x) => x.id === 'np3'); i.vars = [['12/256 ГБ', 'eSIM', 'Black', 50000], ['12/256 ГБ', 'eSIM', 'White', 51000], ['16/512 ГБ', 'eSIM', 'Black', 60000]]; i.mem = [['12/256 ГБ', 50000], ['16/512 ГБ', 60000]]; i.sim = [['eSIM', 0]]; i.price = 50000; });
+  const g = github(); g.edit('catalog', (d) => { const i = d.items.find((x) => x.id === 'np3'); i.vars = [['12/256 ГБ', 'eSIM', 'Black', 50000], ['12/256 ГБ', 'eSIM', 'White', 51000], ['16/512 ГБ', 'eSIM', 'Black', 60000]]; i.mem = [['12/256 ГБ', 50000], ['16/512 ГБ', 60000]]; i.sim = [['eSIM', 0]]; i.price = 50000; i.colors = [['Black', '#2A2B2E'], ['White', '#F2F2F0']]; delete i.photos; }); g.commits.c0 = g.commits[g.head]; g.head = 'c0';
   const page = await open(g); await enter(page); await ready(page); await go(page, '#/item/np3'); await shot(page, 'varianty'); await page.waitForTimeout(200); assert.equal(await page.textContent('.state'), 'Всё опубликовано');
   await page.locator('.c4 .n').first().fill('47000'); await label(page, 'Название цвета').first().fill('Чёрный'); await label(page, 'Название цвета').first().press('Tab'); await page.waitForTimeout(200);
   await publish(page); await page.waitForFunction(() => /Сохранено|Обновлено/.test(document.querySelector('.state').textContent));
@@ -142,7 +143,8 @@ test('таблица вариантов: цена и списки кнопок �
 });
 
 test('ошибки не дают опубликовать, товар первого экрана не удалить, старую версию можно вернуть', async () => {
-  const g = github(), page = await open(g); await enter(page); await ready(page);
+  const g = github(); g.edit('catalog', (d) => { const i = d.items.find((x) => x.id === 'neo'); i.colors = [['White', '#F2F2F0']]; delete i.photos; }); g.commits.c0 = g.commits[g.head]; g.head = 'c0';
+  const page = await open(g); await enter(page); await ready(page);
   await go(page, '#/item/ip18pro'); assert.equal(await page.locator('text=Удалить товар').count(), 0);
   /* единственный цвет без названия — не ошибка */
   await go(page, '#/item/neo'); await label(page, 'Название цвета').fill(''); await label(page, 'Название цвета').press('Tab'); await page.waitForTimeout(200); await page.click('header .b.red'); assert.match(await page.textContent('dialog'), /Опубликовать на сайте/); await page.keyboard.press('Escape'); await label(page, 'Название цвета').fill('White'); await label(page, 'Название цвета').press('Tab');

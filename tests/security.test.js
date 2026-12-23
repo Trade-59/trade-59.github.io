@@ -46,7 +46,7 @@ async function open(url, { cart, mocks = {} } = {}) {
 const openCart = (page) => page.evaluate(() => window.T59.openCart());
 const lines = (page) => page.$$eval('.ci', (a) => a.map((x) => ({ name: x.querySelector('.ci-n').textContent, cfg: x.querySelector('.ci-c').textContent, q: x.querySelector('.qty span').textContent, sum: +x.querySelector('.ci-p').textContent.replace(/\D/g, '') })));
 const total = (page) => page.$eval('.cd-tot b', (b) => +b.textContent.replace(/\D/g, ''));
-const SWITCH = { name: 'Nintendo Switch 2', cfg: 'Black', brand: 'Nintendo' };
+const SWITCH = { name: 'Nintendo Switch 2', cfg: '', brand: 'Nintendo' };
 async function sample(page) { return page.evaluate(() => { const i = ITEMS.find((x) => x.id === 'ps5pro'); return { name: i.name, cfg: [i.mem[0] && i.mem[0][0], i.sim.length > 1 && i.sim[0][0], i.colors[0] && i.colors[0][0]].filter(Boolean).join(', ') || i.cfg, price: i.price }; }); }
 
 test('4. цена из памяти браузера не используется, сумма считается по каталогу', async () => {
@@ -57,12 +57,15 @@ test('4. цена из памяти браузера не используетс
   await page.context().close();
 });
 
-test('4. все варианты всех товаров попадают в корзину по цене со страницы товара и переживают перезагрузку', async () => {
+/* корзина хранит всё сразу, поэтому берём товары со своей таблицей цен — каждый третий, остальные — каждый двадцатый */
+test('4. варианты товаров попадают в корзину по цене со страницы товара и переживают перезагрузку', async () => {
   const page = await open('/');
   const bad = await page.evaluate(() => {
     const out = []; let n = 0;
-    ITEMS.forEach((i) => (i.mem.length ? i.mem : [null]).forEach((m) => (i.sim.length ? i.sim : [null]).forEach((s) => (i.colors.length ? i.colors : [null]).forEach((c) => {
-      const cfg = [m && m[0], i.sim.length > 1 && s[0], c && c[0]].filter(Boolean).join(', ') || i.cfg, price = (m ? m[1] : i.price) + (s ? s[1] : 0); n++;
+    ITEMS.filter((i, k) => i.id === 'ip18pro' || k % (i.vars ? 3 : 20) === 0).forEach((i) => (i.mem.length ? i.mem : [null]).forEach((m) => (i.sim.length ? i.sim : [null]).forEach((s) => (i.colors.length ? i.colors : [null]).forEach((c) => {
+      const cfg = [m && m[0], i.sim.length > 1 && s[0], c && c[0]].filter(Boolean).join(', ') || i.cfg, v = i.vars && i.vars.find((x) => x[0] === (m ? m[0] : '') && x[1] === (s ? s[0] : '') && x[2] === (c ? c[0] : '')), price = i.vars ? (v ? v[3] : 0) : (m ? m[1] : i.price) + (s ? s[1] : 0);
+      if (!price) { if (T59.addItem({ name: i.name, cfg, price: 1 }, 1)) out.push(['продаётся вариант, которого нет', i.name, cfg]); return; }
+      n++;
       if (!T59.addItem({ name: i.name, cfg, price: 1 }, 1)) { out.push(['не добавлен', i.name, cfg]); return; }
       const saved = JSON.parse(localStorage.getItem('t59-cart')).find((x) => x.name === i.name && x.cfg === cfg);
       if (saved.price !== price || !(price > 0)) out.push([i.name, cfg, saved.price, price]);
@@ -73,6 +76,20 @@ test('4. все варианты всех товаров попадают в к�
   const n = await page.evaluate(() => window.variants); assert.ok(n > 75);
   await page.reload(); await page.waitForFunction(() => window.T59); await openCart(page);
   assert.equal((await lines(page)).length, n);
+  await page.context().close();
+});
+
+test('каталог: цена на карточке, странице и в списке вариантов совпадает, фото на месте', async () => {
+  const page = await open('/');
+  const r = await page.evaluate(() => {
+    const bad = [], t = { m: 0, s: 0, c: 0 };
+    ITEMS.forEach((i) => { const f = T59_first(i); if (T59_price(i, f.m, f.s, f.c) !== i.price) bad.push(['цена', i.id]);
+      /* любая кнопка приводит к варианту, который есть в продаже, и сама остаётся выбранной */
+      ['m', 's', 'c'].forEach((k) => ({ m: i.mem, s: i.sim, c: i.colors })[k].forEach((_, n) => { const x = T59_fit(i, { ...f, [k]: n }, k); if (x[k] !== n || !T59_price(i, x.m, x.s, x.c)) bad.push(['выбор', i.id, k, n]); })); });
+    return { bad, photos: [...new Set(ITEMS.flatMap((i) => Object.values(i.photos || {}).flat()))] };
+  });
+  assert.deepEqual(r.bad, []);
+  assert.deepEqual(r.photos.filter((p) => !fs.existsSync(path.join(ROOT, p)) || !fs.existsSync(path.join(ROOT, p.replace('img/p/', 'img/s/')))), []);
   await page.context().close();
 });
 
