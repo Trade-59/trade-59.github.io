@@ -6,7 +6,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trade59 — магазин электроники в Перми</title>
-<link rel="stylesheet" href="privacy.css">
 <style>
 html{scroll-behavior:smooth}
 body{margin:0;background:#F7F6F2}
@@ -2539,7 +2538,7 @@ html.bk-lock{overflow:hidden}
 <a class="c5-b" href="https://t.me/Trade59"><span class="oi oi-tg" aria-hidden="true"></span>Telegram</a>
 </div>
 </div>
-<div class="c5-mw"><a class="c5-map" href="https://yandex.ru/maps/org/trade59/231406460041/">
+<a class="c5-map" href="https://yandex.ru/maps/org/trade59/231406460041/">
 <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
 <pattern id="c5blk" width="76" height="62" patternUnits="userSpaceOnUse"><rect x="6" y="6" width="64" height="50" rx="7" fill="#15171B"/></pattern>
@@ -2562,7 +2561,6 @@ html.bk-lock{overflow:hidden}
 <span class="c5-lbl"><b>Trade59</b><span>ул. Революции, 22</span></span>
 <span class="c5-open">Открыть в Яндекс Картах<span class="oi-go" aria-hidden="true"></span></span>
 </a>
-<button class="c5-show" type="button" data-map-on><b>Показать карту Яндекса</b><span>Яндекс получит ваш IP и сможет сохранить cookie</span></button></div>
 </div>
 </div>
 </section>
@@ -2596,7 +2594,7 @@ html.bk-lock{overflow:hidden}
 </div>
 <div class="ftr-b">
 <span>© 2010–2026 Trade59 · ИП Кислинский Антон Игоревич, ИНН&nbsp;590305609782, ОГРНИП&nbsp;316595800073391</span>
-<span class="ftr-d"><a href="docs.html#data">Данные</a><a href="docs.html#cookie">Cookie</a><button type="button" data-ck-open>Настройки cookie</button><a href="docs.html#delete">Удалить данные</a><a href="docs.html#company">Реквизиты</a></span>
+<span class="ftr-d"><a href="docs.html#data">Данные</a><a href="docs.html#cookie">Cookie</a><a href="docs.html#delete">Удалить данные</a><a href="docs.html#company">Реквизиты</a></span>
 </div>
 </div>
 </footer>
@@ -3918,7 +3916,7 @@ window.T59_DHD="img/hero/t59-dhd.webp";
 (function(){
   /* ---------- учёт нажатий ----------
      Сайт ничего не записывает и не отправляет. Если появится Яндекс Метрика, счётчик (window.ym, window.T59_YM_ID)
-     нужно загружать только после согласия, см. privacy.js: тогда события уйдут в неё целями. */
+     нужно загружать только после согласия посетителя: тогда события уйдут в неё целями. */
   function track(ev, v){ try { if (window.ym && window.T59_YM_ID) window.ym(window.T59_YM_ID, 'reachGoal', ev + '_' + v); } catch(e){} }
   window.T59_track = track;
 
@@ -4865,7 +4863,6 @@ document.addEventListener('click', function(e){
 .c5-pin b small{display:block;font-weight:400;font-size:11.5px;color:#9DA1A8;margin-top:2px}
 .c5-pin svg{display:block;filter:drop-shadow(0 6px 10px rgba(255,59,36,.45))}
 </style>
-<script src="privacy.js"></script>
 <script>
 /* Ключ JavaScript API Яндекс Карт (кабинет разработчика, ограничение по HTTP Referer: trade-59.github.io, trade59.ru) */
 window.T59_YMAPS_KEY = window.T59_YMAPS_KEY || 'aef40eef-5e98-440e-9ad1-0b9f7ded844d';
@@ -4902,11 +4899,11 @@ window.T59_YMAPS_KEY = window.T59_YMAPS_KEY || 'aef40eef-5e98-440e-9ad1-0b9f7ded
     return el;
   }
   function fallback(){ if (!box) return; var m = box.parentNode; if (m){ m.classList.remove('c5-js'); m.classList.add('c5-widget'); var w = widget(); m.replaceChild(w, box); box = w; } }
-  /* карта загружается, только если посетитель разрешил её (privacy.js) и до неё почти долистали */
+  /* карта показывается всем без нажатия; загружается, когда до неё почти долистали */
+  /* записи прежних версий сайта больше не нужны */
+  try { ['t59-consent', 't59-ab-log', 't59-ab-n'].forEach(function(k){ localStorage.removeItem(k); }); } catch(e){}
   function mount(){
     var m = document.querySelector('.c5-map'); if (!m) return;
-    var on = window.T59_consent.ok('map'); m.parentNode.classList.toggle('c5-on', on);
-    if (!on){ if (box){ box.remove(); box = null; ok = false; m.classList.remove('c5-live', 'c5-js', 'c5-widget', 'c5-ok'); } return; }
     if (!box){
       if (m.getBoundingClientRect().top > innerHeight + 600) return;
       var js = !!window.T59_YMAPS_KEY; box = js ? jsMap() : widget(); m.classList.add('c5-live', js ? 'c5-js' : 'c5-widget');
@@ -4914,8 +4911,6 @@ window.T59_YMAPS_KEY = window.T59_YMAPS_KEY || 'aef40eef-5e98-440e-9ad1-0b9f7ded
     if (box.parentNode !== m){ m.classList.add('c5-live', box.tagName === 'IFRAME' ? 'c5-widget' : 'c5-js'); m.insertBefore(box, m.firstChild); if (ok) shown(); }
   }
   mount(); addEventListener('scroll', function(){ if (!box) mount(); }, { passive: true });
-  document.addEventListener('t59-consent', mount);
-  document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('[data-map-on]')) window.T59_consent.allow('map'); });
   var root = document.getElementById('root'); if (root) new MutationObserver(mount).observe(root, { childList: true, subtree: true });
 })();
 </script>
@@ -5277,7 +5272,7 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 @media(prefers-reduced-motion:reduce){.ov .pm-mem button.on,.ov .sim7 button.on,.p18-mem button.on{animation:none}}
 </style>
 <style>
-/* v42: согласия, карта по разрешению, видимые границы полей и ссылки в тексте */
+/* v42: согласия, видимые границы полей и ссылки в тексте */
 .skip{position:fixed;left:12px;top:-60px;z-index:300;padding:12px 18px;border-radius:8px;background:#fff;color:#0A0B0C;font:600 15px var(--ft)}.skip:focus{top:12px}
 .t59 .inp,.t59 .ti-in,.ov .cd-form input:not([type=checkbox]){border-color:rgba(255,255,255,.4)!important}
 .t59 .inp:focus,.t59 .ti-in:focus,.ov .cd-form input:not([type=checkbox]):focus{box-shadow:0 0 0 2px #fff!important}
@@ -5286,11 +5281,8 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 .ov .cd-chk{flex-direction:row!important;justify-content:flex-start!important;text-align:left}.ov .cd-chk>span{flex:1;font-size:14px;color:#D5D7DB}
 .cd-chk.agr{flex-wrap:wrap;margin-top:0}.cd-chk.agr span{flex:1;min-width:0}.cd-chk.agr em{flex-basis:100%}
 .t59 .muted a,.t59 #repair p a,.ov .inf li a,.ov .cd-legal a,.t59 .agr a,.ov .agr a{text-decoration:underline!important;text-underline-offset:3px}
-.ftr-d{display:flex;gap:8px 20px;flex-wrap:wrap}.t59 .ftr-d button{padding:0;border:0;background:none;color:inherit;font-size:inherit;cursor:pointer}.t59 .ftr-d button:hover{color:#fff}
-.c5-mw{position:relative;display:grid}
-.c5-show{position:absolute;right:20px;top:20px;z-index:3;display:flex;flex-direction:column;gap:2px;max-width:calc(100% - 40px);padding:12px 16px;border:1px solid rgba(255,255,255,.4);border-radius:var(--r1);background:#141518;color:#fff;text-align:left;cursor:pointer}
-.c5-show b{font-size:15px;font-weight:600}.c5-show span{font-size:12.5px;color:#C9CBD0}.c5-show:hover{border-color:#fff}.c5-on .c5-show{display:none}
-@media(max-width:760px){.c5-mw:not(.c5-on) .c5-lbl{display:none}.ov .cd-tot span{max-width:120px;line-height:1.25}}
+.ftr-d{display:flex;gap:8px 20px;flex-wrap:wrap}
+@media(max-width:760px){.ov .cd-tot span{max-width:120px;line-height:1.25}}
 </style>
 <script>
 /* v42: клавиатура и программы чтения с экрана, общее для всех блоков */
