@@ -2843,6 +2843,7 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
   .t59 .pc .pc-img .pc-badge{right:10px!important}
   .t59 .pc .pc-img .pc-brand.lg2 img{height:17px!important;max-width:64px!important}
 }
+.t59 .pm-chip.lg2 img,.pm-chip.lg2 img{max-width:110px!important}
 </style>
 </head>
 <body>
@@ -4087,19 +4088,20 @@ window.T59_SPECS = {
 
 </script>
 <script>
-window.T59_LOGO={"Apple": "img/logo-apple.svg", "PlayStation": "img/logo-playstation.svg", "Xiaomi": "img/logo-xiaomi.svg", "Samsung": "img/logo-samsung.svg"};
-window.T59_LOGO_W={"Apple": "img/logo/w-apple.svg", "PlayStation": "img/logo/w-playstation.svg", "Xiaomi": "img/logo/w-xiaomi.svg", "Samsung": "img/logo/w-samsung.svg"};
+window.T59_LOGO={"Apple": "img/logo-apple.svg", "PlayStation": "img/logo-playstation.svg", "Xiaomi": "img/logo-xiaomi.svg", "Samsung": "img/logo-samsung-full.svg", "Google": "img/logo-google.svg", "Meta": "img/logo-meta.svg", "Яндекс": "img/logo-yandex.svg", "Marshall": "img/logo-marshall.svg", "Valve": "img/logo-valve.svg", "WHOOP": "img/logo-whoop.svg", "Microsoft": "img/logo-microsoft.svg", "Lenovo": "img/logo-lenovo.svg"};
+/* белые значки для тёмного фона и кнопок-фильтров; у кого значка нет, там остаётся название */
+window.T59_LOGO_W={"Apple": "img/logo/w-apple.svg", "PlayStation": "img/logo/w-playstation.svg", "Xiaomi": "img/logo/w-xiaomi.svg", "Samsung": "img/logo/w-samsung.svg", "Meta": "img/logo/w-meta.svg", "Яндекс": "img/logo/w-yandex.svg", "Microsoft": "img/logo/w-microsoft.svg"};
 (function(){
   function brandOf(it){ return it.cat === 'dyson' ? 'Dyson' : it.brand; }
-  function logo(b){ return (window.T59_LOGO_W||window.T59_LOGO)[b]; }
-  function ico(b, dark){ var i = document.createElement('img'); i.src = (dark && window.T59_LOGO[b]) || logo(b); i.alt = b; i.title = b; i.draggable = false; return i; }
+  function logo(b, white){ return (white ? window.T59_LOGO : window.T59_LOGO_W)[b]; }
+  function ico(b, white){ var i = document.createElement('img'); i.src = logo(b, white); i.alt = b; i.title = b; i.draggable = false; return i; }
   function byName(n){ return ITEMS.filter(function(i){ return i.name === n; })[0]; }
   function views(it){ var G = window.T59_GAL[it.id]; if (!G) return null; var gc = G[it.colors[0][0]]; return Object.keys(gc).map(function(v){ return { v: v, src: T59_sm(gc[v]) }; }); }
   function pics(){
     document.querySelectorAll('.pc').forEach(function(c){ var n = c.querySelector('.pc-n'); if (!n) return;
       var it = byName(n.textContent.trim()); if (!it) return;
       var br = c.querySelector('.pc-brand');
-      if (br && logo(brandOf(it)) && !br.classList.contains('lg2')){ br.classList.add('lg2'); br.textContent = ''; br.appendChild(ico(brandOf(it), !!views(it))); }
+      if (br && logo(brandOf(it), !!views(it)) && !br.classList.contains('lg2')){ br.classList.add('lg2'); br.textContent = ''; br.appendChild(ico(brandOf(it), !!views(it))); }
       var vs = views(it); if (!vs) return;
       var im = c.querySelector('.pc-img'); if (!im) return; im.querySelectorAll('.pc-pic:not(.gx)').forEach(function(x){ x.remove(); }); if (im.querySelector('.pc-pic')) return;
       var p = document.createElement('img'); p.className = 'pc-pic gx'; p.alt = ''; p.draggable = false; p.loading = 'lazy'; p.decoding = 'async'; p.src = vs[0].src; p.dataset.v = vs[0].v; im.appendChild(p); im.classList.add('wh');
@@ -4115,7 +4117,7 @@ window.T59_LOGO_W={"Apple": "img/logo/w-apple.svg", "PlayStation": "img/logo/w-p
       var i = document.createElement('img'); i.className = 'ci-pic'; i.src = T59_sm(src); i.alt = ''; i.draggable = false; th.appendChild(i); th.classList.add('has-pic'); th.classList.toggle('wh', T59_white(src)); });
     var pm = document.querySelector('.pm'), pn = pm && pm.querySelector('.pm-n'), chip = pm && pm.querySelector('.pm-chip');
     if (chip && pn && !chip.classList.contains('lg2')){ var it2 = byName(pn.textContent.trim());
-      if (it2 && logo(brandOf(it2))){ chip.classList.add('lg2'); chip.textContent = ''; chip.appendChild(ico(brandOf(it2), !!chip.closest('.wh'))); } }
+      if (it2 && logo(brandOf(it2), !!chip.closest('.wh'))){ chip.classList.add('lg2'); chip.textContent = ''; chip.appendChild(ico(brandOf(it2), !!chip.closest('.wh'))); } }
   }
   var raf = 0; function sched(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; pics(); }); }
   /* стрелки в окнах товара */
