@@ -2603,257 +2603,28 @@ html.bk-lock{overflow:hidden}
 </footer>
 </div>
 </template>
+<script src="data/catalog.js"></script>
 <script>
 class DCLogic{constructor(p){this.props=p||{};}setState(o){this.state=Object.assign({},this.state,o);schedule();}}
 const NB = ' ';
 function rub(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NB) + NB + '₽'; }
 
-/* Каталог: виды техники → бренды → товары. Цены примерные (ноябрь 2026), для демо. */
-const SIM3 = [['SIM + eSIM', 0], ['eSIM', -4000], ['2 SIM', 9000]];
-const SIMESIM = [['eSIM', 0]];
-const SIM2 = [['SIM + eSIM', 0], ['2 SIM', 3000]];
-const TYPES = [
-  { id: 'phones', label: 'Смартфоны', ic: 'iphone' },
-  { id: 'tablets', label: 'Планшеты', ic: 'tablet' },
-  { id: 'laptops', label: 'Ноутбуки', ic: 'macbook' },
-  { id: 'watch', label: 'Часы', ic: 'watch' },
-  { id: 'audio', label: 'Наушники и колонки', ic: 'audio' },
-  { id: 'dyson', label: 'Dyson', ic: 'dyson' },
-  { id: 'consoles', label: 'Приставки', ic: 'console' },
-  { id: 'tv', label: 'ТВ и мониторы', ic: 'tv' },
-  { id: 'vr', label: 'VR', ic: 'vr' },
-  { id: 'drones', label: 'Квадрокоптеры', ic: 'drone' },
-  { id: 'photo', label: 'Фото и видео', ic: 'camera' },
-  { id: 'transport', label: 'Электротранспорт', ic: 'scooter' },
-  { id: 'home', label: 'Для дома', ic: 'home' }
-];
-const P = (o) => o;
-const ITEMS = [
-  // ---------- смартфоны ----------
-  P({ id: 'ip18pro', cat: 'phones', brand: 'Apple', name: 'Apple iPhone 18 Pro', k: 'phone', badge: 'Новинка', pop: 100,
-    specs: [['Экран', '6,3″ Super Retina XDR, ProMotion 120 Гц'], ['Процессор', 'A20 Pro'], ['Камеры', '48 Мп Pro Fusion, фронтальная 18 Мп'], ['Вес', '211 г']],
-    colors: [['Burgundy', '#7A2440'], ['Black', '#34363B'], ['Silver', '#D6D7DA'], ['Glacier', '#86A4CC']],
-    mem: [['256 ГБ', 108990], ['512 ГБ', 126990], ['1024 ГБ', 158990], ['2048 ГБ', 209990]], sim: SIM3 }),
-  P({ id: 'ipduo', cat: 'phones', brand: 'Apple', name: 'Apple iPhone Duo', k: 'phone', badge: 'Новинка', pop: 1,
-    specs: [['Экран', '7,6″ складной Super Retina XDR'], ['Внешний экран', '5,4″ Super Retina XDR'], ['Процессор', 'A20 Pro'], ['Камеры', '48 + 48 Мп Dual Fusion, фронтальная 12 Мп'], ['Корпус', 'Титановая рамка и шарнир'], ['Аккумулятор', 'До 44 часов видео на внешнем экране']],
-    colors: [['Star White', '#ECEAE4'], ['Night Sky', '#2E3746']],
-    mem: [['256 ГБ', 179990], ['512 ГБ', 197990], ['1024 ГБ', 229990]], sim: SIM3 }),
-  P({ id: 'ip17pro', cat: 'phones', brand: 'Apple', name: 'Apple iPhone 17 Pro', k: 'phone', pop: 95,
-    specs: [['Экран', '6,3″ Super Retina XDR, ProMotion 120 Гц'], ['Процессор', 'A19 Pro'], ['Камеры', '48 Мп Pro Fusion, фронтальная 18 Мп'], ['Корпус', 'Алюминиевый unibody'], ['Размеры и вес', '150 × 71,9 × 8,75 мм, 206 г'], ['Аккумулятор', 'До 33 часов видео']],
-    colors: [['Cosmic Orange', '#E8743B'], ['Deep Blue', '#2F3B57'], ['Silver', '#E3E4E6']],
-    mem: [['256 ГБ', 89990], ['512 ГБ', 106990], ['1024 ГБ', 129990]], sim: SIM3 }),
-  P({ id: 'ip17', cat: 'phones', brand: 'Apple', name: 'Apple iPhone 17', k: 'phone', pop: 90,
-    specs: [['Экран', '6,3″ Super Retina XDR, ProMotion 120 Гц'], ['Процессор', 'A19'], ['Камеры', '48 + 48 Мп, фронтальная 18 Мп'], ['Размеры и вес', '149,6 × 71,5 × 7,95 мм, 177 г'], ['Аккумулятор', 'До 30 часов видео']],
-    colors: [['Black', '#2A2B2E'], ['White', '#F2F2F0'], ['Mist Blue', '#AFC3DA'], ['Sage', '#B7C3A8'], ['Lavender', '#CDB9E0']],
-    mem: [['256 ГБ', 59990], ['512 ГБ', 72990]], sim: SIM3 }),
-  P({ id: 'ip16', cat: 'phones', brand: 'Apple', name: 'Apple iPhone 16', k: 'phone', pop: 70,
-    specs: [['Экран', '6,1″ Super Retina XDR'], ['Процессор', 'A18'], ['Камеры', '48 + 12 Мп'], ['Кнопка', 'Camera Control']],
-    colors: [['Black', '#2A2B2E'], ['White', '#F2F2F0'], ['Pink', '#F1C7D3'], ['Teal', '#9FC9C4'], ['Ultramarine', '#5C6FD6']],
-    mem: [['128 ГБ', 49990], ['256 ГБ', 57990]], sim: SIM3 }),
-  P({ id: 's25u', cat: 'phones', brand: 'Samsung', name: 'Samsung Galaxy S25 Ultra', k: 'phone', pop: 85,
-    specs: [['Экран', '6,9″ QHD+ Dynamic AMOLED 2X, 120 Гц'], ['Процессор', 'Snapdragon 8 Elite for Galaxy'], ['Камеры', '200 + 50 + 50 (5×) + 10 (3×) Мп'], ['Аккумулятор', '5000 мАч, 45 Вт'], ['Защита', 'IP68'], ['Стилус', 'S Pen в комплекте']],
-    colors: [['Titanium Gray', '#7C7F84'], ['Titanium Black', '#2B2C2F'], ['Titanium Silverblue', '#A9B6C6'], ['Titanium Whitesilver', '#E6E6E3']],
-    mem: [['12/256 ГБ', 79990], ['12/512 ГБ', 89990], ['12/1024 ГБ', 109990]], sim: SIM2 }),
-  P({ id: 's25', cat: 'phones', brand: 'Samsung', name: 'Samsung Galaxy S25', k: 'phone', pop: 60,
-    specs: [['Экран', '6,2″ Dynamic AMOLED 2X, 120 Гц'], ['Процессор', 'Snapdragon 8 Elite for Galaxy'], ['Память', '12 ГБ оперативной'], ['Аккумулятор', '4000 мАч'], ['Защита', 'IP68']],
-    colors: [['Navy', '#2E3550'], ['Icyblue', '#C7D8E6'], ['Mint', '#C9E2D3'], ['Silver Shadow', '#C3C5C8']],
-    mem: [['12/128 ГБ', 52990], ['12/256 ГБ', 56990]], sim: SIM2 }),
-  P({ id: 'flip7', cat: 'phones', brand: 'Samsung', name: 'Samsung Galaxy Z Flip7', k: 'phone', pop: 55,
-    specs: [['Основной экран', '6,9″ Dynamic AMOLED 2X'], ['Внешний экран', '4,1″ FlexWindow'], ['Процессор', 'Exynos 2500'], ['Аккумулятор', '4300 мАч']],
-    colors: [['Blue Shadow', '#3D4E7A'], ['Jetblack', '#1F2023'], ['Coralred', '#E2654F']],
-    mem: [['12/256 ГБ', 84990], ['12/512 ГБ', 94990]], sim: SIM2 }),
-  P({ id: 'a56', cat: 'phones', brand: 'Samsung', name: 'Samsung Galaxy A56', k: 'phone', pop: 75,
-    specs: [['Экран', '6,7″ Super AMOLED, 120 Гц'], ['Процессор', 'Exynos 1580'], ['Камера', 'Основная 50 Мп'], ['Аккумулятор', '5000 мАч, 45 Вт'], ['Защита', 'IP67']],
-    colors: [['Olive', '#6E7A5A'], ['Graphite', '#3A3B3E'], ['Lightgray', '#CFD0D2'], ['Pink', '#E7C3CC']],
-    mem: [['8/128 ГБ', 27990], ['8/256 ГБ', 31990]], sim: SIM2 }),
-  P({ id: 'x15tpro', cat: 'phones', brand: 'Xiaomi', name: 'Xiaomi 15T Pro', k: 'phone', pop: 65,
-    specs: [['Экран', '6,83″ AMOLED, 144 Гц'], ['Процессор', 'MediaTek Dimensity 9400+'], ['Камеры', 'Оптика Leica'], ['Аккумулятор', '5500 мАч']],
-    colors: [['Black', '#232427'], ['Gray', '#8C8E92'], ['Mocha Gold', '#B99B7A']],
-    mem: [['12/256 ГБ', 49990], ['12/512 ГБ', 54990], ['12/1024 ГБ', 64990]], sim: SIM2 }),
-  P({ id: 'rn14pro', cat: 'phones', brand: 'Xiaomi', name: 'Xiaomi Redmi Note 14 Pro', k: 'phone', pop: 72,
-    specs: [['Экран', '6,67″ AMOLED, 120 Гц'], ['Процессор', 'MediaTek Dimensity 7300-Ultra'], ['Камера', '200 Мп'], ['Аккумулятор', '5500 мАч']],
-    colors: [['Midnight Black', '#202124'], ['Ocean Blue', '#3E6E9E'], ['Lavender Purple', '#B8A6D6']],
-    mem: [['8/256 ГБ', 22990], ['12/512 ГБ', 27990]], sim: SIM2 }),
-  P({ id: 'px10pro', cat: 'phones', brand: 'Google', name: 'Google Pixel 10 Pro', k: 'phone', pop: 50,
-    specs: [['Экран', '6,3″ OLED, 120 Гц'], ['Процессор', 'Google Tensor G5'], ['Камеры', '50 + 48 + 48 (5×) Мп'], ['Память', '16 ГБ оперативной']],
-    colors: [['Obsidian', '#2A2B2E'], ['Porcelain', '#ECE7DE'], ['Moonstone', '#8E98A6']],
-    mem: [['16/128 ГБ', 79990], ['16/256 ГБ', 86990]], sim: SIM2 }),
-  P({ id: 'np3', cat: 'phones', brand: 'Nothing', name: 'Nothing Phone (3)', k: 'phone', pop: 45,
-    specs: [['Экран', '6,67″ AMOLED, 120 Гц'], ['Процессор', 'Snapdragon 8s Gen 4'], ['Аккумулятор', '5150 мАч'], ['Сзади', 'Glyph Matrix']],
-    colors: [['Black', '#1F2023'], ['White', '#EDEDEB']],
-    mem: [['12/256 ГБ', 57990], ['16/512 ГБ', 67990]], sim: SIM2 }),
-  P({ id: 'op13', cat: 'phones', brand: 'OnePlus', name: 'OnePlus 13', k: 'phone', pop: 48,
-    specs: [['Экран', '6,82″ AMOLED, 120 Гц'], ['Процессор', 'Snapdragon 8 Elite'], ['Камеры', 'Hasselblad, 50 + 50 + 50 Мп'], ['Аккумулятор', '6000 мАч']],
-    colors: [['Black Eclipse', '#1F2023'], ['Midnight Ocean', '#23324F'], ['Arctic Dawn', '#E7E8EA']],
-    mem: [['12/256 ГБ', 59990], ['16/512 ГБ', 69990]], sim: SIM2 }),
-  // ---------- планшеты ----------
-  P({ id: 'ipadpro11', cat: 'tablets', brand: 'Apple', name: 'Apple iPad Pro 11 (M4)', k: 'tablet', pop: 70,
-    specs: [['Экран', '11″ Ultra Retina XDR, tandem OLED, 120 Гц'], ['Процессор', 'Apple M4'], ['Толщина и вес', '5,3 мм, 446 г'], ['Стилус', 'Apple Pencil Pro']],
-    colors: [['Space Black', '#2A2B2E'], ['Silver', '#DCDDDF']], mem: [['256 ГБ', 82990], ['512 ГБ', 99990], ['1024 ГБ', 139990]] }),
-  P({ id: 'ipadair', cat: 'tablets', brand: 'Apple', name: 'Apple iPad Air 11 (M3)', k: 'tablet', pop: 75,
-    specs: [['Экран', '11″ Liquid Retina'], ['Процессор', 'Apple M3'], ['Стилус', 'Apple Pencil Pro'], ['Связь', 'Wi‑Fi']],
-    colors: [['Space Gray', '#5E6066'], ['Blue', '#AFC2DA'], ['Purple', '#C9BCDB'], ['Starlight', '#E8E1D3']], mem: [['128 ГБ', 54990], ['256 ГБ', 64990]] }),
-  P({ id: 'ipad11', cat: 'tablets', brand: 'Apple', name: 'Apple iPad 11 (A16)', k: 'tablet', pop: 80,
-    specs: [['Экран', '11″ Liquid Retina'], ['Процессор', 'A16'], ['Связь', 'Wi‑Fi']],
-    colors: [['Blue', '#A9C3DE'], ['Pink', '#F0C9D3'], ['Yellow', '#F2DE8C'], ['Silver', '#DCDDDF']], mem: [['128 ГБ', 34990], ['256 ГБ', 42990]] }),
-  P({ id: 'ipadmini', cat: 'tablets', brand: 'Apple', name: 'Apple iPad mini (A17 Pro)', k: 'tablet', pop: 55,
-    specs: [['Экран', '8,3″ Liquid Retina'], ['Процессор', 'A17 Pro'], ['Стилус', 'Apple Pencil Pro']],
-    colors: [['Space Gray', '#5E6066'], ['Blue', '#AFC2DA'], ['Purple', '#C9BCDB'], ['Starlight', '#E8E1D3']], mem: [['128 ГБ', 44990], ['256 ГБ', 52990]] }),
-  P({ id: 'tabs10fe', cat: 'tablets', brand: 'Samsung', name: 'Samsung Galaxy Tab S10 FE', k: 'tablet', pop: 50,
-    specs: [['Экран', '10,9″, 90 Гц'], ['Процессор', 'Exynos 1580'], ['Защита', 'IP68'], ['Стилус', 'S Pen в комплекте']],
-    colors: [['Gray', '#6E7074'], ['Silver', '#D3D4D6'], ['Blue', '#AFC2DA']], mem: [['8/128 ГБ', 37990], ['8/256 ГБ', 42990]] }),
-  P({ id: 'pad7', cat: 'tablets', brand: 'Xiaomi', name: 'Xiaomi Pad 7', k: 'tablet', pop: 60,
-    specs: [['Экран', '11,2″ 3.2K, 144 Гц'], ['Процессор', 'Snapdragon 7+ Gen 3'], ['Аккумулятор', '8850 мАч']],
-    colors: [['Graphite Gray', '#4A4C50'], ['Sage Green', '#AEBBA3'], ['Blue', '#A9C0DA']], mem: [['8/128 ГБ', 27990], ['8/256 ГБ', 31990]] }),
-  P({ id: 'honorpad10', cat: 'tablets', brand: 'HONOR', name: 'HONOR Pad 10', k: 'tablet', pop: 40,
-    specs: [['Экран', '12,1″ 2.5K, 120 Гц'], ['Аккумулятор', '10 050 мАч']],
-    colors: [['Gray', '#6E7074'], ['Blue', '#9DB4D2']], mem: [['8/256 ГБ', 24990]] }),
-  // ---------- ноутбуки ----------
-  P({ id: 'mba13', cat: 'laptops', brand: 'Apple', name: 'Apple MacBook Air 13 (M4)', k: 'laptop', pop: 85,
-    specs: [['Экран', '13,6″ Liquid Retina'], ['Процессор', 'Apple M4: 10-ядерный CPU'], ['Память', '16 ГБ'], ['Автономность', 'До 18 часов видео']],
-    colors: [['Sky Blue', '#BCD0E0'], ['Midnight', '#2A2F3A'], ['Starlight', '#E8E1D3'], ['Silver', '#D9DADC']], mem: [['16/256 ГБ', 89990], ['16/512 ГБ', 109990], ['24/512 ГБ', 129990]] }),
-  P({ id: 'mbp14', cat: 'laptops', brand: 'Apple', name: 'Apple MacBook Pro 14 (M5)', k: 'laptop', pop: 70,
-    specs: [['Экран', '14,2″ Liquid Retina XDR'], ['Процессор', 'Apple M5'], ['Память', '16 ГБ'], ['Порты', 'Thunderbolt, HDMI, SDXC, MagSafe']],
-    colors: [['Space Black', '#2A2B2E'], ['Silver', '#D9DADC']], mem: [['16/512 ГБ', 159990], ['16/1024 ГБ', 179990], ['24/1024 ГБ', 199990]] }),
-  P({ id: 'legion5', cat: 'laptops', brand: 'Lenovo', name: 'Lenovo Legion 5 15″', k: 'laptop', pop: 50,
-    specs: [['Тип', 'Игровой ноутбук'], ['Видеокарта', 'NVIDIA GeForce RTX 4060'], ['Экран', '15″, 165 Гц'], ['Память', '16 ГБ / SSD 512 ГБ']],
-    colors: [['Storm Grey', '#4A4C52']], mem: [['16/512 ГБ', 119990], ['32/1024 ГБ', 139990]] }),
-  P({ id: 'katana', cat: 'laptops', brand: 'MSI', name: 'MSI Katana 15', k: 'laptop', pop: 45,
-    specs: [['Тип', 'Игровой ноутбук'], ['Видеокарта', 'NVIDIA GeForce RTX 4060'], ['Экран', '15,6″, 144 Гц'], ['Память', '16 ГБ / SSD 1024 ГБ']],
-    colors: [['Black', '#1F2023']], mem: [['16/1024 ГБ', 99990]] }),
-  P({ id: 'magicbook', cat: 'laptops', brand: 'HONOR', name: 'HONOR MagicBook 14', k: 'laptop', pop: 40,
-    specs: [['Тип', 'Ультрабук'], ['Экран', '14″'], ['Память', '16 ГБ / SSD 512 ГБ']],
-    colors: [['Gray', '#6E7074']], mem: [['16/512 ГБ', 64990]] }),
-  // ---------- часы ----------
-  P({ id: 'awu3', cat: 'watch', brand: 'Apple', name: 'Apple Watch Ultra 3', k: 'watch', pop: 80,
-    specs: [['Корпус', 'Титан, 49 мм'], ['Экран', 'Always‑On Retina, до 3000 нит'], ['Процессор', 'S10'], ['Автономность', 'До 42 часов, до 72 часов в энергосбережении'], ['Защита', 'Водозащита 100 м, IP6X'], ['Навигация', 'Двухчастотный GPS L1 + L5']],
-    colors: [['Natural', '#C9C3B8'], ['Black', '#2A2A2C']] }),
-  P({ id: 'awse3', cat: 'watch', brand: 'Apple', name: 'Apple Watch SE 3 40 мм', k: 'watch', pop: 70,
-    specs: [['Процессор', 'S10'], ['Экран', 'Always‑On Retina']],
-    colors: [['Midnight', '#2A2F3A'], ['Starlight', '#E8E1D3']], mem: [['40 мм', 24990], ['44 мм', 27990]] }),
-  P({ id: 'gw8', cat: 'watch', brand: 'Samsung', name: 'Samsung Galaxy Watch8 44 мм', k: 'watch', pop: 55,
-    specs: [['Процессор', 'Exynos W1000'], ['Система', 'Wear OS']],
-    colors: [['Graphite', '#3A3B3E'], ['Silver', '#D3D4D6']], mem: [['40 мм', 21990], ['44 мм', 24990]] }),
-  P({ id: 'fenix8', cat: 'watch', brand: 'Garmin', name: 'Garmin fēnix 8 AMOLED 47 мм', k: 'watch', pop: 40,
-    specs: [['Экран', 'AMOLED'], ['Автономность', 'До 16 дней'], ['Навигация', 'Мультичастотный GPS, карты']],
-    colors: [['Slate Gray', '#5A5D63']] }),
-  P({ id: 'band10', cat: 'watch', brand: 'Xiaomi', name: 'Xiaomi Smart Band 10', k: 'watch', pop: 75,
-    specs: [['Экран', '1,72″ AMOLED'], ['Автономность', 'До 21 дня']],
-    colors: [['Midnight Black', '#202124'], ['Glacier Silver', '#D3D6DB'], ['Mystic Rose', '#E6C3C6']] }),
-  P({ id: 'gt5', cat: 'watch', brand: 'Huawei', name: 'HUAWEI Watch GT 5 46 мм', k: 'watch', pop: 45,
-    specs: [['Экран', 'AMOLED'], ['Автономность', 'До 14 дней']],
-    colors: [['Black', '#222326'], ['Brown', '#7A5A46']] }),
-  P({ id: 'active2', cat: 'watch', brand: 'Amazfit', name: 'Amazfit Active 2', k: 'watch', pop: 40,
-    specs: [['Экран', 'AMOLED'], ['Автономность', 'До 10 дней']], colors: [['Black', '#222326']] }),
-  // ---------- аудио ----------
-  P({ id: 'app3', cat: 'audio', brand: 'Apple', name: 'Apple AirPods Pro 3', k: 'buds', pop: 90,
-    specs: [['Шумоподавление', 'Активное'], ['Датчики', 'Пульс во время тренировок'], ['Кейс', 'USB‑C, MagSafe']], colors: [['White', '#F2F2F0']] }),
-  P({ id: 'ap4', cat: 'audio', brand: 'Apple', name: 'Apple AirPods 4 с шумоподавлением', k: 'buds', pop: 80,
-    specs: [['Шумоподавление', 'Активное'], ['Кейс', 'USB‑C']], colors: [['White', '#F2F2F0']] }),
-  P({ id: 'apmax', cat: 'audio', brand: 'Apple', name: 'Apple AirPods Max (USB‑C)', k: 'headphones', pop: 55,
-    specs: [['Тип', 'Полноразмерные'], ['Шумоподавление', 'Активное'], ['Автономность', 'До 20 часов']],
-    colors: [['Midnight', '#2A2F3A'], ['Starlight', '#E8E1D3'], ['Blue', '#8FA9CC'], ['Purple', '#B7A6CF'], ['Orange', '#F0A66B']] }),
-  P({ id: 'xm6', cat: 'audio', brand: 'Sony', name: 'Sony WH‑1000XM6', k: 'headphones', pop: 60,
-    specs: [['Тип', 'Полноразмерные'], ['Шумоподавление', 'Активное'], ['Автономность', 'До 30 часов']], colors: [['Black', '#222326'], ['Platinum Silver', '#D6D3CD']] }),
-  P({ id: 'buds3pro', cat: 'audio', brand: 'Samsung', name: 'Samsung Galaxy Buds3 Pro', k: 'buds', pop: 50,
-    specs: [['Шумоподавление', 'Активное'], ['Защита', 'IP57']], colors: [['Silver', '#D3D4D6'], ['White', '#F2F2F0']] }),
-  P({ id: 'jbl6', cat: 'audio', brand: 'JBL', name: 'JBL Charge 6', k: 'speaker', pop: 70,
-    specs: [['Мощность', '45 Вт'], ['Автономность', 'До 24 часов, +4 часа с Playtime Boost'], ['Защита', 'IP68'], ['Связь', 'Bluetooth 5.4, Auracast'], ['Пауэрбанк', 'Заряжает телефон по USB‑C']],
-    colors: [['Белый', '#EEEEEA'], ['Чёрный', '#26272B'], ['Фиолетовый', '#6A4C8C']] }),
-  P({ id: 'ys3', cat: 'audio', brand: 'Яндекс', name: 'Яндекс Станция 3', k: 'speaker', pop: 75,
-    specs: [['Звук', '50 Вт, пять динамиков'], ['Экран', 'LED‑экран и эмбиент‑подсветка'], ['Умный дом', 'Zigbee, Алиса'], ['Питание', 'От сети']],
-    colors: [['Фиолетовый', '#5D4A86'], ['Чёрный', '#26272B'], ['Серый', '#B9BABD']] }),
-  P({ id: 'emberton3', cat: 'audio', brand: 'Marshall', name: 'Marshall Emberton III', k: 'speaker', pop: 45,
-    specs: [['Автономность', 'Более 32 часов'], ['Защита', 'IP67']], colors: [['Black and Brass', '#2A2724'], ['Cream', '#E9E1CF']] }),
-  // ---------- Dyson ----------
-  P({ id: 'supersonic', cat: 'dyson', brand: 'Фены', name: 'Dyson Supersonic Nural', k: 'dryer', pop: 70,
-    specs: [['Тип', 'Фен'], ['Функции', 'Защита кожи головы, датчик расстояния'], ['Насадки', '5 в комплекте']], colors: [['Vinca Blue/Topaz', '#2F3E66'], ['Ceramic Pink', '#E8B7B9']] }),
-  P({ id: 'airwrap', cat: 'dyson', brand: 'Стайлеры', name: 'Dyson Airwrap i.d.', k: 'dryer', pop: 80,
-    specs: [['Тип', 'Мультистайлер'], ['Управление', 'Приложение MyDyson по Bluetooth']], colors: [['Strawberry Bronze', '#B8705E'], ['Prussian Blue', '#2B3A5A']] }),
-  P({ id: 'airstrait', cat: 'dyson', brand: 'Выпрямители', name: 'Dyson Airstrait', k: 'dryer', pop: 50,
-    specs: [['Тип', 'Выпрямитель'], ['Особенность', 'Сушит и выпрямляет воздухом']], colors: [['Strawberry Bronze', '#B8705E']] }),
-  P({ id: 'v15', cat: 'dyson', brand: 'Пылесосы', name: 'Dyson V15 Detect Absolute', k: 'vacuum', pop: 60,
-    specs: [['Тип', 'Беспроводной вертикальный'], ['Функции', 'Лазерная подсветка пыли, датчик частиц'], ['Автономность', 'До 60 минут']], colors: [['Yellow/Nickel', '#D9B23A']] }),
-  P({ id: 'tp07', cat: 'dyson', brand: 'Климат', name: 'Dyson Purifier Cool TP07', k: 'tower', pop: 40,
-    specs: [['Тип', 'Очиститель воздуха и вентилятор'], ['Фильтр', 'HEPA H13']], colors: [['White/Silver', '#E6E6E3'], ['Black/Nickel', '#2A2B2E']] }),
-  // ---------- приставки ----------
-  P({ id: 'ps5pro', cat: 'consoles', brand: 'PlayStation', name: 'Sony PlayStation 5 Pro', k: 'console', pop: 80,
-    specs: [['Накопитель', 'SSD 2048 ГБ'], ['Графика', 'До 4K, PSSR']], colors: [['White', '#F2F2F0']] }),
-  P({ id: 'portal', cat: 'consoles', brand: 'PlayStation', name: 'Sony PlayStation Portal', k: 'tablet', pop: 50,
-    specs: [['Экран', '8″ LCD'], ['Тип', 'Удалённый плеер для PS5']], colors: [['White', '#F2F2F0']] }),
-  P({ id: 'xsx', cat: 'consoles', brand: 'Xbox', name: 'Microsoft Xbox Series X', k: 'tower', pop: 50,
-    specs: [['Накопитель', 'SSD 1024 ГБ'], ['Графика', 'До 4K 120 Гц']], colors: [['Black', '#1F2023']] }),
-  P({ id: 'switch2', cat: 'consoles', brand: 'Nintendo', name: 'Nintendo Switch 2', k: 'console', pop: 75,
-    specs: [['Экран', '7,9″, 1080p, 120 Гц'], ['Накопитель', '256 ГБ']], colors: [['Black', '#1F2023']] }),
-  P({ id: 'deck', cat: 'consoles', brand: 'Valve', name: 'Valve Steam Deck OLED 512 ГБ', k: 'console', pop: 55,
-    specs: [['Экран', '7,4″ HDR OLED'], ['Накопитель', '512 ГБ']], colors: [['Black', '#1F2023']] }),
-  P({ id: 'allyx', cat: 'consoles', brand: 'Asus ROG', name: 'ASUS ROG Ally X', k: 'console', pop: 40,
-    specs: [['Процессор', 'AMD Ryzen Z1 Extreme'], ['Память', '24 ГБ'], ['Аккумулятор', '80 Вт·ч']], colors: [['Black', '#1F2023']] }),
-  // ---------- ТВ и мониторы ----------
-  P({ id: 'xtv55', cat: 'tv', brand: 'Xiaomi', name: 'Xiaomi TV A Pro 55″ 2025', k: 'tv', pop: 60,
-    specs: [['Экран', '55″ 4K QLED'], ['Система', 'Google TV']], colors: [['Black', '#1F2023']] }),
-  P({ id: 'tcl65', cat: 'tv', brand: 'TCL', name: 'TCL 65C855 QD‑Mini LED', k: 'tv', pop: 45,
-    specs: [['Экран', '65″ 4K QD‑Mini LED, 144 Гц']], colors: [['Black', '#1F2023']] }),
-  P({ id: 'hisense55', cat: 'tv', brand: 'Hisense', name: 'Hisense 55E7Q', k: 'tv', pop: 40,
-    specs: [['Экран', '55″ 4K QLED'], ['Система', 'VIDAA']], colors: [['Black', '#1F2023']] }),
-  P({ id: 'studiodisplay', cat: 'tv', brand: 'Apple', name: 'Apple Studio Display', k: 'monitor', pop: 35,
-    specs: [['Экран', '27″ 5K Retina'], ['Камера', '12 Мп Center Stage']], colors: [['Silver', '#D9DADC']] }),
-  P({ id: 'a27q', cat: 'tv', brand: 'Xiaomi', name: 'Xiaomi Redmi Display A27Q', k: 'monitor', pop: 40,
-    specs: [['Экран', '27″ 2K']], colors: [['Black', '#1F2023']] }),
-  // ---------- VR ----------
-  P({ id: 'avp', cat: 'vr', brand: 'Apple', name: 'Apple Vision Pro 256 ГБ', k: 'vr', pop: 40,
-    specs: [['Экраны', 'micro‑OLED'], ['Накопитель', '256 ГБ']], colors: [['Silver', '#D9DADC']] }),
-  P({ id: 'quest3', cat: 'vr', brand: 'Meta', name: 'Meta Quest 3 512 ГБ', k: 'vr', pop: 65,
-    specs: [['Процессор', 'Snapdragon XR2 Gen 2'], ['Накопитель', '512 ГБ']], colors: [['White', '#F2F2F0']] }),
-  P({ id: 'quest3s', cat: 'vr', brand: 'Meta', name: 'Meta Quest 3S 128 ГБ', k: 'vr', pop: 60,
-    specs: [['Процессор', 'Snapdragon XR2 Gen 2'], ['Накопитель', '128 ГБ']], colors: [['White', '#F2F2F0']] }),
-  P({ id: 'pico4u', cat: 'vr', brand: 'Pico', name: 'Pico 4 Ultra', k: 'vr', pop: 40,
-    specs: [['Память', '12/256 ГБ']], colors: [['White', '#F2F2F0']] }),
-  // ---------- квадрокоптеры ----------
-  P({ id: 'mini5pro', cat: 'drones', brand: 'DJI', name: 'DJI Mini 5 Pro', k: 'drone', pop: 70,
-    specs: [['Камера', 'Матрица 1″'], ['Видео', '4K']], colors: [['Gray', '#5E6066']] }),
-  P({ id: 'mini4k', cat: 'drones', brand: 'DJI', name: 'DJI Mini 4K', k: 'drone', pop: 65,
-    specs: [['Видео', '4K'], ['Вес', 'Менее 249 г']], colors: [['Gray', '#5E6066']] }),
-  P({ id: 'air3s', cat: 'drones', brand: 'DJI', name: 'DJI Air 3S', k: 'drone', pop: 45,
-    specs: [['Камера', 'Основная матрица 1″'], ['Датчики', 'LiDAR спереди']], colors: [['Gray', '#5E6066']] }),
-  P({ id: 'neo', cat: 'drones', brand: 'DJI', name: 'DJI Neo', k: 'drone', pop: 55,
-    specs: [['Вес', '135 г'], ['Управление', 'С ладони, без пульта']], colors: [['White', '#F2F2F0']] }),
-  // ---------- фото и видео ----------
-  P({ id: 'hero13', cat: 'photo', brand: 'GoPro', name: 'GoPro HERO13 Black', k: 'camera', pop: 60,
-    specs: [['Видео', '5,3K 60 к/с'], ['Защита', 'Водонепроницаемая']], colors: [['Black', '#1F2023']] }),
-  P({ id: 'action5', cat: 'photo', brand: 'DJI', name: 'DJI Osmo Action 5 Pro', k: 'camera', pop: 55,
-    specs: [['Матрица', '1/1,3″'], ['Автономность', 'До 4 часов']], colors: [['Black', '#1F2023']] }),
-  P({ id: 'pocket3', cat: 'photo', brand: 'DJI', name: 'DJI Osmo Pocket 3', k: 'camera', pop: 65,
-    specs: [['Матрица', '1″ CMOS'], ['Видео', '4K 120 к/с'], ['Стабилизация', '3-осевой подвес']], colors: [['Black', '#1F2023']] }),
-  P({ id: 'x5', cat: 'photo', brand: 'Insta360', name: 'Insta360 X5', k: 'camera', pop: 50,
-    specs: [['Видео', '8K 360°']], colors: [['Black', '#1F2023']] }),
-  P({ id: 'instax12', cat: 'photo', brand: 'Fujifilm', name: 'Fujifilm instax mini 12', k: 'camera', pop: 55,
-    specs: [['Тип', 'Камера моментальной печати']], colors: [['Pastel Blue', '#BCD6E6'], ['Blossom Pink', '#F1C9D3'], ['Clay White', '#EDE9E3']] }),
-  // ---------- транспорт ----------
-  P({ id: 'scooter4pro', cat: 'transport', brand: 'Xiaomi', name: 'Xiaomi Electric Scooter 4 Pro (2nd Gen)', k: 'scooter', pop: 55,
-    specs: [['Запас хода', 'До 60 км'], ['Скорость', 'До 25 км/ч']], colors: [['Black', '#1F2023']] }),
-  P({ id: 'maxg2', cat: 'transport', brand: 'Ninebot', name: 'Ninebot KickScooter Max G2', k: 'scooter', pop: 50,
-    specs: [['Запас хода', 'До 70 км'], ['Скорость', 'До 25 км/ч']], colors: [['Black', '#1F2023']] }),
-  // ---------- для дома ----------
-  P({ id: 'x20plus', cat: 'home', brand: 'Xiaomi', name: 'Xiaomi Robot Vacuum X20+', k: 'robot', pop: 55,
-    specs: [['Тип', 'Робот‑пылесос с базой самоочистки'], ['Уборка', 'Сухая и влажная']], colors: [['White', '#F2F2F0']] }),
-  P({ id: 'l40', cat: 'home', brand: 'Dreame', name: 'Dreame L40 Ultra', k: 'robot', pop: 50,
-    specs: [['Мощность всасывания', '11 000 Па'], ['База', 'Самоочистка и мойка швабр']], colors: [['White', '#F2F2F0']] }),
-  P({ id: 'purifier4', cat: 'home', brand: 'Xiaomi', name: 'Xiaomi Smart Air Purifier 4', k: 'tower', pop: 45,
-    specs: [['Тип', 'Очиститель воздуха'], ['Площадь', 'До 48 м²']], colors: [['White', '#F2F2F0']] })
-];
-// цены для товаров без вариантов памяти
-const PRICE1 = { awu3: 74990, fenix8: 89990, band10: 4490, gt5: 17990, active2: 12990, app3: 24990, ap4: 15990, apmax: 49990, xm6: 39990, buds3pro: 15990, jbl6: 13990, ys3: 24990, emberton3: 16990,
-  supersonic: 59990, airwrap: 64990, airstrait: 54990, v15: 69990, tp07: 49990, ps5pro: 79990, ps5: 49990, portal: 22990, xsx: 59990, switch2: 49990, deck: 59990, allyx: 79990,
-  xtv55: 39990, tcl65: 89990, hisense55: 49990, studiodisplay: 169990, a27q: 17990, avp: 349990, quest3: 59990, quest3s: 34990, pico4u: 54990,
-  mini5pro: 89990, mini4k: 34990, air3s: 119990, neo: 19990, hero13: 39990, action5: 39990, pocket3: 49990, x5: 54990, instax12: 8990,
-  scooter4pro: 54990, maxg2: 74990, x20plus: 44990, l40: 89990, purifier4: 14990 };
+/* Каталог лежит в data/catalog.js, его правит админка (admin.html). Здесь он только проверяется и дополняется. */
+const TYPES = T59_DATA.types;
+const ITEMS = T59_DATA.items.filter((i) => i && !i.hidden && i.id && i.name && i.price > 0);
 ITEMS.forEach((i) => {
-  if (!i.mem) i.mem = [];
-  i.price = i.mem.length ? i.mem[0][1] : PRICE1[i.id];
-  if (!i.sim) i.sim = [];
-  const col = i.colors && i.colors[0] ? i.colors[0][0] : '';
-  i.cfg = [i.mem.length ? i.mem[0][0] : '', col].filter(Boolean).join(', ');
+  i.mem = i.mem || []; i.sim = i.sim || []; i.specs = i.specs || [];
+  i.colors = (i.colors || []).map((c) => [c[0], /^#[0-9a-f]{3,8}$/i.test(c[1]) ? c[1] : '#2A2C30']);
+  if (i.mem.length) i.price = i.mem[0][1];
+  i.cfg = [i.mem.length ? i.mem[0][0] : '', i.colors.length ? i.colors[0][0] : ''].filter(Boolean).join(', ');
+});
+/* фото: { id: { цвет: { ракурс: путь } } }. Ракурс берётся из конца имени файла, иначе f1, f2… Порядок — как в каталоге */
+window.T59_GAL = {};
+ITEMS.forEach((i) => {
+  const ok = i.colors.length && i.photos && i.photos[i.colors[0][0]]; if (!ok || !ok.length) return;
+  const g = window.T59_GAL[i.id] = {};
+  i.colors.forEach((c) => { const list = i.photos[c[0]] || []; if (!list.length) return; const o = g[c[0]] = {};
+    list.forEach((p, n) => { const m = p.match(/-(pair|angle|hand|cam|side|pen|grp)\.webp$/); o[m && !o[m[1]] ? m[1] : 'f' + (n + 1)] = p; }); });
 });
 
 const CATS = [
@@ -3235,21 +3006,21 @@ render();
       '<button class="pm-x" type="button" data-close aria-label="Закрыть">'+ICON_X+'</button>'+
       (function(){ var G=(window.T59_GAL||{})[it.id], gc=G&&col&&G[col[0]];
         if(!gc) return '<div class="pm-vis" data-k="'+kind(d.name)+'"><span class="pm-chip">'+esc(it.brand)+'</span><div class="pc-ph" aria-hidden="true" style="--dc:'+(col?col[1]:'#2A2C30')+'">'+esc(shortName(it))+'</div></div>';
-        var vs=['pair','angle','hand','cam','side','pen','grp'].filter(function(v){return gc[v];}); if(vs.indexOf(pmSel.v)<0) pmSel.v=vs[0];
+        var vs=Object.keys(gc); if(vs.indexOf(pmSel.v)<0) pmSel.v=vs[0];
         var VN={pair:'Спереди и сзади',angle:'Вполоборота',side:'Сзади и сбоку',cam:'Камеры крупно',hand:'В руке'}; if(it.k==='laptop') VN={pair:'Спереди',angle:'Клавиатура',side:'Сбоку'}; if(it.id==='ipduo') VN={pair:'Раскрыт',angle:'Толщина',hand:'В руках',cam:'Как ноутбук',side:'Спереди и сзади'}; if(it.k==='watch') VN={pair:'Вполоборота',angle:'Спереди'}; if(it.k==='tablet') VN={pair:'Спереди и сзади',angle:'Камеры'}; if(it.brand==='Samsung') VN={pair:'Спереди и сзади',angle:'Спереди',side:'Сзади',pen:'С S Pen'}; if(it.k==='buds') VN={pair:'В кейсе',angle:'Спереди и сзади',side:'Над кейсом'};
-        return '<div class="pm-vis pm-gal" data-k="'+kind(d.name)+'" data-id="'+esc(it.id||'')+'"><span class="pm-chip">'+esc(it.brand)+'</span><div class="pm-gph"><img class="pm-gimg'+' gx'+(pmSel.v==='hand'&&it.id!=='ipduo'?' hand':'')+(pmSel.anim?' in':'')+'" src="'+gc[pmSel.v]+'" alt="'+esc([d.name,col[0],VN[pmSel.v]].filter(Boolean).join(', '))+'" draggable="false"></div>'+
-          '<div class="pm-gth" role="group" aria-label="Ракурс">'+vs.map(function(v){return '<button type="button" data-pv="'+v+'" class="'+(v===pmSel.v?'on':'')+'" aria-label="'+VN[v]+'" title="'+VN[v]+'"><img src="'+T59_sm(gc[v])+'" alt=""></button>';}).join('')+'</div></div>'; })()+
+        return '<div class="pm-vis pm-gal" data-k="'+kind(d.name)+'" data-id="'+esc(it.id||'')+'"><span class="pm-chip">'+esc(it.brand)+'</span><div class="pm-gph"><img class="pm-gimg'+' gx'+(pmSel.v==='hand'&&it.id!=='ipduo'?' hand':'')+(pmSel.anim?' in':'')+'" src="'+esc(gc[pmSel.v])+'" alt="'+esc([d.name,col[0],VN[pmSel.v]].filter(Boolean).join(', '))+'" draggable="false"></div>'+
+          '<div class="pm-gth" role="group" aria-label="Ракурс">'+vs.map(function(v,k){return '<button type="button" data-pv="'+v+'" class="'+(v===pmSel.v?'on':'')+'" aria-label="'+(VN[v]||'Фото '+(k+1))+'" title="'+(VN[v]||'Фото '+(k+1))+'"><img src="'+esc(T59_sm(gc[v]))+'" alt=""></button>';}).join('')+'</div></div>'; })()+
       '<div class="pm-b">'+
         '<div><h2 class="pm-n" id="pmN" tabindex="-1">'+esc(d.name)+'</h2>'+
-        (it.sim.length>1?'<div class="sim7" role="group" aria-label="Версия SIM">'+it.sim.map(function(s,i){ return '<button type="button" data-psim="'+i+'" class="'+(i===pmSel.s?'on':'')+'"><b>'+s[0]+'</b>'+'</button>'; }).join('')+'</div>'
-          :(it.sim.length===1?'<p class="pm-c">Версия: '+it.sim[0][0]+'</p>':'<p class="pm-c">'+esc([mem?mem[0]:'',col?col[0]:''].filter(Boolean).join(', '))+'</p>'))+
+        (it.sim.length>1?'<div class="sim7" role="group" aria-label="Версия SIM">'+it.sim.map(function(s,i){ return '<button type="button" data-psim="'+i+'" class="'+(i===pmSel.s?'on':'')+'"><b>'+esc(s[0])+'</b>'+'</button>'; }).join('')+'</div>'
+          :(it.sim.length===1?'<p class="pm-c">Версия: '+esc(it.sim[0][0])+'</p>':'<p class="pm-c">'+esc([mem?mem[0]:'',col?col[0]:''].filter(Boolean).join(', '))+'</p>'))+
         '</div>'+
-        (key.length?'<dl class="k7-key">'+key.map(function(s){ return '<div><dt>'+s[0]+'</dt><dd>'+kv(s[1])+'</dd></div>'; }).join('')+'</dl>':'')+
-        ((function(){ var shown={}; key.forEach(function(k){ shown[k[0]]=k[1]; }); var rest=it.specs.filter(function(x){ return !(x[0] in shown); }); return rest; })().length?'<details class="sp7"'+(pmSel.open?' open':'')+'><summary><span>Все характеристики</span><i aria-hidden="true"></i></summary><dl class="pm-spec">'+(function(){ var shown={}; key.forEach(function(k){ shown[k[0]]=k[1]; }); return it.specs.filter(function(x){ return !(x[0] in shown); }); })().map(function(s){return '<div><dt>'+s[0]+'</dt><dd>'+s[1]+'</dd></div>';}).join('')+'</dl></details>':'')+
+        (key.length?'<dl class="k7-key">'+key.map(function(s){ return '<div><dt>'+esc(s[0])+'</dt><dd>'+kv(s[1])+'</dd></div>'; }).join('')+'</dl>':'')+
+        ((function(){ var shown={}; key.forEach(function(k){ shown[k[0]]=k[1]; }); var rest=it.specs.filter(function(x){ return !(x[0] in shown); }); return rest; })().length?'<details class="sp7"'+(pmSel.open?' open':'')+'><summary><span>Все характеристики</span><i aria-hidden="true"></i></summary><dl class="pm-spec">'+(function(){ var shown={}; key.forEach(function(k){ shown[k[0]]=k[1]; }); return it.specs.filter(function(x){ return !(x[0] in shown); }); })().map(function(s){return '<div><dt>'+esc(s[0])+'</dt><dd>'+esc(s[1])+'</dd></div>';}).join('')+'</dl></details>':'')+
         '<div class="pm-buy">'+
           '<div class="pm-p"><span class="num"'+(renderPm._p!=null&&renderPm._p!==price?' data-of="'+rub(renderPm._p)+'" data-up="'+(price>renderPm._p?1:0)+'" data-dl="'+(price>renderPm._p?'+':'−')+rub(Math.abs(price-renderPm._p))+'"':'')+'>'+rub(price)+'</span><small>примерная цена</small></div>'+
           (it.colors.length?'<div class="pm-opt"><div class="pm-h">Цвет: <b>'+esc(col[0])+'</b></div><div class="pm-sw">'+it.colors.map(function(c,i){return '<button type="button" data-pc="'+i+'" class="'+(i===pmSel.c?'on':'')+'" style="--d:'+c[1]+'" aria-label="'+esc(c[0])+'" title="'+esc(c[0])+'"></button>';}).join('')+'</div></div>':'')+
-          (it.mem.length>1?'<div class="pm-opt"><div class="pm-h">'+(/ГБ|ТБ/.test(mem[0])?'Память':'Размер')+': <b>'+esc(mem[0])+'</b></div><div class="pm-mem" style="--n:'+it.mem.length+';--m:'+pmSel.m+'"><i></i>'+it.mem.map(function(m,i){return '<button type="button" data-pmm="'+i+'" class="'+(i===pmSel.m?'on':'')+'">'+m[0]+'</button>';}).join('')+'</div></div>':'')+
+          (it.mem.length>1?'<div class="pm-opt"><div class="pm-h">'+(/ГБ|ТБ/.test(mem[0])?'Память':'Размер')+': <b>'+esc(mem[0])+'</b></div><div class="pm-mem" style="--n:'+it.mem.length+';--m:'+pmSel.m+'"><i></i>'+it.mem.map(function(m,i){return '<button type="button" data-pmm="'+i+'" class="'+(i===pmSel.m?'on':'')+'">'+esc(m[0])+'</button>';}).join('')+'</div></div>':'')+
           '<div class="pm-row"><span class="pm-rp" aria-hidden="true"><b class="num">'+rub(price)+'</b><small>'+[mem?mem[0]:'',it.sim.length>1&&sim?sim[0]:'',!mem&&col?col[0]:''].filter(Boolean).map(esc).join('<br>')+'</small></span><button class="ob ob-r" type="button" data-pm-buy>Купить</button>'+
             '<button class="ob ob-l" type="button" data-pm-add aria-label="В корзину">'+ic('<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21 7H6.4"/>')+'<span>В корзину</span></button></div>'+
           '<p class="pm-safe">Сейчас платить не нужно. Менеджер перезвонит, подтвердит наличие и точную цену. Оплата при получении.</p>'+
@@ -3443,7 +3214,7 @@ render();
 <script>
 /* уменьшенная версия фото для карточек, миниатюр и корзины */
 function T59_sm(p){ return p.replace('img/p/','img/s/'); }
-window.T59_IMG18={"black": {"side": "img/p/ip18pro-black-side.webp", "pair": "img/p/ip18pro-black-pair.webp", "cam": "img/p/ip18pro-black-cam.webp"}, "silver": {"side": "img/p/ip18pro-silver-side.webp", "cam": "img/p/ip18pro-silver-cam.webp", "pair": "img/p/ip18pro-silver-pair.webp"}, "burgundy": {"side": "img/p/ip18pro-burgundy-side.webp", "pair": "img/p/ip18pro-burgundy-pair.webp", "cam": "img/p/ip18pro-burgundy-cam.webp"}, "glacier": {"side": "img/p/ip18pro-glacier-side.webp", "pair": "img/p/ip18pro-glacier-pair.webp", "cam": "img/p/ip18pro-glacier-cam.webp"}};
+window.T59_IMG18={}; (function(){ var g=window.T59_GAL.ip18pro||{}; Object.keys(g).forEach(function(c){ window.T59_IMG18[c.toLowerCase()]=g[c]; }); })();
 </script>
 <script>
 (function(){
@@ -3458,7 +3229,7 @@ window.T59_IMG18={"black": {"side": "img/p/ip18pro-black-side.webp", "pair": "im
     burgundy: { ru: 'бордовый', en: 'Burgundy', sw: '#7A2440', glow: '#8E2F4E' }
   };
   var rootEl0 = document.getElementById('root');
-  var I18 = ITEMS.filter(function(i){ return i.id === 'ip18pro'; })[0];
+  var I18 = ITEMS.filter(function(i){ return i.id === 'ip18pro'; })[0]; if (!I18 || !I18.mem.length || !I18.sim.length) I18 = { mem: [['', 0]], sim: [['', 0]] };
   var MEM = I18.mem.map(function(m){ return m[0]; }), SIMS = I18.sim;
   function rub18(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽'; }
   function price18(){ return I18.mem[cur.m][1] + SIMS[cur.s][1]; }
@@ -3509,9 +3280,9 @@ window.T59_IMG18={"black": {"side": "img/p/ip18pro-black-side.webp", "pair": "im
   }
 
   var VNAME = { side: 'Сзади и сбоку', pair: 'Сзади и экран', cam: 'Камера крупно' };
-  function views(k){ return ['pair','side','cam'].filter(function(v){ return IMG[k] && IMG[k][v]; }); }
-  function src(k, v){ return (IMG[k] && (IMG[k][v] || IMG[k].side)) || ''; }
-  function thumbs(){ return views(cur.c).map(function(v){ return '<button type="button" data-view="' + v + '" class="' + (v === cur.v ? 'on' : '') + '" aria-label="' + VNAME[v] + '" title="' + VNAME[v] + '"><img src="' + src(cur.c, v) + '" alt=""></button>'; }).join(''); }
+  function views(k){ return Object.keys(IMG[k] || {}); }
+  function src(k, v){ return (IMG[k] && (IMG[k][v] || IMG[k][views(k)[0]])) || ''; }
+  function thumbs(){ return views(cur.c).map(function(v){ return '<button type="button" data-view="' + v + '" class="' + (v === cur.v ? 'on' : '') + '" aria-label="' + (VNAME[v] || 'Фото') + '" title="' + (VNAME[v] || 'Фото') + '"><img src="' + src(cur.c, v) + '" alt=""></button>'; }).join(''); }
   function swapImg(){
     var c = COL[cur.c], tw = box.querySelector('.p18-tw');
     tw.querySelectorAll('.p18-img.out').forEach(function(o){ o.remove(); });
@@ -3724,16 +3495,14 @@ window.T59_SPECS = {
 
 </script>
 <script>
-window.T59_GAL={"ip17": {"Black": {"pair": "img/p/ip17-black-pair.webp", "side": "img/p/ip17-black-side.webp"}, "White": {"pair": "img/p/ip17-white-pair.webp", "side": "img/p/ip17-white-side.webp"}, "Mist Blue": {"pair": "img/p/ip17-mist-blue-pair.webp", "side": "img/p/ip17-mist-blue-side.webp"}, "Sage": {"pair": "img/p/ip17-sage-pair.webp", "side": "img/p/ip17-sage-side.webp"}, "Lavender": {"pair": "img/p/ip17-lavender-pair.webp", "side": "img/p/ip17-lavender-side.webp"}}, "ip17pro": {"Deep Blue": {"pair": "img/p/ip17pro-deep-blue-pair.webp", "side": "img/p/ip17pro-deep-blue-side.webp", "cam": "img/p/ip17pro-deep-blue-cam.webp"}, "Silver": {"pair": "img/p/ip17pro-silver-pair.webp", "side": "img/p/ip17pro-silver-side.webp", "cam": "img/p/ip17pro-silver-cam.webp"}, "Cosmic Orange": {"pair": "img/p/ip17pro-cosmic-orange-pair.webp", "side": "img/p/ip17pro-cosmic-orange-side.webp", "cam": "img/p/ip17pro-cosmic-orange-cam.webp"}}, "mba13": {"Sky Blue": {"pair": "img/p/mba13-sky-blue-pair.webp", "angle": "img/p/mba13-sky-blue-angle.webp", "side": "img/p/mba13-sky-blue-side.webp"}, "Midnight": {"pair": "img/p/mba13-midnight-pair.webp", "angle": "img/p/mba13-midnight-angle.webp", "side": "img/p/mba13-midnight-side.webp"}, "Starlight": {"pair": "img/p/mba13-starlight-pair.webp", "angle": "img/p/mba13-starlight-angle.webp", "side": "img/p/mba13-starlight-side.webp"}, "Silver": {"pair": "img/p/mba13-silver-pair.webp", "angle": "img/p/mba13-silver-angle.webp", "side": "img/p/mba13-silver-side.webp"}}, "app3": {"White": {"pair": "img/p/app3-white-pair.webp", "angle": "img/p/app3-white-angle.webp", "side": "img/p/app3-white-side.webp"}}, "ip18pro": {"Burgundy": {"pair": "img/p/ip18pro-burgundy-pair.webp", "side": "img/p/ip18pro-burgundy-side.webp", "cam": "img/p/ip18pro-burgundy-cam.webp"}, "Black": {"pair": "img/p/ip18pro-black-pair.webp", "side": "img/p/ip18pro-black-side.webp", "cam": "img/p/ip18pro-black-cam.webp"}, "Silver": {"pair": "img/p/ip18pro-silver-pair.webp", "side": "img/p/ip18pro-silver-side.webp", "cam": "img/p/ip18pro-silver-cam.webp"}, "Glacier": {"pair": "img/p/ip18pro-glacier-pair.webp", "side": "img/p/ip18pro-glacier-side.webp", "cam": "img/p/ip18pro-glacier-cam.webp"}}, "s25u": {"Titanium Gray": {"pair": "img/p/s25u-titanium-gray-pair.webp", "angle": "img/p/s25u-titanium-gray-angle.webp", "side": "img/p/s25u-titanium-gray-side.webp"}, "Titanium Silverblue": {"pair": "img/p/s25u-titanium-silverblue-pair.webp", "angle": "img/p/s25u-titanium-silverblue-angle.webp", "side": "img/p/s25u-titanium-silverblue-side.webp"}, "Titanium Black": {"pair": "img/p/s25u-titanium-black-pair.webp", "angle": "img/p/s25u-titanium-black-angle.webp", "side": "img/p/s25u-titanium-black-side.webp", "pen": "img/p/s25u-titanium-black-pen.webp"}, "Titanium Whitesilver": {"pair": "img/p/s25u-titanium-whitesilver-pair.webp", "angle": "img/p/s25u-titanium-whitesilver-angle.webp", "side": "img/p/s25u-titanium-whitesilver-side.webp"}}, "ipad11": {"Blue": {"pair": "img/p/ipad11-blue-pair.webp", "angle": "img/p/ipad11-blue-angle.webp"}, "Pink": {"pair": "img/p/ipad11-pink-pair.webp", "angle": "img/p/ipad11-blue-angle.webp"}, "Yellow": {"pair": "img/p/ipad11-yellow-pair.webp", "angle": "img/p/ipad11-blue-angle.webp"}, "Silver": {"pair": "img/p/ipad11-silver-pair.webp", "angle": "img/p/ipad11-blue-angle.webp"}}, "awu3": {"Natural": {"pair": "img/p/awu3-natural-pair.webp", "angle": "img/p/awu3-natural-angle.webp"}, "Black": {"pair": "img/p/awu3-black-pair.webp", "angle": "img/p/awu3-black-angle.webp"}}, "ipduo": {"Star White": {"pair": "img/p/ipduo-star-white-pair.webp", "angle": "img/p/ipduo-star-white-angle.webp", "hand": "img/p/ipduo-star-white-hand.webp", "cam": "img/p/ipduo-star-white-cam.webp", "side": "img/p/ipduo-star-white-side.webp"}, "Night Sky": {"pair": "img/p/ipduo-night-sky-pair.webp", "angle": "img/p/ipduo-night-sky-angle.webp", "hand": "img/p/ipduo-night-sky-hand.webp", "cam": "img/p/ipduo-night-sky-cam.webp", "side": "img/p/ipduo-night-sky-side.webp"}}};
 window.T59_LOGO={"Apple": "img/logo-apple.svg", "PlayStation": "img/logo-playstation.svg", "Xiaomi": "img/logo-xiaomi.svg", "Samsung": "img/logo-samsung.svg"};
 window.T59_LOGO_W={"Apple": "img/logo/w-apple.svg", "PlayStation": "img/logo/w-playstation.svg", "Xiaomi": "img/logo/w-xiaomi.svg", "Samsung": "img/logo/w-samsung.svg"};
 (function(){
-  var ORDER = ['pair','angle','hand','cam','side','pen','grp'];
   function brandOf(it){ return it.cat === 'dyson' ? 'Dyson' : it.brand; }
   function logo(b){ return (window.T59_LOGO_W||window.T59_LOGO)[b]; }
   function ico(b){ var i = document.createElement('img'); i.src = logo(b); i.alt = b; i.title = b; i.draggable = false; return i; }
   function byName(n){ return ITEMS.filter(function(i){ return i.name === n; })[0]; }
-  function views(it){ var G = window.T59_GAL[it.id]; if (!G) return null; var gc = G[it.colors[0][0]]; return ORDER.filter(function(v){ return gc[v]; }).map(function(v){ return { v: v, src: T59_sm(gc[v]) }; }); }
+  function views(it){ var G = window.T59_GAL[it.id]; if (!G) return null; var gc = G[it.colors[0][0]]; return Object.keys(gc).map(function(v){ return { v: v, src: T59_sm(gc[v]) }; }); }
   function pics(){
     document.querySelectorAll('.pc').forEach(function(c){ var n = c.querySelector('.pc-n'); if (!n) return;
       var it = byName(n.textContent.trim()); if (!it) return;
@@ -3750,7 +3519,7 @@ window.T59_LOGO_W={"Apple": "img/logo/w-apple.svg", "PlayStation": "img/logo/w-p
       var it = byName(n.textContent.trim()); var G = it && window.T59_GAL && window.T59_GAL[it.id]; if (!G) return;
       var cfg = (c.querySelector('.ci-c') || {}).textContent || '', col = it.colors.filter(function(x){ return cfg.indexOf(x[0]) >= 0; })[0];
       var gc = G[col ? col[0] : it.colors[0][0]] || G[Object.keys(G)[0]]; if (!gc) return;
-      var src = gc.pair || gc[ORDER.filter(function(v){ return gc[v]; })[0]]; if (!src) return;
+      var src = gc.pair || gc[Object.keys(gc)[0]]; if (!src) return;
       var i = document.createElement('img'); i.className = 'ci-pic'; i.src = T59_sm(src); i.alt = ''; i.draggable = false; th.appendChild(i); th.classList.add('has-pic'); });
     var pm = document.querySelector('.pm'), pn = pm && pm.querySelector('.pm-n'), chip = pm && pm.querySelector('.pm-chip');
     if (chip && pn && !chip.classList.contains('lg2')){ var it2 = byName(pn.textContent.trim());
