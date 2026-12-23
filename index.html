@@ -2,6 +2,9 @@
 <html lang="ru" class="theme-dark">
 <head>
 <meta name="robots" content="noindex, nofollow">
+<!-- Защита от XSS: обработчики в разметке (onclick="…") запрещены, внешние адреса только у карты Яндекса. 'unsafe-eval' нужен её движку.
+     Новый внешний скрипт, картинку или запрос добавляйте сюда, иначе браузер их не загрузит. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://api-maps.yandex.ru https://*.api-maps.yandex.ru https://yastatic.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://api-maps.yandex.ru https://*.api-maps.yandex.ru https://yastatic.net; img-src 'self' data: https://api-maps.yandex.ru https://*.api-maps.yandex.ru https://*.maps.yandex.net https://yastatic.net; font-src 'self' data: https://yastatic.net; connect-src 'self' https://api-maps.yandex.ru https://*.api-maps.yandex.ru https://*.maps.yandex.net; worker-src blob: data: https://api-maps.yandex.ru https://*.api-maps.yandex.ru https://yastatic.net; frame-src https://yandex.ru https://*.yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'">
 <script>window.T59_NO3D=true</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,7 +23,6 @@
 @font-face{font-family:"T59 Text";src:url(fonts/golos-text-latin.woff2) format("woff2");font-weight:400 900;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2122,U+2212}
 @font-face{font-family:"T59 Text";src:url(fonts/golos-text-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:block;unicode-range:U+20BD}
 </style>
-<link rel="stylesheet" href="privacy.css">
 <style>
 html{scroll-behavior:smooth}
 body{margin:0;background:#F7F6F2}
@@ -2774,7 +2776,7 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 @media(prefers-reduced-motion:reduce){.ov .pm-mem button.on,.ov .sim7 button.on,.p18-mem button.on{animation:none}}
 </style>
 <style>
-/* v42: согласия, карта по разрешению, видимые границы полей и ссылки в тексте */
+/* v42: согласия, видимые границы полей и ссылки в тексте */
 .skip{position:fixed;left:12px;top:-60px;z-index:300;padding:12px 18px;border-radius:8px;background:#fff;color:#0A0B0C;font:600 15px var(--ft)}.skip:focus{top:12px}
 .t59 .inp,.t59 .ti-in,.ov .cd-form input:not([type=checkbox]){border-color:rgba(255,255,255,.4)!important}
 .t59 .inp:focus,.t59 .ti-in:focus,.ov .cd-form input:not([type=checkbox]):focus{box-shadow:0 0 0 2px #fff!important}
@@ -2783,11 +2785,8 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 .ov .cd-chk{flex-direction:row!important;justify-content:flex-start!important;text-align:left}.ov .cd-chk>span{flex:1;font-size:14px;color:#D5D7DB}
 .cd-chk.agr{flex-wrap:wrap;margin-top:0}.cd-chk.agr span{flex:1;min-width:0}.cd-chk.agr em{flex-basis:100%}
 .t59 .muted a,.t59 #repair p a,.ov .inf li a,.ov .cd-legal a,.t59 .agr a,.ov .agr a{text-decoration:underline!important;text-underline-offset:3px}
-.ftr-d{display:flex;gap:8px 20px;flex-wrap:wrap}.t59 .ftr-d button{padding:0;border:0;background:none;color:inherit;font-size:inherit;cursor:pointer}.t59 .ftr-d button:hover{color:#fff}
-.c5-mw{position:relative;display:grid}
-.c5-show{position:absolute;right:20px;top:20px;z-index:3;display:flex;flex-direction:column;gap:2px;max-width:calc(100% - 40px);padding:12px 16px;border:1px solid rgba(255,255,255,.4);border-radius:var(--r1);background:#141518;color:#fff;text-align:left;cursor:pointer}
-.c5-show b{font-size:15px;font-weight:600}.c5-show span{font-size:12.5px;color:#C9CBD0}.c5-show:hover{border-color:#fff}.c5-on .c5-show{display:none}
-@media(max-width:760px){.c5-mw:not(.c5-on) .c5-lbl{display:none}.ov .cd-tot span{max-width:120px;line-height:1.25}}
+.ftr-d{display:flex;gap:8px 20px;flex-wrap:wrap}
+@media(max-width:760px){.ov .cd-tot span{max-width:120px;line-height:1.25}}
 </style>
 <style>
 /* v43: наведение. Белые кнопки заливаются красным из угла, красные и кнопки корзины чуть растут и светятся */
@@ -3075,7 +3074,7 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 <a class="c5-b" href="https://t.me/Trade59"><span class="oi oi-tg" aria-hidden="true"></span>Telegram</a>
 </div>
 </div>
-<div class="c5-mw"><a class="c5-map" href="https://yandex.ru/maps/org/trade59/231406460041/">
+<a class="c5-map" href="https://yandex.ru/maps/org/trade59/231406460041/">
 <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
 <pattern id="c5blk" width="76" height="62" patternUnits="userSpaceOnUse"><rect x="6" y="6" width="64" height="50" rx="7" fill="#15171B"/></pattern>
@@ -3098,7 +3097,6 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 <span class="c5-lbl"><b>Trade59</b><span>ул. Революции, 22</span></span>
 <span class="c5-open">Открыть в Яндекс Картах<span class="oi-go" aria-hidden="true"></span></span>
 </a>
-<button class="c5-show" type="button" data-map-on><b>Показать карту Яндекса</b><span>Яндекс получит ваш IP и сможет сохранить cookie</span></button></div>
 </div>
 </div>
 </section>
@@ -3132,7 +3130,7 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 </div>
 <div class="ftr-b">
 <span>© 2010–2026 Trade59 · ИП Кислинский Антон Игоревич, ИНН&nbsp;590305609782, ОГРНИП&nbsp;316595800073391</span>
-<span class="ftr-d"><a href="docs.html#data">Данные</a><a href="docs.html#cookie">Cookie</a><button type="button" data-ck-open>Настройки cookie</button><a href="docs.html#delete">Удалить данные</a><a href="docs.html#company">Реквизиты</a></span>
+<span class="ftr-d"><a href="docs.html#data">Данные</a><a href="docs.html#cookie">Cookie</a><a href="docs.html#delete">Удалить данные</a><a href="docs.html#company">Реквизиты</a></span>
 </div>
 </div>
 </footer>
@@ -3649,7 +3647,27 @@ render();
   function ic(d){ return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'; }
 
   /* ---------- state ---------- */
-  var cart=[]; try{ cart=JSON.parse(localStorage.getItem('t59-cart')||'[]')||[]; }catch(e){ cart=[]; }
+  /* Память браузера можно изменить, поэтому из неё берём только товар, комплектацию и количество.
+     Название должно быть в каталоге, цену всегда считаем по каталогу, количество — целое от 1 до QMAX. */
+  var QMAX=9;
+  function variant(name,cfg){
+    var it=ITEMS.filter(function(i){ return i.name===name; })[0]; if(!it) return null;
+    var none=[['',0]], sims=it.sim.length>1?it.sim:none, found=null;
+    (it.mem.length?it.mem:none).forEach(function(m){ sims.forEach(function(s){ (it.colors.length?it.colors:none).forEach(function(c){
+      if(([m[0],s[0],c[0]].filter(Boolean).join(', ')||it.cfg)===cfg) found={name:it.name,cfg:cfg,brand:it.brand,price:(it.mem.length?m[1]:it.price)+(it.sim.length?(it.sim.length>1?s:it.sim[0])[1]:0)};
+    }); }); });
+    return found;
+  }
+  function loadCart(){
+    var raw=null, out=[]; try{ raw=JSON.parse(localStorage.getItem('t59-cart')); }catch(e){}
+    (Array.isArray(raw)?raw:[]).forEach(function(i){
+      var v=i&&Number.isInteger(i.q)&&i.q>0?variant(i.name,i.cfg):null; if(!v) return;
+      var same=out.filter(function(o){ return o.name===v.name&&o.cfg===v.cfg; })[0];
+      if(same) same.q=Math.min(QMAX,same.q+i.q); else { v.q=Math.min(QMAX,i.q); out.push(v); }
+    });
+    return out;
+  }
+  var cart=loadCart();
   function save(){ try{ localStorage.setItem('t59-cart', JSON.stringify(cart)); }catch(e){} }
   function count(){ return cart.reduce(function(a,i){return a+i.q;},0); }
   function total(){ return cart.reduce(function(a,i){return a+(i.price?i.q*i.price:0);},0); }
@@ -3665,11 +3683,15 @@ render();
     var price=parseInt(t('.pc-f b').replace(/\D/g,''),10)||0;
     return {name:t('.pc-n'), cfg:t('.pc-c'), brand:t('.pc-brand'), price:price, k:kind(t('.pc-n'))};
   }
+  /* false — товар не добавлен: его нет в каталоге, количество неверное или уже предельное */
   function addItem(d,q){
-    var it=cart.filter(function(i){return i.name===d.name&&i.cfg===d.cfg;})[0];
-    if(it) it.q+=q; else cart.push({name:d.name,cfg:d.cfg,brand:d.brand,price:d.price,q:q});
-    save(); syncBadge(); renderCart();
+    var v=variant(d.name,d.cfg); if(!v||!Number.isInteger(q)||q<1) return false;
+    var it=cart.filter(function(i){return i.name===v.name&&i.cfg===v.cfg;})[0], had=it?it.q:0, now=Math.min(QMAX,had+q);
+    if(now===had) return false;
+    if(it) it.q=now; else { v.q=now; cart.push(v); }
+    save(); syncBadge(); renderCart(); return true;
   }
+  function added(ok,t){ toast(ok?'Добавлено: '+t:'В корзине уже '+QMAX+' шт., это максимум'); }
   function inCart(d){ return cart.some(function(i){ return i.name===d.name&&i.cfg===d.cfg; }); }
   function findCard(name){ return [].slice.call(document.querySelectorAll('.pc')).filter(function(c){ var n=c.querySelector('.pc-n'); return n && n.textContent.trim()===name; })[0]; }
 
@@ -3797,7 +3819,7 @@ render();
     var pmm=e.target.closest('[data-pmm]'); if(pmm){ pmSel.m=+pmm.getAttribute('data-pmm'); renderPm(); return; }
     var ps=e.target.closest('[data-psim]'); if(ps){ pmSel.s=+ps.getAttribute('data-psim'); renderPm(); return; }
     var ab=e.target.closest('[data-pm-add]');
-    if(ab){ var it=pmItem(); addItem(it,1); fly(ab); ab.querySelector('span').textContent='В корзине'; ab.setAttribute('aria-label','В корзине'); toast('Добавлено: '+it.name+', '+it.cfg); return; }
+    if(ab){ var it=pmItem(); var okA=addItem(it,1); if(okA) fly(ab); ab.querySelector('span').textContent='В корзине'; ab.setAttribute('aria-label','В корзине'); added(okA,it.name+', '+it.cfg); return; }
     if(e.target.closest('[data-pm-buy]')){ var b1=pmItem(); if(!inCart(b1)) addItem(b1,1); window.T59.openCart(true); }
   });
 
@@ -3874,7 +3896,7 @@ render();
     if(e.target.closest('[data-back]')){ step='cart'; renderCart(); return; }
     var row=e.target.closest('.ci'), k=row?+row.getAttribute('data-k'):-1;
     var cq=e.target.closest('[data-cq]');
-    if(cq){ cart[k].q=Math.max(1,Math.min(9,cart[k].q+(+cq.getAttribute('data-cq')))); save(); syncBadge(); redraw(); return; }
+    if(cq){ cart[k].q=Math.max(1,Math.min(QMAX,cart[k].q+(+cq.getAttribute('data-cq')))); save(); syncBadge(); redraw(); return; }
     if(e.target.closest('[data-rm]')){ if(row.classList.contains('out')) return; row.classList.add('out'); var gone=cart[k]; setTimeout(function(){ cart=cart.filter(function(i){ return i!==gone; }); save(); syncBadge(); redraw(); },reduce?0:250); return; }
     var dv=e.target.closest('[data-dv]'); if(dv){ F.deliv=dv.getAttribute('data-dv'); if(F.deliv==='cdek') F.trade=false; redraw(); return; }
     var py=e.target.closest('[data-py]'); if(py){ F.pay=py.getAttribute('data-py'); redraw(); }
@@ -3917,7 +3939,7 @@ render();
   document.addEventListener('click', function(e){
     if(e.target.closest('[data-cart-open]')){ e.preventDefault(); toastEl.classList.remove('on'); step='cart'; renderCart(); openOverlay(cdOv); return; }
     var add=e.target.closest('[data-add]');
-    if(add){ var c=add.closest('.pc'); if(!c) return; e.stopPropagation(); var d=defItem(D7(cardData(c).name)); addItem(d,1); fly(add); add.classList.add('done'); setTimeout(function(){add.classList.remove('done');},900); toast('Добавлено: '+d.name); return; }
+    if(add){ var c=add.closest('.pc'); if(!c) return; e.stopPropagation(); var d=defItem(D7(cardData(c).name)); var okC=addItem(d,1); if(okC) fly(add); add.classList.add('done'); setTimeout(function(){add.classList.remove('done');},900); added(okC,d.name); return; }
     var card=e.target.closest('.pc');
     if(card && !e.target.closest('button, a')) openPm(card);
   });
@@ -3944,7 +3966,7 @@ render();
     }, {passive:true});
   }
 
-  window.T59={addItem:addItem,toast:toast,fly:fly,openOverlay:openOverlay,closeOverlay:closeOverlay,openCart:function(form){ toastEl.classList.remove('on'); step='cart'; renderCart(); openOverlay(cdOv); if(form&&matchMedia('(pointer:fine)').matches){ var f=cd.querySelector('[name=tel]'); f&&setTimeout(function(){f.focus({preventScroll:true});},400); } }};
+  window.T59={addItem:addItem,added:added,toast:toast,fly:fly,openOverlay:openOverlay,closeOverlay:closeOverlay,openCart:function(form){ toastEl.classList.remove('on'); step='cart'; renderCart(); openOverlay(cdOv); if(form&&matchMedia('(pointer:fine)').matches){ var f=cd.querySelector('[name=tel]'); f&&setTimeout(function(){f.focus({preventScroll:true});},400); } }};
   syncBadge(); renderCart();
 })();
 </script>
@@ -4105,7 +4127,7 @@ window.T59_IMG18={"black": {"side": "img/p/ip18pro-black-side.webp", "pair": "im
     var c = t.closest('[data-col]'); if (c){ setColor(c.getAttribute('data-col')); return; }
     var m = t.closest('[data-mem]'); if (m){ setMem(+m.getAttribute('data-mem')); return; }
     var sm = t.closest('[data-sim18]'); if (sm){ setSim(+sm.getAttribute('data-sim18')); return; }
-    if (t.closest('[data-add18]')){ var it = item(); window.T59.addItem(it, 1); window.T59.fly(t.closest('[data-add18]')); window.T59.toast('Добавлено: iPhone 18 Pro, ' + it.cfg); return; }
+    if (t.closest('[data-add18]')){ var it = item(); var ok = window.T59.addItem(it, 1); if (ok) window.T59.fly(t.closest('[data-add18]')); window.T59.added(ok, 'iPhone 18 Pro, ' + it.cfg); return; }
     if (t.closest('[data-req18]')){ window.T59.addItem(item(), 1); window.T59.openCart(true); }
   });
 
@@ -4454,7 +4476,7 @@ window.T59_DHD="img/hero/t59-dhd.webp";
 (function(){
   /* ---------- учёт нажатий ----------
      Сайт ничего не записывает и не отправляет. Если появится Яндекс Метрика, счётчик (window.ym, window.T59_YM_ID)
-     нужно загружать только после согласия, см. privacy.js: тогда события уйдут в неё целями. */
+     нужно загружать только после согласия посетителя: тогда события уйдут в неё целями. */
   function track(ev, v){ try { if (window.ym && window.T59_YM_ID) window.ym(window.T59_YM_ID, 'reachGoal', ev + '_' + v); } catch(e){} }
   window.T59_track = track;
 
@@ -5253,7 +5275,6 @@ document.addEventListener('click', function(e){
   mount(); var root = document.getElementById('root'); if (root) new MutationObserver(mount).observe(root, { childList: true, subtree: true });
 })();
 </script>
-<script src="privacy.js"></script>
 <script>
 /* Ключ JavaScript API Яндекс Карт (кабинет разработчика, ограничение по HTTP Referer: trade-59.github.io, trade59.ru) */
 window.T59_YMAPS_KEY = window.T59_YMAPS_KEY || 'aef40eef-5e98-440e-9ad1-0b9f7ded844d';
@@ -5290,11 +5311,11 @@ window.T59_YMAPS_KEY = window.T59_YMAPS_KEY || 'aef40eef-5e98-440e-9ad1-0b9f7ded
     return el;
   }
   function fallback(){ if (!box) return; var m = box.parentNode; if (m){ m.classList.remove('c5-js'); m.classList.add('c5-widget'); var w = widget(); m.replaceChild(w, box); box = w; } }
-  /* карта загружается, только если посетитель разрешил её (privacy.js) и до неё почти долистали */
+  /* карта показывается всем без нажатия; загружается, когда до неё почти долистали */
+  /* записи прежних версий сайта больше не нужны */
+  try { ['t59-consent', 't59-ab-log', 't59-ab-n'].forEach(function(k){ localStorage.removeItem(k); }); } catch(e){}
   function mount(){
     var m = document.querySelector('.c5-map'); if (!m) return;
-    var on = window.T59_consent.ok('map'); m.parentNode.classList.toggle('c5-on', on);
-    if (!on){ if (box){ box.remove(); box = null; ok = false; m.classList.remove('c5-live', 'c5-js', 'c5-widget', 'c5-ok'); } return; }
     if (!box){
       if (m.getBoundingClientRect().top > innerHeight + 600) return;
       var js = !!window.T59_YMAPS_KEY; box = js ? jsMap() : widget(); m.classList.add('c5-live', js ? 'c5-js' : 'c5-widget');
@@ -5302,8 +5323,6 @@ window.T59_YMAPS_KEY = window.T59_YMAPS_KEY || 'aef40eef-5e98-440e-9ad1-0b9f7ded
     if (box.parentNode !== m){ m.classList.add('c5-live', box.tagName === 'IFRAME' ? 'c5-widget' : 'c5-js'); m.insertBefore(box, m.firstChild); if (ok) shown(); }
   }
   mount(); addEventListener('scroll', function(){ if (!box) mount(); }, { passive: true });
-  document.addEventListener('t59-consent', mount);
-  document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('[data-map-on]')) window.T59_consent.allow('map'); });
   var root = document.getElementById('root'); if (root) new MutationObserver(mount).observe(root, { childList: true, subtree: true });
 })();
 </script>
