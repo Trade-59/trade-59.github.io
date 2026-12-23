@@ -144,6 +144,8 @@ test('таблица вариантов: цена и списки кнопок �
 test('ошибки не дают опубликовать, товар первого экрана не удалить, старую версию можно вернуть', async () => {
   const g = github(), page = await open(g); await enter(page); await ready(page);
   await go(page, '#/item/ip18pro'); assert.equal(await page.locator('text=Удалить товар').count(), 0);
+  /* единственный цвет без названия — не ошибка */
+  await go(page, '#/item/neo'); await label(page, 'Название цвета').fill(''); await label(page, 'Название цвета').press('Tab'); await page.waitForTimeout(200); await page.click('header .b.red'); assert.match(await page.textContent('dialog'), /Опубликовать на сайте/); await page.keyboard.press('Escape'); await label(page, 'Название цвета').fill('White'); await label(page, 'Название цвета').press('Tab');
   await go(page, '#/item/deck'); await label(page, 'Название').fill(''); await page.waitForTimeout(200); await page.click('header .b.red'); assert.match(await page.textContent('dialog'), /Товар без названия/); await page.click('dialog .b'); assert.equal(g.messages.length, 0);
   await page.click('text=Удалить товар'); await page.click('dialog .b.red'); await page.waitForTimeout(200); await publish(page); await page.waitForFunction(() => /Сохранено|Обновлено/.test(document.querySelector('.state').textContent));
   assert.ok(!g.catalog().items.some((i) => i.id === 'deck'));

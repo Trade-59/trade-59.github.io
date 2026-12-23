@@ -70,7 +70,8 @@
       if (!(i.mem && i.mem.length) && !(i.price > 0)) add(n + ': укажите цену', to);
       (i.mem || []).forEach((m) => { if (!m[0] || !(m[1] > 0)) add(n + ': у каждого варианта нужны название и цена', to); });
       (i.sim || []).forEach((s) => { if (!s[0]) add(n + ': назовите версию SIM', to); });
-      if (!i.colors.length || i.colors.some((c) => !c[0])) add(n + ': нужен хотя бы один цвет с названием', to);
+      if (!i.colors.length) add(n + ': добавьте хотя бы один цвет', to);
+      if (i.colors.length > 1 && i.colors.some((c) => !c[0])) add(n + ': если цветов несколько, назовите каждый', to); /* один цвет без названия — выбора цвета нет */
       if ([i.colors, i.mem || [], i.sim || []].some((l) => new Set(l.map((x) => x[0])).size !== l.length)) add(n + ': названия цветов и вариантов не должны повторяться', to);
       if (i.photos && Object.keys(i.photos).length && i.colors[0] && !(i.photos[i.colors[0][0]] || []).length) add(n + ': добавьте фото первому цвету, он показывается в каталоге', to);
       if (i.id === 'ip18pro' && !((i.mem || []).length && (i.sim || []).length)) add(n + ': на первом экране нужны варианты памяти и SIM', to);
@@ -180,7 +181,7 @@
         const lab = h('label', { class: 'ph-add', tabindex: '0', onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } } }, file, icon('plus'), h('span', {}, 'Фото'));
         return h('div', { class: 'col' },
           h('div', { class: 'row c2' }, h('input', { type: 'color', 'aria-label': 'Оттенок', value: /^#[0-9a-f]{6}$/i.test(c[1]) ? c[1] : '#888888', oninput: (e) => { c[1] = e.target.value.toUpperCase(); touch(); } }),
-            h('input', { type: 'text', 'aria-label': 'Название цвета', placeholder: 'Название цвета', value: c[0], onchange: (e) => { const v = clean(e.target.value), p = all[c[0]];
+            h('input', { type: 'text', 'aria-label': 'Название цвета', placeholder: i.colors.length > 1 ? 'Название цвета' : 'Пусто, если выбора цвета нет', value: c[0], onchange: (e) => { const v = clean(e.target.value), p = all[c[0]];
               if (i.colors.some((x) => x !== c && x[0] === v)) { toast('Такой цвет уже есть'); e.target.value = c[0]; return; }
               if (p) { delete all[c[0]]; all[v] = p; } if (V) { V.forEach((r) => { if (r[2] === c[0]) r[2] = v; }); drawVars(); } c[0] = v; touch(); } }),
             ib('up', 'Выше', () => { if (n) { i.colors.splice(n - 1, 0, i.colors.splice(n, 1)[0]); touch(); drawColors(); } }),
@@ -218,7 +219,7 @@
     const T = cur.catalog.types, box = h('div', { class: 'rows' });
     function draw() {
       box.replaceChildren(...T.map((t, n) => { const cnt = cur.catalog.items.filter((i) => i.cat === t.id).length;
-        const s = h('select', { 'aria-label': 'Значок', onchange: (e) => { t.ic = e.target.value; touch(); } }, ICONS.map((x) => h('option', { value: x[0] }, x[1]))); s.value = t.ic;
+        const s = h('select', { 'aria-label': 'Значок', onchange: (e) => { t.ic = e.target.value; touch(); } }, ICONS.concat(ICONS.some((x) => x[0] === t.ic) ? [] : [[t.ic, t.label]]).map((x) => h('option', { value: x[0] }, x[1]))); s.value = t.ic;
         return h('div', { class: 'row c2' }, h('input', { type: 'text', 'aria-label': 'Название', value: t.label, oninput: (e) => { t.label = clean(e.target.value); touch(); } }), s,
           ib('up', 'Выше', () => { if (n) { T.splice(n - 1, 0, T.splice(n, 1)[0]); touch(); draw(); } }),
           ib('x', 'Удалить', () => { if (cnt) toast('Сначала перенесите или удалите товары этого вида: ' + cnt); else { T.splice(n, 1); touch(); draw(); } })); }),
