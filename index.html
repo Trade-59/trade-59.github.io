@@ -2810,6 +2810,22 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
   .v37-cta,.ob-r,.ob[data-pm-add],.cart-btn,.t59 .hs-cat,.t59 .pc-act .btn,.t59 .pc-act .pc-add,.t59 .o5-next,.t59 .ti-send,.t59 .c5-b.c5-r,.cd-ch a.main{--grow:1!important;transition:none!important}
 }
 </style>
+<style>
+/* v44: каталог с trade59.ru. Фото на белом фоне лежат на белой плитке */
+.r5-glasses::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.7%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%226.5%22%20cy=%2214%22%20r=%223.5%22/%3E%3Ccircle%20cx=%2217.5%22%20cy=%2214%22%20r=%223.5%22/%3E%3Cpath%20d=%22M10%2013.5a2%202%200%200%201%204%200M3%2013l2-6M21%2013l-2-6%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.7%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%226.5%22%20cy=%2214%22%20r=%223.5%22/%3E%3Ccircle%20cx=%2217.5%22%20cy=%2214%22%20r=%223.5%22/%3E%3Cpath%20d=%22M10%2013.5a2%202%200%200%201%204%200M3%2013l2-6M21%2013l-2-6%22/%3E%3C/svg%3E")}
+.r5-acc::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.7%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M9%203v5M15%203v5M6%208h12v3a6%206%200%200%201-12%200zM12%2017v4%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.7%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M9%203v5M15%203v5M6%208h12v3a6%206%200%200%201-12%200zM12%2017v4%22/%3E%3C/svg%3E")}
+.t59 .pc .pc-img.wh{background:#fff!important}
+.t59 .pc .pc-img.wh .pc-pic,.t59 .pc:hover .pc-img.wh .pc-pic{left:7%!important;top:7%!important;width:86%!important;height:86%!important;filter:none!important}
+.t59 .pc .pc-img.wh .pc-brand:not(.lg2){color:#3A3D43!important;background:none!important;border-color:transparent!important}
+.pc-img.wh .pc-brand.lg2 img,.pm-vis.wh .pm-chip.lg2 img{filter:none!important}
+.pc-img.wh .qv-bar i{background:rgba(0,0,0,.14)}.pc-img.wh .qv-bar i.on{background:#FF3B24}
+.ov .pm .pm-vis.pm-gal.wh{background:#fff!important}
+.pm-vis.wh .pm-gimg{filter:none!important}
+.pm-vis.wh .pm-chip:not(.lg2){color:#3A3D43!important;background:none!important;border-color:transparent!important}
+.pm-vis.wh .pm-gth{background:none!important;border-color:transparent!important}.pm-vis.wh .pm-gth button{background:#fff!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)!important}.pm-vis.wh .pm-gth button.on{box-shadow:inset 0 0 0 2px #15171B!important}
+.ov .ci-t.wh{background:#fff!important}
+.ov .pm-mem button.na,.ov .sim7 button.na{opacity:.45;border-style:dashed!important}.ov .pm-sw button.na{opacity:.35}
+</style>
 </head>
 <body>
 <a class="skip" href="#catalog">Перейти к каталогу</a>
@@ -3145,13 +3161,38 @@ const NB = ' ';
 function rub(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NB) + NB + '₽'; }
 
 /* Каталог лежит в data/catalog.js, его правит админка (admin.html). Здесь он только проверяется и дополняется. */
+/* цена выбранного варианта; 0 — такого сочетания нет в продаже */
+function T59_price(i, m, s, c) {
+  const mm = i.mem[m], ss = i.sim[s], cc = i.colors[c];
+  if (i.vmap) return i.vmap[[mm ? mm[0] : '', ss ? ss[0] : '', cc ? cc[0] : ''].join('|')] || 0;
+  return (mm ? mm[1] : i.price) + (ss ? ss[1] : 0);
+}
+/* ближайший продаваемый вариант: то, что человек только что выбрал (keep), не меняем, остальное — только если нужно */
+function T59_fit(i, sel, keep) {
+  if (!i.vmap || T59_price(i, sel.m, sel.s, sel.c)) return sel;
+  let best = null, cost = 99;
+  (i.mem.length ? i.mem : [0]).forEach((_, m) => (i.sim.length ? i.sim : [0]).forEach((_, s) => (i.colors.length ? i.colors : [0]).forEach((_, c) => {
+    const t = { m, s, c }; if (keep && t[keep] !== sel[keep] || !T59_price(i, m, s, c)) return;
+    const k = (m !== sel.m ? 3 : 0) + (c !== sel.c ? 2 : 0) + (s !== sel.s ? 1 : 0); if (k < cost) { cost = k; best = t; }
+  })));
+  return best ? Object.assign(sel, best) : sel;
+}
+/* с чего открывается товар: самый дешёвый вариант, его цена стоит на карточке */
+function T59_first(i) {
+  if (i.vmap) for (let c = 0; c < Math.max(1, i.colors.length); c++) for (let m = 0; m < Math.max(1, i.mem.length); m++) for (let s = 0; s < Math.max(1, i.sim.length); s++)
+    if (T59_price(i, m, s, c) === i.price) return { m, s, c };
+  return { m: 0, s: 0, c: 0 };
+}
 const TYPES = T59_DATA.types;
 const ITEMS = T59_DATA.items.filter((i) => i && !i.hidden && i.id && i.name && i.price > 0);
 ITEMS.forEach((i) => {
   i.mem = i.mem || []; i.sim = i.sim || []; i.specs = i.specs || [];
   i.colors = (i.colors || []).map((c) => [c[0], /^#[0-9a-f]{3,8}$/i.test(c[1]) ? c[1] : '#2A2C30']);
-  if (i.mem.length) i.price = i.mem[0][1];
-  i.cfg = [i.mem.length ? i.mem[0][0] : '', i.colors.length ? i.colors[0][0] : ''].filter(Boolean).join(', ');
+  /* vars: [память, SIM, цвет, цена]. Если список есть, цена только из него, а чего в нём нет — того нет в продаже */
+  if (Array.isArray(i.vars) && i.vars.length) { i.vmap = {}; i.vars.forEach((v) => { if (v[3] > 0) i.vmap[v.slice(0, 3).join('|')] = v[3]; }); }
+  if (i.vmap) i.price = Math.min(...Object.values(i.vmap)); else if (i.mem.length) i.price = i.mem[0][1];
+  const f = T59_first(i);
+  i.cfg = [i.mem.length ? i.mem[f.m][0] : '', i.colors.length ? i.colors[f.c][0] : ''].filter(Boolean).join(', ');
 });
 /* фото: { id: { цвет: { ракурс: путь } } }. Ракурс берётся из конца имени файла, иначе f1, f2… Порядок — как в каталоге */
 window.T59_GAL = {};
@@ -3212,8 +3253,8 @@ function cat7(self, s) {
   const inType = ITEMS.filter((i) => type === 'all' || i.cat === type);
   const bk = (i) => (i.cat === 'dyson' && type !== 'dyson' ? 'Dyson' : i.brand);
   const cnt = {}; inType.forEach((i) => { cnt[bk(i)] = (cnt[bk(i)] || 0) + 1; });
-  let bset = Object.keys(cnt);
-  if (type === 'all') { bset = bset.sort((a, b) => cnt[b] - cnt[a]).slice(0, 10); if (brand !== 'all' && bset.indexOf(brand) < 0) bset.push(brand); }
+  let bset = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]);
+  if (type === 'all') { bset = bset.slice(0, 10); if (brand !== 'all' && bset.indexOf(brand) < 0) bset.push(brand); }
   const kBrands = ['all'].concat(bset).map((b) => ({ label: b === 'all' ? (type === 'dyson' ? 'Все' : 'Все бренды') : b, n: b === 'all' ? inType.length : cnt[b],
     cls: 'k7-b' + (b === brand ? ' on' : ''), pick: () => self.setState({ kBrand: b, kLim: 8 }) }));
   let list = inType.filter((i) => (brand === 'all' || bk(i) === brand) && itemMatch(i, q));
@@ -3226,8 +3267,8 @@ function cat7(self, s) {
   const word = (n) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'товар' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'товара' : 'товаров'; };
   return {
     kTypes, kBrands, kSorts: sorts, rows, 
-    kFound: (q ? 'По запросу «' + s.kQ.trim() + '»: ' : '') + total + ' ' + word(total), kEmpty: total === 0, kMore: total > lim, kMoreLabel: 'Показать ещё ' + Math.min(8, total - lim),
-    kShowMore: () => self.setState({ kLim: lim + 8 }), kHasReset: type !== 'all' || brand !== 'all' || !!q || sort !== 'pop',
+    kFound: (q ? 'По запросу «' + s.kQ.trim() + '»: ' : '') + total + ' ' + word(total), kEmpty: total === 0, kMore: total > lim, kMoreLabel: 'Показать ещё ' + Math.min(24, total - lim),
+    kShowMore: () => self.setState({ kLim: lim + 24 }), kHasReset: type !== 'all' || brand !== 'all' || !!q || sort !== 'pop',
     kReset: () => self.setState({ kCat: 'all', kBrand: 'all', kQ: '', kSort: 'pop', kLim: 8 })
   };
 }
@@ -3430,8 +3471,9 @@ render();
   function variant(name,cfg){
     var it=ITEMS.filter(function(i){ return i.name===name; })[0]; if(!it) return null;
     var none=[['',0]], sims=it.sim.length>1?it.sim:none, found=null;
-    (it.mem.length?it.mem:none).forEach(function(m){ sims.forEach(function(s){ (it.colors.length?it.colors:none).forEach(function(c){
-      if(([m[0],s[0],c[0]].filter(Boolean).join(', ')||it.cfg)===cfg) found={name:it.name,cfg:cfg,brand:it.brand,price:(it.mem.length?m[1]:it.price)+(it.sim.length?(it.sim.length>1?s:it.sim[0])[1]:0)};
+    (it.mem.length?it.mem:none).forEach(function(m,mi){ sims.forEach(function(s,si){ (it.colors.length?it.colors:none).forEach(function(c,ci){
+      if(([m[0],s[0],c[0]].filter(Boolean).join(', ')||it.cfg)!==cfg) return; var pr=T59_price(it,mi,si,ci);
+      if(pr) found={name:it.name,cfg:cfg,brand:it.brand,price:pr};
     }); }); });
     return found;
   }
@@ -3516,7 +3558,9 @@ render();
   document.body.appendChild(pmOv);
   var pm=pmOv.firstChild, pmData=null, pmQ=1;
   function D7(name){ try { return ITEMS.filter(function(i){ return i.name===name; })[0]||null; } catch(e){ return null; } }
-  function P7(it,sel){ if(!it) return 0; var base=it.mem.length?it.mem[sel.m][1]:it.price; return base+(it.sim.length?it.sim[sel.s][1]:0); }
+  function P7(it,sel){ if(!it) return 0; return T59_price(it,sel.m,sel.s,sel.c||0); }
+  /* вариант, которого нет с уже выбранными памятью, SIM и цветом: кнопка бледнее, нажатие подберёт ближайший */
+  function na(it,k,i){ if(!it.vmap) return ''; var t={m:pmSel.m,s:pmSel.s,c:pmSel.c}; t[k]=i; return T59_price(it,t.m,t.s,t.c)?'':' na'; }
   function simDelta(v){ return v===0?'':(v>0?'+':'−')+rub(Math.abs(v)); }
   function keySpecs(it,sel){
     var out=[];
@@ -3547,19 +3591,19 @@ render();
         if(!gc) return '<div class="pm-vis" data-k="'+kind(d.name)+'"><span class="pm-chip">'+esc(it.brand)+'</span><div class="pc-ph" aria-hidden="true" style="--dc:'+(col?col[1]:'#2A2C30')+'">'+esc(shortName(it))+'</div></div>';
         var vs=Object.keys(gc); if(vs.indexOf(pmSel.v)<0) pmSel.v=vs[0];
         var VN={pair:'Спереди и сзади',angle:'Вполоборота',side:'Сзади и сбоку',cam:'Камеры крупно',hand:'В руке'}; if(it.k==='laptop') VN={pair:'Спереди',angle:'Клавиатура',side:'Сбоку'}; if(it.id==='ipduo') VN={pair:'Раскрыт',angle:'Толщина',hand:'В руках',cam:'Как ноутбук',side:'Спереди и сзади'}; if(it.k==='watch') VN={pair:'Вполоборота',angle:'Спереди'}; if(it.k==='tablet') VN={pair:'Спереди и сзади',angle:'Камеры'}; if(it.brand==='Samsung') VN={pair:'Спереди и сзади',angle:'Спереди',side:'Сзади',pen:'С S Pen'}; if(it.k==='buds') VN={pair:'В кейсе',angle:'Спереди и сзади',side:'Над кейсом'};
-        return '<div class="pm-vis pm-gal" data-k="'+kind(d.name)+'" data-id="'+esc(it.id||'')+'"><span class="pm-chip">'+esc(it.brand)+'</span><div class="pm-gph"><img class="pm-gimg'+' gx'+(pmSel.v==='hand'&&it.id!=='ipduo'?' hand':'')+(pmSel.anim?' in':'')+'" src="'+esc(gc[pmSel.v])+'" alt="'+esc([d.name,col[0],VN[pmSel.v]].filter(Boolean).join(', '))+'" draggable="false"></div>'+
+        return '<div class="pm-vis pm-gal'+(T59_white(gc[pmSel.v])?' wh':'')+'" data-k="'+kind(d.name)+'" data-id="'+esc(it.id||'')+'"><span class="pm-chip">'+esc(it.brand)+'</span><div class="pm-gph"><img class="pm-gimg'+' gx'+(pmSel.v==='hand'&&it.id!=='ipduo'?' hand':'')+(pmSel.anim?' in':'')+'" src="'+esc(gc[pmSel.v])+'" alt="'+esc([d.name,col[0],VN[pmSel.v]].filter(Boolean).join(', '))+'" draggable="false"></div>'+
           '<div class="pm-gth" role="group" aria-label="Ракурс">'+vs.map(function(v,k){return '<button type="button" data-pv="'+v+'" class="'+(v===pmSel.v?'on':'')+'" aria-label="'+(VN[v]||'Фото '+(k+1))+'" title="'+(VN[v]||'Фото '+(k+1))+'"><img src="'+esc(T59_sm(gc[v]))+'" alt=""></button>';}).join('')+'</div></div>'; })()+
       '<div class="pm-b">'+
         '<div><h2 class="pm-n" id="pmN" tabindex="-1">'+esc(d.name)+'</h2>'+
-        (it.sim.length>1?'<div class="sim7" role="group" aria-label="Версия SIM">'+it.sim.map(function(s,i){ return '<button type="button" data-psim="'+i+'" class="'+(i===pmSel.s?'on':'')+'"><b>'+esc(s[0])+'</b>'+'</button>'; }).join('')+'</div>'
+        (it.sim.length>1?'<div class="sim7" role="group" aria-label="Версия SIM">'+it.sim.map(function(s,i){ return '<button type="button" data-psim="'+i+'" class="'+(i===pmSel.s?'on':'')+na(it,'s',i)+'"><b>'+esc(s[0])+'</b>'+'</button>'; }).join('')+'</div>'
           :(it.sim.length===1?'<p class="pm-c">Версия: '+esc(it.sim[0][0])+'</p>':'<p class="pm-c">'+esc([mem?mem[0]:'',col?col[0]:''].filter(Boolean).join(', '))+'</p>'))+
         '</div>'+
         (key.length?'<dl class="k7-key">'+key.map(function(s){ return '<div><dt>'+esc(s[0])+'</dt><dd>'+kv(s[1])+'</dd></div>'; }).join('')+'</dl>':'')+
         ((function(){ var shown={}; key.forEach(function(k){ shown[k[0]]=k[1]; }); var rest=it.specs.filter(function(x){ return !(x[0] in shown); }); return rest; })().length?'<details class="sp7"'+(pmSel.open?' open':'')+'><summary><span>Все характеристики</span><i aria-hidden="true"></i></summary><dl class="pm-spec">'+(function(){ var shown={}; key.forEach(function(k){ shown[k[0]]=k[1]; }); return it.specs.filter(function(x){ return !(x[0] in shown); }); })().map(function(s){return '<div><dt>'+esc(s[0])+'</dt><dd>'+esc(s[1])+'</dd></div>';}).join('')+'</dl></details>':'')+
         '<div class="pm-buy">'+
           '<div class="pm-p"><span class="num"'+(renderPm._p!=null&&renderPm._p!==price?' data-of="'+rub(renderPm._p)+'" data-up="'+(price>renderPm._p?1:0)+'" data-dl="'+(price>renderPm._p?'+':'−')+rub(Math.abs(price-renderPm._p))+'"':'')+'>'+rub(price)+'</span><small>примерная цена</small></div>'+
-          (it.colors.length?'<div class="pm-opt"><div class="pm-h">Цвет: <b>'+esc(col[0])+'</b></div><div class="pm-sw">'+it.colors.map(function(c,i){return '<button type="button" data-pc="'+i+'" class="'+(i===pmSel.c?'on':'')+'" style="--d:'+c[1]+'" aria-label="'+esc(c[0])+'" title="'+esc(c[0])+'"></button>';}).join('')+'</div></div>':'')+
-          (it.mem.length>1?'<div class="pm-opt"><div class="pm-h">'+(/ГБ|ТБ/.test(mem[0])?'Память':'Размер')+': <b>'+esc(mem[0])+'</b></div><div class="pm-mem" style="--n:'+it.mem.length+';--m:'+pmSel.m+'"><i></i>'+it.mem.map(function(m,i){return '<button type="button" data-pmm="'+i+'" class="'+(i===pmSel.m?'on':'')+'">'+esc(m[0])+'</button>';}).join('')+'</div></div>':'')+
+          (it.colors.length&&col[0]?'<div class="pm-opt"><div class="pm-h">Цвет: <b>'+esc(col[0])+'</b></div><div class="pm-sw">'+it.colors.map(function(c,i){return '<button type="button" data-pc="'+i+'" class="'+(i===pmSel.c?'on':'')+na(it,'c',i)+'" style="--d:'+c[1]+'" aria-label="'+esc(c[0])+'" title="'+esc(c[0])+'"></button>';}).join('')+'</div></div>':'')+
+          (it.mem.length>1?'<div class="pm-opt"><div class="pm-h">'+(/ГБ|ТБ/.test(mem[0])?'Память':'Размер')+': <b>'+esc(mem[0])+'</b></div><div class="pm-mem" style="--n:'+it.mem.length+';--m:'+pmSel.m+'"><i></i>'+it.mem.map(function(m,i){return '<button type="button" data-pmm="'+i+'" class="'+(i===pmSel.m?'on':'')+na(it,'m',i)+'">'+esc(m[0])+'</button>';}).join('')+'</div></div>':'')+
           '<div class="pm-row"><span class="pm-rp" aria-hidden="true"><b class="num">'+rub(price)+'</b><small>'+[mem?mem[0]:'',it.sim.length>1&&sim?sim[0]:'',!mem&&col?col[0]:''].filter(Boolean).map(esc).join('<br>')+'</small></span><button class="ob ob-r" type="button" data-pm-buy>Купить</button>'+
             '<button class="ob ob-l" type="button" data-pm-add aria-label="В корзину">'+ic('<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21 7H6.4"/>')+'<span>В корзину</span></button></div>'+
           '<p class="pm-safe">Сейчас платить не нужно. Менеджер перезвонит, подтвердит наличие и точную цену. Оплата при получении.</p>'+
@@ -3581,20 +3625,20 @@ render();
     var col=it.colors[pmSel.c], mem=it.mem[pmSel.m], sim=it.sim.length>1?it.sim[pmSel.s]:null;
     return {name:pmData.name, cfg:[mem?mem[0]:'', sim?sim[0]:'', col?col[0]:''].filter(Boolean).join(', ')||pmData.cfg, brand:it.brand, price:P7(it,pmSel), k:kind(pmData.name)}; }
   function openPm(card){
-    pmData=cardData(card);
-    pmQ=1; pmSel={c:0,m:0,s:0,open:false,v:''}; renderPm._p=null; renderPm(); openOverlay(pmOv); }
+    pmData=cardData(card); var f0=D7(pmData.name), f=f0?T59_first(f0):{m:0,s:0,c:0};
+    pmQ=1; pmSel={c:f.c,m:f.m,s:f.s,open:false,v:''}; renderPm._p=null; renderPm(); openOverlay(pmOv); }
   window.T59_openPm18=function(key){ var it=D7('Apple iPhone 18 Pro'); if(!it) return false;
     var ci=0; it.colors.forEach(function(c,i){ if(c[0].toLowerCase()===String(key||'').toLowerCase()) ci=i; });
-    pmData={name:it.name,cfg:it.cfg,brand:it.brand,price:it.price,k:'phone'}; pmQ=1; pmSel={c:ci,m:0,s:0,open:false,v:''}; renderPm._p=null; renderPm(); openOverlay(pmOv); return true; };
+    pmData={name:it.name,cfg:it.cfg,brand:it.brand,price:it.price,k:'phone'}; pmQ=1; pmSel=T59_fit(it,{c:ci,m:0,s:0,open:false,v:''},'c'); renderPm._p=null; renderPm(); openOverlay(pmOv); return true; };
   window.T59_openPmId=function(id){ var it=null; try{ it=ITEMS.filter(function(i){ return i.id===id; })[0]; }catch(e){} if(!it) return false;
-    pmData={name:it.name,cfg:it.cfg,brand:it.brand,price:it.price,k:'phone'}; pmQ=1; pmSel={c:0,m:0,s:0,open:false,v:''}; renderPm._p=null; renderPm(); openOverlay(pmOv); return true; };
+    pmData={name:it.name,cfg:it.cfg,brand:it.brand,price:it.price,k:'phone'}; pmQ=1; var f=T59_first(it); pmSel={c:f.c,m:f.m,s:f.s,open:false,v:''}; renderPm._p=null; renderPm(); openOverlay(pmOv); return true; };
   pmOv.addEventListener('toggle', function(e){ if(e.target.classList && e.target.classList.contains('sp7')) pmSel.open=e.target.open; }, true);
   pmOv.addEventListener('click', function(e){
     if(e.target.closest('[data-close]')) return closeOverlay(pmOv);
-    var pc=e.target.closest('[data-pc]'); if(pc){ pmSel.c=+pc.getAttribute('data-pc'); pmSel.anim=true; renderPm(); return; }
+    var pc=e.target.closest('[data-pc]'); if(pc){ pmSel.c=+pc.getAttribute('data-pc'); T59_fit(D7(pmData.name),pmSel,'c'); pmSel.anim=true; renderPm(); return; }
     var pv=e.target.closest('[data-pv]'); if(pv){ var v=pv.getAttribute('data-pv'); if(v===pmSel.v) return; pmSel.v=v; var it7=D7(pmData.name), gc7=window.T59_GAL[it7.id][it7.colors[pmSel.c][0]], ph=pm.querySelector('.pm-gph'), old=ph.querySelector('.pm-gimg:not(.out)'), nu=document.createElement('img'); nu.className='pm-gimg gx in'+(v==='hand'&&it7.id!=='ipduo'?' hand':''); nu.alt=[it7.name,it7.colors[pmSel.c][0],pv.getAttribute('aria-label')].filter(Boolean).join(', '); nu.draggable=false; nu.src=gc7[v]; ph.querySelectorAll('.pm-gimg.out').forEach(function(x){ x.remove(); }); if(ph.classList.contains('scrub')){ nu.classList.remove('in'); old.remove(); } else old.classList.add('out'); ph.appendChild(nu); setTimeout(function(){ old.remove(); },450); pm.querySelectorAll('[data-pv]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-pv')===v); }); return; }
-    var pmm=e.target.closest('[data-pmm]'); if(pmm){ pmSel.m=+pmm.getAttribute('data-pmm'); renderPm(); return; }
-    var ps=e.target.closest('[data-psim]'); if(ps){ pmSel.s=+ps.getAttribute('data-psim'); renderPm(); return; }
+    var pmm=e.target.closest('[data-pmm]'); if(pmm){ pmSel.m=+pmm.getAttribute('data-pmm'); T59_fit(D7(pmData.name),pmSel,'m'); renderPm(); return; }
+    var ps=e.target.closest('[data-psim]'); if(ps){ pmSel.s=+ps.getAttribute('data-psim'); T59_fit(D7(pmData.name),pmSel,'s'); renderPm(); return; }
     var ab=e.target.closest('[data-pm-add]');
     if(ab){ var it=pmItem(); var okA=addItem(it,1); if(okA) fly(ab); ab.querySelector('span').textContent='В корзине'; ab.setAttribute('aria-label','В корзине'); added(okA,it.name+', '+it.cfg); return; }
     if(e.target.closest('[data-pm-buy]')){ var b1=pmItem(); if(!inCart(b1)) addItem(b1,1); window.T59.openCart(true); }
@@ -3606,8 +3650,8 @@ render();
   var cdOv=document.createElement('div'); cdOv.className='ov cd-ov'; cdOv.innerHTML='<aside class="cd" role="dialog" aria-modal="true" aria-label="Корзина"></aside>';
   document.body.appendChild(cdOv);
   var cd=cdOv.firstChild, step='cart', msg=null, F={name:'',tel:'',addr:'',deliv:'pickup',pay:'get',trade:false,agree:false};
-  function defItem(it){ var m=it.mem[0], s=it.sim.length>1?it.sim[0]:null, c=it.colors[0];
-    return {name:it.name,cfg:[m?m[0]:'',s?s[0]:'',c?c[0]:''].filter(Boolean).join(', ')||it.cfg,brand:it.brand,price:P7(it,{m:0,s:0})}; }
+  function defItem(it){ var f=T59_first(it), m=it.mem[f.m], s=it.sim.length>1?it.sim[f.s]:null, c=it.colors[f.c];
+    return {name:it.name,cfg:[m?m[0]:'',s?s[0]:'',c?c[0]:''].filter(Boolean).join(', ')||it.cfg,brand:it.brand,price:P7(it,f)}; }
   /* «Заказать» на карточке: есть из чего выбирать — страница товара, иначе сразу оформление */
   window.T59_order=function(id){ var it=ITEMS.filter(function(i){ return i.id===id; })[0]; if(!it) return;
     if(it.mem.length>1||it.sim.length>1||it.colors.length>1){ window.T59_openPmId(id); return; }
@@ -3753,6 +3797,8 @@ render();
 <script>
 /* уменьшенная версия фото для карточек, миниатюр и корзины */
 function T59_sm(p){ return p.replace('img/p/','img/s/'); }
+/* фото с номером в конце имени (…-1.webp) сняты на белом фоне: под ними белая плитка */
+function T59_white(p){ return /-\d\.webp$/.test(p || ''); }
 window.T59_IMG18={}; (function(){ var g=window.T59_GAL.ip18pro||{}; Object.keys(g).forEach(function(c){ window.T59_IMG18[c.toLowerCase()]=g[c]; }); })();
 </script>
 <script>
@@ -4039,30 +4085,30 @@ window.T59_LOGO_W={"Apple": "img/logo/w-apple.svg", "PlayStation": "img/logo/w-p
 (function(){
   function brandOf(it){ return it.cat === 'dyson' ? 'Dyson' : it.brand; }
   function logo(b){ return (window.T59_LOGO_W||window.T59_LOGO)[b]; }
-  function ico(b){ var i = document.createElement('img'); i.src = logo(b); i.alt = b; i.title = b; i.draggable = false; return i; }
+  function ico(b, dark){ var i = document.createElement('img'); i.src = (dark && window.T59_LOGO[b]) || logo(b); i.alt = b; i.title = b; i.draggable = false; return i; }
   function byName(n){ return ITEMS.filter(function(i){ return i.name === n; })[0]; }
   function views(it){ var G = window.T59_GAL[it.id]; if (!G) return null; var gc = G[it.colors[0][0]]; return Object.keys(gc).map(function(v){ return { v: v, src: T59_sm(gc[v]) }; }); }
   function pics(){
     document.querySelectorAll('.pc').forEach(function(c){ var n = c.querySelector('.pc-n'); if (!n) return;
       var it = byName(n.textContent.trim()); if (!it) return;
       var br = c.querySelector('.pc-brand');
-      if (br && logo(brandOf(it)) && !br.classList.contains('lg2')){ br.classList.add('lg2'); br.textContent = ''; br.appendChild(ico(brandOf(it))); }
+      if (br && logo(brandOf(it)) && !br.classList.contains('lg2')){ br.classList.add('lg2'); br.textContent = ''; br.appendChild(ico(brandOf(it), (views(it) || []).some(function(v){ return T59_white(v.src); }))); }
       var vs = views(it); if (!vs) return;
       var im = c.querySelector('.pc-img'); if (!im) return; im.querySelectorAll('.pc-pic:not(.gx)').forEach(function(x){ x.remove(); }); if (im.querySelector('.pc-pic')) return;
-      var p = document.createElement('img'); p.className = 'pc-pic gx'; p.alt = ''; p.draggable = false; p.loading = 'lazy'; p.decoding = 'async'; p.src = vs[0].src; p.dataset.v = vs[0].v; im.appendChild(p);
+      var p = document.createElement('img'); p.className = 'pc-pic gx'; p.alt = ''; p.draggable = false; p.loading = 'lazy'; p.decoding = 'async'; p.src = vs[0].src; p.dataset.v = vs[0].v; im.appendChild(p); im.classList.toggle('wh', T59_white(p.src));
       if (vs.length > 1){ var bar = document.createElement('span'); bar.className = 'qv-bar'; bar.innerHTML = vs.map(function(x, k){ return '<i' + (k ? '' : ' class="on"') + '></i>'; }).join(''); im.appendChild(bar); im.classList.add('qv'); }
     });
     document.querySelectorAll('.k7-b').forEach(function(b){ var t = b.firstChild && b.firstChild.nodeType === 3 ? b.firstChild.nodeValue.trim() : ''; if (t && logo(t) && !b.querySelector('.lg2i')){ var i = ico(t); i.className = 'lg2i'; b.insertBefore(i, b.firstChild); } });
     /* фото товара в корзине: тот цвет, что выбран */
     document.querySelectorAll('.ci').forEach(function(c){ var th = c.querySelector('.ci-t'), n = c.querySelector('.ci-n'); if (!th || !n || th.querySelector('.ci-pic')) return;
       var it = byName(n.textContent.trim()); var G = it && window.T59_GAL && window.T59_GAL[it.id]; if (!G) return;
-      var cfg = (c.querySelector('.ci-c') || {}).textContent || '', col = it.colors.filter(function(x){ return cfg.indexOf(x[0]) >= 0; })[0];
+      var cfg = (c.querySelector('.ci-c') || {}).textContent || '', col = it.colors.filter(function(x){ return x[0] && (cfg === x[0] || cfg.slice(-x[0].length - 2) === ', ' + x[0]); })[0];
       var gc = G[col ? col[0] : it.colors[0][0]] || G[Object.keys(G)[0]]; if (!gc) return;
       var src = gc.pair || gc[Object.keys(gc)[0]]; if (!src) return;
-      var i = document.createElement('img'); i.className = 'ci-pic'; i.src = T59_sm(src); i.alt = ''; i.draggable = false; th.appendChild(i); th.classList.add('has-pic'); });
+      var i = document.createElement('img'); i.className = 'ci-pic'; i.src = T59_sm(src); i.alt = ''; i.draggable = false; th.appendChild(i); th.classList.add('has-pic'); th.classList.toggle('wh', T59_white(src)); });
     var pm = document.querySelector('.pm'), pn = pm && pm.querySelector('.pm-n'), chip = pm && pm.querySelector('.pm-chip');
     if (chip && pn && !chip.classList.contains('lg2')){ var it2 = byName(pn.textContent.trim());
-      if (it2 && logo(brandOf(it2))){ chip.classList.add('lg2'); chip.textContent = ''; chip.appendChild(ico(brandOf(it2))); } }
+      if (it2 && logo(brandOf(it2))){ chip.classList.add('lg2'); chip.textContent = ''; chip.appendChild(ico(brandOf(it2), !!chip.closest('.wh'))); } }
   }
   var raf = 0; function sched(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; pics(); }); }
   /* стрелки в окнах товара */
@@ -4369,7 +4415,7 @@ window.T59_DHD="img/hero/t59-dhd.webp";
   function rubF(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽'; }
   var LIST = []; try { LIST = ITEMS; } catch(e){}
   var TY = []; try { TY = TYPES; } catch(e){}
-  function price(i){ return i.mem && i.mem.length ? i.mem[0][1] : i.price; }
+  function price(i){ return i.price; }
 
   /* ---------- верхняя строка ---------- */
   var top = document.createElement('div'); top.className = 'ht';
@@ -4526,7 +4572,7 @@ window.T59_DHD="img/hero/t59-dhd.webp";
   }
   function wantList(){ return LIST.filter(function(i){ return i.cat === st.ty; }); }
   function wantItem(){ var L = wantList(); for (var i = 0; i < L.length; i++) if (L[i].id === st.want) return L[i]; return L[0] || null; }
-  function wantPrice(){ var it = wantItem(); if (!it) return 0; var p = it.mem && it.mem.length ? it.mem[Math.min(st.wm, it.mem.length - 1)][1] : it.price; if (it.sim && it.sim.length > 1) p += it.sim[Math.min(st.ws, it.sim.length - 1)][1]; return p; }
+  function wantPrice(){ var it = wantItem(); if (!it) return 0; if (it.vmap){ var f = T59_fit(it, { m: Math.min(st.wm, Math.max(0, it.mem.length - 1)), s: Math.min(st.ws, Math.max(0, it.sim.length - 1)), c: 0 }, 'm'); return T59_price(it, f.m, f.s, f.c); } var p = it.mem && it.mem.length ? it.mem[Math.min(st.wm, it.mem.length - 1)][1] : it.price; if (it.sim && it.sim.length > 1) p += it.sim[Math.min(st.ws, it.sim.length - 1)][1]; return p; }
 
   /* ---- разметка ---- */
   var el = document.createElement('div'); el.className = 'ti';
@@ -4578,7 +4624,7 @@ window.T59_DHD="img/hero/t59-dhd.webp";
     var L = wantList(), it = wantItem(); if (it) st.want = it.id;
     var h = '<div class="ti-pills">' + types.map(function(t){ return '<button type="button" data-ty="' + t.id + '" class="' + (t.id === st.ty ? 'on' : '') + '">' + esc(t.label) + '</button>'; }).join('') + '</div>' +
       (function(){ var bs = []; L.forEach(function(i){ if (bs.indexOf(i.brand) < 0) bs.push(i.brand); });
-        var wb = it ? it.brand : bs[0], ms = L.filter(function(i){ return i.brand === wb; });
+        var wb = it ? it.brand : bs[0], ms = L.filter(function(i){ return i.brand === wb; }).sort(function(a, b){ return (b.pop || 0) - (a.pop || 0); }).filter(function(i, k){ return k < 16 || (it && i.id === it.id); });
         return (bs.length > 1 ? '<div class="ti-lab">Бренд</div><div class="ti-pills ti-ser">' + bs.map(function(b){ return '<button type="button" data-wb="' + esc(b) + '" class="' + (b === wb ? 'on' : '') + '">' + esc(b) + '</button>'; }).join('') + '</div>' : '') +
           '<div class="ti-lab">Модель</div><div class="ti-pills">' + ms.map(function(i){ return '<button type="button" data-wid="' + esc(i.id) + '" class="' + (it && i.id === it.id ? 'on' : '') + '">' + esc(short(i.name)) + '</button>'; }).join('') + '</div>'; })();
     if (it && it.mem && it.mem.length > 1) h += '<div class="ti-lab">' + (/ГБ/.test(it.mem[0][0]) ? 'Память' : 'Вариант') + '</div>' + pills('wm', it.mem.map(function(m){ return m[0]; }), Math.min(st.wm, it.mem.length - 1));
