@@ -2825,8 +2825,8 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 <a class="logo" href="#top" aria-label="Trade59, на главную"><img src="img/logo.png" alt="Trade59"></a>
 <div class="hs-slot"></div>
 <div class="hdr-r">
-<a class="tel" href="tel:+79091145959">+7 (909) 114-59-59</a>
-<a class="tel-ico" href="tel:+79091145959" aria-label="Позвонить: +7 (909) 114-59-59"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></a>
+<a class="tel" href="{{ s.telH }}">{{ s.telT }}</a>
+<a class="tel-ico" href="{{ s.telH }}" aria-label="Позвонить: {{ s.telT }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></a>
 <button class="cart-btn" type="button" data-cart-open aria-label="Корзина"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21 7H6.4"></path></svg><span class="cart-badge" aria-hidden="true"></span></button>
 </div>
 </div>
@@ -2838,12 +2838,12 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 <div class="wrap hero-in">
 <nav class="mnav" aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#order">Заказ и доставка</a><a href="#repair">Ремонт</a><a href="#contacts">Контакты</a></nav>
 <div class="hero-top">
-<div class="eyebrow"><span class="dot"></span>Пермь · ул.&nbsp;Революции, 22 · ежедневно 10:00–22:00</div>
-<h1 class="h1 h1-split"><span class="w" style="--i:0">Apple,</span> <span class="w" style="--i:1">Samsung</span> <span class="w" style="--i:2">и&nbsp;Xiaomi</span> <span class="w" style="--i:3">в&nbsp;Перми.</span> <span class="w" style="--i:4">Оригинал,</span> <span class="w" style="--i:5">гарантия</span> <span class="w" style="--i:6">год.</span></h1>
-<p class="lead">Заберите на Революции, 22 или закажите курьера: по Перми привозим в день заказа. Платите при получении.</p>
+<div class="eyebrow"><span class="dot"></span>{{ s.city }} · {{ s.addrN }} · ежедневно {{ s.hours }}</div>
+<h1 class="h1 h1-split"><sc-for list="{{ heroW }}" as="w"><span class="w" style="--i:{{ w.i }}">{{ w.t }}</span> </sc-for></h1>
+<p class="lead">{{ tx.heroLead }}</p>
 <div class="hero-cta hc10">
-<a class="v37-cta" href="#catalog">Выбрать технику</a>
-<button class="v37-link" onClick="{{ customOrder }}">Нет нужной модели? Привезём под заказ</button>
+<a class="v37-cta" href="#catalog">{{ tx.heroCta }}</a>
+<button class="v37-link" onClick="{{ customOrder }}">{{ tx.heroAsk }}</button>
 </div>
 </div>
 <div class="hv"><div class="hsw-slot"></div><div class="d3-slot"></div><div class="dp-slot"></div><div class="dh-slot"></div><div class="s18" aria-label="Новинка: iPhone 18 Pro">
@@ -2861,9 +2861,9 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 <a class="rt2" href="{{ rt.href }}"><b class="num">{{ rt.label }}</b><span class="stars stars-d" role="img" aria-label="Рейтинг {{ rt.label }} из 5"><span class="bg" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg></span><span class="fg" style="width: {{ rt.w }}" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg></span></span><span class="rt2-s">{{ rt.count }} · {{ rt.where }}</span></a>
 </sc-for>
 </div>
-<button type="button" class="bx" data-info="warranty"><div class="bx-k">Гарантия</div><div class="bx-v num">1 год</div><div class="bx-s">на всю технику</div></button>
-<button type="button" class="bx" data-info="inst"><div class="bx-k">Рассрочка</div><div class="bx-v num">3–24 месяца</div><div class="bx-s">по паспорту, заявку рассмотрят за 10 минут</div></button>
-<button type="button" class="bx" data-info="deliv"><div class="bx-k">Доставка по Перми</div><div class="bx-v num">от 500&nbsp;₽</div><div class="bx-s">в день заказа, собственная курьерская служба</div></button>
+<sc-for list="{{ bens }}" as="b">
+<button type="button" class="bx" data-info="{{ b.id }}"><div class="bx-k">{{ b.k }}</div><div class="bx-v num">{{ b.v }}</div><div class="bx-s">{{ b.s }}</div></button>
+</sc-for>
 </div>
 </div>
 </section>
@@ -2872,8 +2872,8 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 <div class="wrap">
 <div class="x-hd">
 <span class="kick">Каталог</span>
-<h2 class="h2">Каталог</h2>
-<p class="muted">Цены примерные. Наличие и точную цену менеджер подтвердит до покупки.</p>
+<h2 class="h2">{{ tx.catTitle }}</h2>
+<p class="muted">{{ tx.catLead }}</p>
 </div>
 <div class="k7-types" role="group" aria-label="Вид техники">
 <sc-for list="{{ kTypes }}" as="t" hint-placeholder-count="13">
@@ -2919,27 +2919,27 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 <section class="sec v37-how" id="order">
 <div class="wrap">
 <div class="x-hd">
-<h2 class="h2">Как купить</h2>
-<p class="muted">Выбираете технику, оставляете телефон, забираете. Менеджер перезвонит примерно в течение 30 минут, ежедневно с 10:00 до 22:00.</p>
+<h2 class="h2">{{ tx.buyTitle }}</h2>
+<p class="muted">{{ tx.buyLead }}</p>
 </div>
 <div class="v37-hg">
 <div class="v37-tbl">
 <h3>Получение</h3>
 <dl>
-<div><dt>Самовывоз<small>ул.&nbsp;Революции, 22, ежедневно 10:00–22:00</small></dt><dd>бесплатно</dd></div>
-<div><dt>Курьер по Перми<small>В день заказа или в удобное время</small></dt><dd>от 500&nbsp;₽</dd></div>
-<div><dt>СДЭК по России<small>Срок зависит от города</small></dt><dd>от 500&nbsp;₽</dd></div>
+<sc-for list="{{ dRows }}" as="d">
+<div><dt>{{ d.t }}<small>{{ d.s }}</small></dt><dd>{{ d.v }}</dd></div>
+</sc-for>
 </dl>
 <h3>Оплата</h3>
 <dl>
-<div><dt>В магазине<small>При получении</small></dt><dd>карта, наличные</dd></div>
-<div><dt>Курьеру<small>При получении</small></dt><dd>наличные</dd></div>
-<div><dt>Рассрочка<small>По паспорту, заявку рассмотрят за 10 минут</small></dt><dd>3–24 месяца</dd></div>
+<sc-for list="{{ payRows }}" as="d">
+<div><dt>{{ d.t }}<small>{{ d.s }}</small></dt><dd>{{ d.v }}</dd></div>
+</sc-for>
 </dl>
 </div>
 <div class="v37-ask" id="ask">
-<h3>Нет нужной модели?</h3>
-<p>Напишите, что ищете. Менеджер узнает цену и срок и перезвонит.</p>
+<h3>{{ tx.askTitle }}</h3>
+<p>{{ tx.askLead }}</p>
 <div class="fld"><label for="f-custom">Модель</label><input id="f-custom" class="inp" value="{{ custom }}" onChange="{{ onCustom }}" placeholder="Например, PlayStation 5 Slim"></div>
 <div class="fld"><label for="f-phone">Телефон</label><input id="f-phone" class="inp" type="tel" inputmode="tel" value="{{ phone }}" onChange="{{ onPhone }}" placeholder="+7 (___) ___-__-__" autocomplete="tel"></div>
 <label class="agr"><input id="f-agree" type="checkbox" checked="{{ agree }}" onChange="{{ onAgree }}"><span>Даю <a href="docs.html#consent" target="_blank">согласие на обработку данных</a>, чтобы магазин ответил на заявку</span></label>
@@ -2958,8 +2958,8 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 <div class="r5-hd">
 <div class="x-hd">
 <span class="kick">Сервис</span>
-<h2 class="h2">Ремонт любой техники</h2>
-<p class="muted">Смартфоны, планшеты, ноутбуки, часы, наушники, приставки и Dyson. Выберите устройство и опишите проблему — мастер перезвонит и назовёт стоимость.</p>
+<h2 class="h2">{{ tx.repTitle }}</h2>
+<p class="muted">{{ tx.repLead }}</p>
 </div>
 <ol class="r5-how"><li><i>1</i><span>Устройство и модель</span></li><li><i>2</i><span>Что случилось</span></li><li><i>3</i><span>Мастер перезвонит</span></li></ol>
 </div>
@@ -3048,7 +3048,7 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 <button class="o5-next r5-send" onClick="{{ rSend }}"><span>Отправить заявку</span><span class="oi-go" aria-hidden="true"></span></button>
 <sc-if value="{{ rHasHint }}" hint-placeholder-val="{{ true }}"><div class="o5-hint" role="alert">{{ rHint }}</div></sc-if>
 </sc-if>
-<ul class="o5-perks"><li>Стоимость назовём до начала ремонта</li><li>Приём ежедневно 10:00–22:00, ул. Революции, 22</li><li>Можно сдать в трейд-ин вместо ремонта</li></ul>
+<ul class="o5-perks"><li>Стоимость назовём до начала ремонта</li><li>Приём ежедневно {{ s.hours }}, {{ s.addrN }}</li><li>Можно сдать в трейд-ин вместо ремонта</li></ul>
 </aside>
 </div>
 </div>
@@ -3058,25 +3058,25 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 <div class="wrap">
 <div class="x-hd">
 <span class="kick">Магазин</span>
-<h2 class="h2">Приезжайте в магазин</h2>
-<p class="muted">Центр Перми, ул. Революции, 22. Работаем каждый день с 10:00 до 22:00.</p>
+<h2 class="h2">{{ tx.conTitle }}</h2>
+<p class="muted">{{ tx.conLead }}</p>
 </div>
 <div class="c5">
 <div class="c5-card">
-<span class="c5-st" data-open><i></i><span>Ежедневно 10:00–22:00</span></span>
-<h3 class="c5-addr">ул.&nbsp;Революции,&nbsp;22</h3>
-<p class="c5-sub">Пермь · между ул.&nbsp;25&nbsp;Октября и ул.&nbsp;Швецова</p>
+<span class="c5-st" data-open><i></i><span>Ежедневно {{ s.hours }}</span></span>
+<h3 class="c5-addr">{{ s.addrN }}</h3>
+<p class="c5-sub">{{ s.city }} · {{ s.near }}</p>
 <div class="c5-tiles">
-<div class="c5-tile"><span class="oi oi-clock" aria-hidden="true"></span><div><small>Часы работы</small><b>Ежедневно</b><span>10:00 – 22:00</span></div></div>
-<div class="c5-tile"><span class="oi oi-phone" aria-hidden="true"></span><div><small>Телефоны</small><a class="nw" href="tel:+73422871882">+7 (342) 287-18-82</a><a class="nw" href="tel:+79091145959">+7 (909) 114-59-59</a></div></div>
+<div class="c5-tile"><span class="oi oi-clock" aria-hidden="true"></span><div><small>Часы работы</small><b>Ежедневно</b><span>{{ s.hours2 }}</span></div></div>
+<div class="c5-tile"><span class="oi oi-phone" aria-hidden="true"></span><div><small>Телефоны</small><a class="nw" href="{{ s.tel2H }}">{{ s.tel2T }}</a><a class="nw" href="{{ s.telH }}">{{ s.telT }}</a></div></div>
 </div>
 <div class="c5-act">
-<a class="c5-b c5-r" href="https://yandex.ru/maps/org/trade59/231406460041/"><span class="oi oi-route" aria-hidden="true"></span>Построить маршрут</a>
-<a class="c5-b" href="https://wa.me/79091145959"><span class="oi oi-wa" aria-hidden="true"></span>WhatsApp</a>
-<a class="c5-b" href="https://t.me/Trade59"><span class="oi oi-tg" aria-hidden="true"></span>Telegram</a>
+<a class="c5-b c5-r" href="{{ s.map }}"><span class="oi oi-route" aria-hidden="true"></span>Построить маршрут</a>
+<a class="c5-b" href="{{ s.wa }}"><span class="oi oi-wa" aria-hidden="true"></span>WhatsApp</a>
+<a class="c5-b" href="{{ s.tg }}"><span class="oi oi-tg" aria-hidden="true"></span>Telegram</a>
 </div>
 </div>
-<a class="c5-map" href="https://yandex.ru/maps/org/trade59/231406460041/">
+<a class="c5-map" href="{{ s.map }}">
 <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
 <pattern id="c5blk" width="76" height="62" patternUnits="userSpaceOnUse"><rect x="6" y="6" width="64" height="50" rx="7" fill="#15171B"/></pattern>
@@ -3096,7 +3096,7 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 <path d="M300 236c-10-11-17-19-17-27a17 17 0 0 1 34 0c0 8-7 16-17 27z" fill="#FF3B24"/>
 <circle cx="300" cy="209" r="6" fill="#fff"/>
 </svg>
-<span class="c5-lbl"><b>Trade59</b><span>ул. Революции, 22</span></span>
+<span class="c5-lbl"><b>Trade59</b><span>{{ s.addr }}</span></span>
 <span class="c5-open">Открыть в Яндекс Картах<span class="oi-go" aria-hidden="true"></span></span>
 </a>
 </div>
@@ -3109,7 +3109,7 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 <div class="ftr-g">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <img src="img/logo.png" alt="Trade59" style="height: 30px; width: auto; align-self: flex-start">
-<span class="muted">Пермь, ул.&nbsp;Революции, 22 · ежедневно 10:00–22:00</span>
+<span class="muted">{{ s.city }}, {{ s.addrN }} · ежедневно {{ s.hours }}</span>
 <span class="muted">Магазины Trade59 есть также в <a href="http://tyumen.trade59.ru">Тюмени</a>, <a href="http://novosibirsk.trade59.ru">Новосибирске</a>, <a href="http://izhevsk.trade59.ru">Ижевске</a> и <a href="http://sochi.trade59.ru">Сочи</a>.</span>
 </div>
 <div>
@@ -3124,9 +3124,9 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 <div>
 <h4>Связаться</h4>
 <ul>
-<li><a class="nw" href="tel:+79091145959">+7 (909) 114-59-59</a></li>
-<li><a href="https://t.me/Trade59">Telegram</a></li>
-<li><a href="https://wa.me/79091145959">WhatsApp</a></li>
+<li><a class="nw" href="{{ s.telH }}">{{ s.telT }}</a></li>
+<li><a href="{{ s.tg }}">Telegram</a></li>
+<li><a href="{{ s.wa }}">WhatsApp</a></li>
 </ul>
 </div>
 </div>
@@ -3138,11 +3138,27 @@ body,.t59,.ov,.ov .pm,.ov .cd,.ov .inf,.pg-bar,.toast,.t59 button,.ov button,.t5
 </footer>
 </div>
 </template>
+<script src="data/site.js"></script>
 <script src="data/catalog.js"></script>
 <script>
 class DCLogic{constructor(p){this.props=p||{};}setState(o){this.state=Object.assign({},this.state,o);schedule();}}
 const NB = ' ';
 function rub(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NB) + NB + '₽'; }
+
+/* Контакты, часы, тексты, доставка, трейд-ин и ремонт лежат в data/site.js, их правит админка.
+   T59_S — контакты в готовом виде: знаки < > " & убраны, их можно вставлять в разметку. */
+const SITE = T59_SITE, TX = SITE.texts;
+window.T59_S = (function () {
+  const c = {}, s = SITE.shop; Object.keys(s).forEach((k) => { c[k] = String(s[k]).replace(/[<>"&]/g, '').trim(); });
+  const tel = (n) => n.replace(/^\+7(\d{3})(\d{3})(\d\d)(\d\d)$/, '+7 ($1) $2-$3-$4');
+  c.telT = tel(c.tel); c.tel2T = tel(c.tel2); c.telH = 'tel:' + c.tel; c.tel2H = 'tel:' + c.tel2;
+  c.addrN = c.addr.replace(' ', NB); c.hours = c.open + '–' + c.close; c.hours2 = c.open + ' – ' + c.close;
+  const min = (t) => { const p = t.split(':'); return +p[0] * 60 + +(p[1] || 0); };
+  c.from = min(c.open); c.to = min(c.close) || 1440;
+  return c;
+})();
+/* короткие предлоги и союзы не остаются в конце строки */
+function nbsp(t) { return String(t).replace(/(^|\s)([а-яё]{1,2})\s+/gi, '$1$2' + NB); }
 
 /* Каталог лежит в data/catalog.js, его правит админка (admin.html). Здесь он только проверяется и дополняется. */
 const TYPES = T59_DATA.types;
@@ -3173,10 +3189,7 @@ const QUICK = [
   { id: 'laptops', label: 'Ноутбуки и планшеты' },
   { id: 'watch', label: 'Часы и аудио' }
 ];
-const RATINGS = [
-  { id: 'ya', v: 5.0, label: '5,0', count: '1' + NB + '932 оценки', where: 'Яндекс Карты', href: 'https://yandex.ru/maps/org/trade59/231406460041/reviews/' },
-  { id: 'gis', v: 4.9, label: '4,9', count: '1' + NB + '781 оценка', where: '2ГИС', href: 'https://2gis.ru/perm/firm/70000001022746042/tab/reviews' }
-];
+const RATINGS = SITE.ratings.map((r) => ({ ...r, label: Number(r.v).toFixed(1).replace('.', ',') }));
 
 /* строка в сообщении магазину: когда покупатель дал согласие */
 function T59_AGREED() { return ['Согласие', 'на обработку данных для ответа на заявку, ' + new Date().toLocaleDateString('ru-RU')]; }
@@ -3207,7 +3220,7 @@ function itemMatch(i, q) {
 function cat7(self, s) {
   const type = s.kCat || 'all', brand = s.kBrand || 'all', q = (s.kQ || '').trim().toLowerCase(), sort = s.kSort || 'pop', lim = s.kLim || 8;
   const all = { id: 'all', label: 'Всё', ic: 'all' };
-  const kTypes = [all].concat(TYPES).map((t) => ({ ...t, n: t.id === 'all' ? ITEMS.length : ITEMS.filter((i) => i.cat === t.id).length,
+  const kTypes = [all].concat(TYPES).map((t) => ({ ...t, n: t.id === 'all' ? ITEMS.length : ITEMS.filter((i) => i.cat === t.id).length })).filter((t) => t.n > 0).map((t) => ({ ...t,
     cls: 'k7-t' + (t.id === type ? ' on' : ''), pick: () => self.setState({ kCat: t.id, kBrand: 'all', kLim: 8 }) }));
   const inType = ITEMS.filter((i) => type === 'all' || i.cat === type);
   const bk = (i) => (i.cat === 'dyson' && type !== 'dyson' ? 'Dyson' : i.brand);
@@ -3233,27 +3246,7 @@ function cat7(self, s) {
 }
 
 /* ===== ремонт v7: вид → бренд → модель → проблема ===== */
-const REP = {
-  phone: { label: 'Смартфон', ic: 'iphone', brands: {
-      Apple: ['iPhone 18 Pro', 'iPhone 17 Pro Max', 'iPhone 17 Pro', 'iPhone 17', 'iPhone Air', 'iPhone 16 Pro Max', 'iPhone 16 Pro', 'iPhone 16', 'iPhone 15 Pro', 'iPhone 15', 'iPhone 14', 'iPhone 13', 'iPhone 12', 'iPhone 11'],
-      Samsung: ['Galaxy S25 Ultra', 'Galaxy S25', 'Galaxy S24 Ultra', 'Galaxy S24', 'Galaxy Z Flip7', 'Galaxy Z Fold7', 'Galaxy A56', 'Galaxy A55', 'Galaxy A35'],
-      Xiaomi: ['Xiaomi 15T Pro', 'Xiaomi 14T', 'Redmi Note 14 Pro', 'Redmi Note 13', 'POCO X7 Pro'],
-      Google: ['Pixel 10 Pro', 'Pixel 9 Pro', 'Pixel 9', 'Pixel 8'], HONOR: [], Huawei: [], 'Другой': [] },
-    probs: ['Разбит экран', 'Разбито заднее стекло', 'Не заряжается', 'Быстро садится батарея', 'Попала вода', 'Не работает камера', 'Не включается', 'Проблемы со звуком', 'Face ID / Touch ID', 'Не ловит сеть'] },
-  tablet: { label: 'Планшет', ic: 'tablet', brands: { Apple: ['iPad Pro', 'iPad Air', 'iPad', 'iPad mini'], Samsung: ['Galaxy Tab S10', 'Galaxy Tab S9', 'Galaxy Tab A9'], Xiaomi: ['Xiaomi Pad 7', 'Xiaomi Pad 6', 'Redmi Pad'], HONOR: [], 'Другой': [] },
-    probs: ['Разбит экран', 'Не заряжается', 'Быстро садится батарея', 'Не включается', 'Попала вода', 'Не работает кнопка', 'Проблемы со звуком'] },
-  laptop: { label: 'Ноутбук', ic: 'macbook', brands: { Apple: ['MacBook Air 13', 'MacBook Air 15', 'MacBook Pro 14', 'MacBook Pro 16'], Lenovo: [], ASUS: [], HP: [], MSI: [], HONOR: [], Acer: [], 'Другой': [] },
-    probs: ['Разбит экран', 'Не включается', 'Не заряжается', 'Залит жидкостью', 'Клавиатура или тачпад', 'Перегрев и шум', 'Чистка и замена термопасты', 'Медленно работает', 'Установка ПО'] },
-  watch: { label: 'Часы', ic: 'watch', brands: { Apple: ['Apple Watch Ultra', 'Apple Watch Series', 'Apple Watch SE'], Samsung: ['Galaxy Watch'], Garmin: [], Xiaomi: [], Huawei: [], 'Другой': [] },
-    probs: ['Разбит экран', 'Быстро садится батарея', 'Не заряжаются', 'Попала вода', 'Не включаются', 'Ремешок или кнопка'] },
-  audio: { label: 'Наушники и колонки', ic: 'audio', brands: { Apple: ['AirPods Pro', 'AirPods', 'AirPods Max'], Sony: [], Samsung: [], JBL: [], Marshall: [], 'Другой': [] },
-    probs: ['Не заряжается', 'Нет звука с одной стороны', 'Быстро садится батарея', 'Не работает шумоподавление', 'Кейс', 'Не подключается'] },
-  console: { label: 'Приставка', ic: 'console', brands: { PlayStation: ['PlayStation 5 Pro', 'PlayStation 5', 'PlayStation 5 Slim', 'PlayStation 4', 'DualSense'], Xbox: ['Xbox Series X', 'Xbox Series S', 'Геймпад Xbox'], Nintendo: ['Switch 2', 'Switch OLED', 'Switch', 'Joy‑Con'], 'Steam Deck': ['Steam Deck OLED', 'Steam Deck'], 'Другой': [] },
-    probs: ['Не включается', 'Перегрев и шум', 'Дрифт стиков', 'Не читает диски', 'Нет изображения (HDMI)', 'Чистка'] },
-  dyson: { label: 'Dyson и техника для дома', ic: 'dyson', brands: { Dyson: ['Supersonic', 'Airwrap', 'Airstrait', 'Corrale', 'V15 Detect', 'V12', 'Gen5detect', 'Очиститель воздуха'], Xiaomi: [], Dreame: [], Roborock: [], 'Другой': [] },
-    probs: ['Не включается', 'Перегрев и отключается', 'Слабая тяга', 'Аккумулятор', 'Насадки и щётки', 'Посторонний шум'] },
-  other: { label: 'Другое', ic: 'all', brands: { 'Любой бренд': [] }, probs: ['Не включается', 'Механическое повреждение', 'Попала вода', 'Другое'] }
-};
+const REP = SITE.repair;
 function rep7(self, s) {
   const set = (k) => (e) => { self.state[k] = e.target.value; }; /* без перерисовки: поле остаётся под курсором */
   const T = REP[s.rType], brands = T ? Object.keys(T.brands) : [], models = T && s.rBrand ? (T.brands[s.rBrand] || []) : [];
@@ -3269,13 +3262,13 @@ function rep7(self, s) {
     if (!probs.length && !(s.rText || '').trim()) return 'Отметьте проблему или опишите её';
     if (s.rWay === 'courier' && !(s.rAddr || '').trim()) return 'Укажите адрес для курьера';
     if (!(s.rName || '').trim()) return 'Укажите имя';
-    if (!phoneValid(s.rPhone)) return 'Укажите телефон полностью, например +7 (909) 114-59-59';
+    if (!phoneValid(s.rPhone)) return 'Укажите телефон полностью, например +7 (909) 000-00-00';
     if (!s.rAgree) return 'Отметьте согласие, чтобы магазин мог вам ответить';
     return '';
   };
   const devName = T ? [s.rBrand === 'Другой' || s.rBrand === 'Любой бренд' ? '' : s.rBrand, modelName || (s.rBrand ? '' : T.label)].filter(Boolean).join(' ') || T.label : '—';
   const steps = [!!T, !!s.rBrand, hasModel, probs.length > 0 || !!(s.rText || '').trim(), !!(s.rName || '').trim() && phoneValid(s.rPhone)].filter(Boolean).length;
-  const WAYS = [['self', 'Принесу в магазин', 'ул. Революции, 22, ежедневно 10:00–22:00'], ['courier', 'Заберёт курьер', 'По Перми, стоимость уточнит мастер']];
+  const WAYS = [['self', 'Принесу в магазин', T59_S.addr + ', ежедневно ' + T59_S.hours], ['courier', 'Заберёт курьер', 'По Перми, стоимость уточнит мастер']];
   const URG = [['normal', 'Обычный ремонт', 'Мастер согласует сроки'], ['urgent', 'Срочно', 'Постараемся сделать в приоритете']];
   return {
     rTypes: Object.keys(REP).map((k) => ({ label: REP[k].label, ic: REP[k].ic, cls: 'r7-t' + (k === s.rType ? ' on' : ''),
@@ -3319,7 +3312,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    const s = this.state;
+    const s = this.state, del = SITE.delivery, S = T59_S, row = (d) => ({ t: d[0], s: d[1], v: d[2] });
     const quiet = (k) => (e) => { this.state[k] = e.target.value; };
     return {
       custom: s.custom, onCustom: quiet('custom'), phone: s.phone, onPhone: quiet('phone'), askErr: s.askErr,
@@ -3330,6 +3323,9 @@ class Component extends DCLogic {
         this.setState({ askErr: err }); if (err) return;
         window.T59_send({ title: 'Запрос на модель', call: 'Менеджер узнает цену и срок и перезвонит.', lines: [['Ищу', s.custom.trim()], ['Телефон', s.phone], T59_AGREED()] });
       },
+      s: S, tx: TX, heroW: nbsp(TX.heroTitle).split(/ +/).filter(Boolean).map((t, i) => ({ t, i })),
+      bens: ['warranty', 'inst', 'deliv'].map((id) => { const b = SITE.benefits[id]; return { id, k: b[0], v: b[1], s: b[2] }; }),
+      dRows: [{ t: del.pickup[0], s: S.addrN + ', ежедневно ' + S.hours, v: del.pickup[2] }, row(del.courier), row(del.cdek)], payRows: SITE.payment.map(row),
       ratings: RATINGS.map((r) => ({ ...r, w: (Math.round(r.v / 5 * 84 * 10) / 10) + 'px' })),
       rText: s.rText, onRText: quiet('rText'), rPhone: s.rPhone, onRPhone: quiet('rPhone'),
       ...cat7(this, s), ...rep7(this, s)
@@ -3562,12 +3558,12 @@ render();
           (it.mem.length>1?'<div class="pm-opt"><div class="pm-h">'+(/ГБ|ТБ/.test(mem[0])?'Память':'Размер')+': <b>'+esc(mem[0])+'</b></div><div class="pm-mem" style="--n:'+it.mem.length+';--m:'+pmSel.m+'"><i></i>'+it.mem.map(function(m,i){return '<button type="button" data-pmm="'+i+'" class="'+(i===pmSel.m?'on':'')+'">'+esc(m[0])+'</button>';}).join('')+'</div></div>':'')+
           '<div class="pm-row"><span class="pm-rp" aria-hidden="true"><b class="num">'+rub(price)+'</b><small>'+[mem?mem[0]:'',it.sim.length>1&&sim?sim[0]:'',!mem&&col?col[0]:''].filter(Boolean).map(esc).join('<br>')+'</small></span><button class="ob ob-r" type="button" data-pm-buy>Купить</button>'+
             '<button class="ob ob-l" type="button" data-pm-add aria-label="В корзину">'+ic('<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21 7H6.4"/>')+'<span>В корзину</span></button></div>'+
-          '<p class="pm-safe">Сейчас платить не нужно. Менеджер перезвонит, подтвердит наличие и точную цену. Оплата при получении.</p>'+
+          '<p class="pm-safe">'+esc(TX.safe)+'</p>'+
         '</div>'+
         '<ul class="pm-perks">'+
-          '<li><b>Оригинал, гарантия 1 год</b><button type="button" data-info="warranty">Условия</button></li>'+
-          '<li><b>Самовывоз бесплатно, курьер от 500 ₽</b><button type="button" data-info="deliv">Доставка</button></li>'+
-          '<li><b>Рассрочка 3–24 месяца по паспорту</b><button type="button" data-info="inst">Подробнее</button></li>'+
+          '<li><b>'+esc(TX.perkWarranty)+'</b><button type="button" data-info="warranty">Условия</button></li>'+
+          '<li><b>'+esc(TX.perkDelivery)+'</b><button type="button" data-info="deliv">Доставка</button></li>'+
+          '<li><b>'+esc(TX.perkInst)+'</b><button type="button" data-info="inst">Подробнее</button></li>'+
           '<li><b>Магазин: '+RATINGS.map(function(r){ return r.label+' в '+(r.id==='ya'?'Яндекс Картах':'2ГИС'); }).join(', ')+'</b><a href="'+RATINGS[0].href+'" target="_blank" rel="noopener">Отзывы</a></li>'+
           '<li><b>Возврат и обмен</b><a href="docs.html#return" target="_blank">Условия</a></li>'+
         '</ul>'+
@@ -3601,8 +3597,8 @@ render();
   });
 
   /* ---------- корзина и оформление: один экран ---------- */
-  var SHOP={tel:'+79091145959',telTxt:'+7 (909) 114-59-59',tg:'https://t.me/Trade59',wa:'https://wa.me/79091145959'};
-  var DV={pickup:['Самовывоз','ул.'+NB+'Революции, 22','бесплатно'],courier:['Курьер по Перми','в день заказа','от 500'+NB+'₽'],cdek:['СДЭК по России','срок зависит от города','от 500'+NB+'₽']};
+  var SHOP={tel:T59_S.tel,telTxt:T59_S.telT,tg:T59_S.tg,wa:T59_S.wa};
+  var DV={}; ['pickup','courier','cdek'].forEach(function(k){ var d=SITE.delivery[k]; DV[k]=[d[0],k==='pickup'?T59_S.addrN:d[1],d[2]]; });
   var cdOv=document.createElement('div'); cdOv.className='ov cd-ov'; cdOv.innerHTML='<aside class="cd" role="dialog" aria-modal="true" aria-label="Корзина"></aside>';
   document.body.appendChild(cdOv);
   var cd=cdOv.firstChild, step='cart', msg=null, F={name:'',tel:'',addr:'',deliv:'pickup',pay:'get',trade:false,agree:false};
@@ -3613,7 +3609,7 @@ render();
     if(it.mem.length>1||it.sim.length>1||it.colors.length>1){ window.T59_openPmId(id); return; }
     var d=defItem(it); if(!inCart(d)) addItem(d,1); window.T59.openCart(true); };
   function headHtml(t,n){ return '<div class="cd-h"><h2>'+t+(n?' <span>'+n+'</span>':'')+'</h2><button class="pm-x" style="position:static" type="button" data-close aria-label="Закрыть">'+ICON_X+'</button></div>'; }
-  function fee(){ return F.deliv==='pickup'?'':' + доставка от 500'+NB+'₽'; }
+  function fee(){ return F.deliv==='pickup'?'':' + доставка '+DV[F.deliv][2]; }
   function renderCart(){
     if(step==='send'){ renderSend(); return; }
     if(!cart.length){
@@ -3631,7 +3627,7 @@ render();
       '<form class="cd-form" id="cdForm" novalidate>'+
         '<label>Телефон<input name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" value="'+esc(F.tel)+'"><em></em></label>'+
         '<label>Имя<input name="name" autocomplete="given-name" placeholder="Как к вам обращаться" value="'+esc(F.name)+'"><em></em></label>'+
-        '<div class="cd-lab">Получение</div><div class="cd-dv">'+Object.keys(DV).map(function(k){ return '<button type="button" data-dv="'+k+'" aria-pressed="'+(F.deliv===k)+'"><b>'+DV[k][0]+'</b><span>'+DV[k][1]+'</span><i>'+DV[k][2]+'</i></button>'; }).join('')+'</div>'+
+        '<div class="cd-lab">Получение</div><div class="cd-dv">'+Object.keys(DV).map(function(k){ return '<button type="button" data-dv="'+k+'" aria-pressed="'+(F.deliv===k)+'"><b>'+esc(DV[k][0])+'</b><span>'+esc(DV[k][1])+'</span><i>'+esc(DV[k][2])+'</i></button>'; }).join('')+'</div>'+
         (F.deliv==='pickup'?'':'<label>'+(F.deliv==='cdek'?'Город и адрес пункта СДЭК':'Адрес в Перми')+'<input name="addr" autocomplete="street-address" placeholder="'+(F.deliv==='cdek'?'Например, Екатеринбург, ул. Малышева, 5':'Улица, дом, квартира')+'" value="'+esc(F.addr)+'"><em></em></label>')+
         pay+
         (F.pay==='inst'&&F.deliv!=='cdek'?'<p class="cd-note">Рассрочка оформляется отдельным договором. До подписания проверьте в нём полную сумму, переплату и график платежей.</p>':'')+
@@ -3657,7 +3653,7 @@ render();
     cd.innerHTML=headHtml('Остался один шаг')+'<div class="cd-sc cd-send"><p class="cd-lead">Отправьте '+(msg.order?'заказ':'заявку')+' менеджеру. Выберите, как удобнее:</p>'+
       '<div class="cd-ch">'+(phone?['sms','tel','tg','wa']:['tg','wa','tel']).map(function(k,i){ return '<a href="'+esc(ch[k][0])+'" data-ch="'+k+'"'+(/^http/.test(ch[k][0])?' target="_blank" rel="noopener"':'')+(i?'':' class="main"')+'><b>'+ch[k][1]+'</b><span>'+ch[k][2]+'</span></a>'; }).join('')+'</div>'+
       '<div class="cd-msg"><dl>'+msg.lines.filter(function(l){ return l[1]; }).map(function(l){ return '<div>'+(l[0]?'<dt>'+esc(l[0])+'</dt>':'')+'<dd>'+esc(l[1])+'</dd></div>'; }).join('')+'</dl><button type="button" data-copy>Скопировать текст</button></div>'+
-      '<div class="cd-after" hidden><b>Сообщение отправлено?</b><span>'+esc(msg.call)+' Звоним ежедневно с 10:00 до 22:00.</span><button class="ob ob-l ob-w" type="button" data-sent>Да, отправлено</button></div>'+
+      '<div class="cd-after" hidden><b>Сообщение отправлено?</b><span>'+esc(msg.call)+' Звоним ежедневно с '+T59_S.open+' до '+T59_S.close+'.</span><button class="ob ob-l ob-w" type="button" data-sent>Да, отправлено</button></div>'+
       (msg.order?'<button class="cd-back" type="button" data-back>Изменить заказ</button>':'')+'</div>';
   }
   window.T59_send=function(m){ msg=m; step='send'; renderCart(); if(!cdOv.classList.contains('open')) openOverlay(cdOv); if(window.T59_track) window.T59_track('send_open',m.title); };
@@ -3693,7 +3689,7 @@ render();
     if(first){ first.focus(); return; }
     window.T59_send({title:'Заказ',order:true,call:'Менеджер перезвонит примерно в течение 30 минут, подтвердит наличие и точную цену.',
       lines:cart.map(function(i,k){ return [cart.length>1?'Товар '+(k+1):'Товар', i.name+', '+i.cfg+(i.q>1?', '+i.q+' шт.':'')+', '+rub(i.price*i.q)]; }).concat([
-        ['Итого',totTxt()+fee()+' (цена примерная)'],['Получение',DV[F.deliv][0]+(F.deliv==='pickup'?', ул. Революции, 22':', '+F.addr.trim())],
+        ['Итого',totTxt()+fee()+' (цена примерная)'],['Получение',DV[F.deliv][0]+(F.deliv==='pickup'?', '+T59_S.addr:', '+F.addr.trim())],
         ['Оплата',F.deliv==='cdek'?'согласовать с менеджером':F.pay==='inst'?'рассрочка':F.deliv==='courier'?'наличными курьеру':'при получении'],
         ['Трейд-ин',F.trade?'да, сдам старое устройство':''],['Имя',F.name.trim()],['Телефон',F.tel],T59_AGREED()])});
   });
@@ -3949,12 +3945,12 @@ window.T59_IMG18={}; (function(){ var g=window.T59_GAL.ip18pro||{}; Object.keys(
   function upd(){
     var now = new Date(), utc = now.getTime() + now.getTimezoneOffset() * 60000;
     var p = new Date(utc + 5 * 3600000), m = p.getHours() * 60 + p.getMinutes();
-    var open = m >= 600 && m < 1320;
+    var open = m >= T59_S.from && m < T59_S.to;
     document.querySelectorAll('[data-open]').forEach(function(el){
       el.classList.toggle('open', open); el.classList.toggle('closed', !open);
       var t = el.querySelector('span'); if (!t) return;
-      if (open){ var left = 1320 - m; t.textContent = 'Открыто сейчас · до 22:00' + (left <= 60 ? ' (ещё ' + left + ' мин)' : ''); }
-      else t.textContent = 'Сейчас закрыто · откроемся в 10:00';
+      if (open){ var left = T59_S.to - m; t.textContent = 'Открыто сейчас · до ' + T59_S.close + (left <= 60 ? ' (ещё ' + left + ' мин)' : ''); }
+      else t.textContent = 'Сейчас закрыто · откроемся в ' + T59_S.open;
     });
   }
   upd(); setInterval(upd, 60000);
@@ -3996,17 +3992,10 @@ window.T59_SPECS = {
 </script>
 <script>
 (function(){
-  var INFO = {
-    warranty: { kick: 'Гарантия', t: 'Гарантия 1 год', big: '12 месяцев', p: 'Гарантия магазина действует на всю технику, которую вы покупаете в trade59.',
-      li: [['На всю технику', 'Смартфоны, ноутбуки, часы, аудио, Dyson и всё остальное из каталога'], ['Только оригинал', 'Продаём оригинальную технику'], ['Если что-то не так', 'Приходите с устройством в магазин на ул. Революции, 22. <a href="docs.html#return" target="_blank">Как вернуть товар</a>'], ['Сервисный центр рядом', 'При магазине работает ремонт техники']],
-      a: [['Выбрать технику', 'catalog', 'ob-r'], ['Ремонт', 'repair', 'ob-l']] },
-    inst: { kick: 'Рассрочка', t: 'Рассрочка по паспорту', big: '3–24 месяца', p: 'Оформим рассрочку прямо в магазине или при доставке курьером по Перми.',
-      li: [['Нужен паспорт', 'Другие документы магазин не просит'], ['Заявку рассмотрят за 10 минут', 'Решение узнаете до покупки'], ['Срок от 3 до 24 месяцев', 'Выберите удобный ежемесячный платёж'], ['До подписания', 'Проверьте в договоре полную сумму, переплату и график платежей'], ['При заказе на сайте', 'Выберите «Рассрочка» при оформлении']],
-      a: [['Выбрать технику', 'catalog', 'ob-r'], ['Как купить', 'order', 'ob-l']] },
-    deliv: { kick: 'Доставка', t: 'Доставка по Перми', big: 'от 500 ₽', p: 'Привезём в день заказа своей курьерской службой.',
-      li: [['Курьер по Перми — от 500 ₽', 'В день заказа или в удобное время. Оплата наличными или в рассрочку'], ['СДЭК по России — от 500 ₽', 'Срок зависит от города'], ['Самовывоз — бесплатно', 'ул. Революции, 22, ежедневно 10:00–22:00'], ['Можно сдать старое устройство', 'Трейд-ин при самовывозе и курьерской доставке']],
-      a: [['Выбрать технику', 'catalog', 'ob-r'], ['Как добраться', 'contacts', 'ob-l']] }
-  };
+  var A = { warranty: ['Гарантия', [['Выбрать технику', 'catalog', 'ob-r'], ['Ремонт', 'repair', 'ob-l']]], inst: ['Рассрочка', [['Выбрать технику', 'catalog', 'ob-r'], ['Как купить', 'order', 'ob-l']]],
+    deliv: ['Доставка', [['Выбрать технику', 'catalog', 'ob-r'], ['Как добраться', 'contacts', 'ob-l']]] }, INFO = {};
+  Object.keys(A).forEach(function(k){ INFO[k] = Object.assign({ kick: A[k][0], a: A[k][1] }, SITE.info[k]); });
+  function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var MAP = { 'Гарантия': 'warranty', 'Рассрочка': 'inst', 'Доставка по Перми': 'deliv' };
   var ov = document.createElement('div'); ov.className = 'ov inf-ov';
   ov.innerHTML = '<div class="inf" role="dialog" aria-modal="true" aria-labelledby="infT"></div>';
@@ -4015,8 +4004,8 @@ window.T59_SPECS = {
   function open(k){
     var d = INFO[k]; if (!d) return;
     box.innerHTML = '<button class="pm-x" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
-      '<span class="kick">' + d.kick + '</span><h2 id="infT">' + d.t + '</h2><div class="inf-big num">' + d.big + '</div><p>' + d.p + '</p>' +
-      '<ul>' + d.li.map(function(l){ return '<li><div><b>' + l[0] + '</b><span>' + l[1] + '</span></div></li>'; }).join('') + '</ul>' +
+      '<span class="kick">' + d.kick + '</span><h2 id="infT">' + esc(d.t) + '</h2><div class="inf-big num">' + esc(d.big) + '</div><p>' + esc(d.p) + '</p>' +
+      '<ul>' + d.li.map(function(l){ return '<li><div><b>' + esc(l[0]) + '</b><span>' + esc(l[1]) + (l[3] ? ' <a href="' + esc(l[3]) + '" target="_blank">' + esc(l[2]) + '</a>' : '') + '</span></div></li>'; }).join('') + '</ul>' +
       '<div class="inf-act">' + d.a.map(function(a){ return '<button type="button" class="ob ' + a[2] + '" data-go="' + a[1] + '">' + a[0] + '</button>'; }).join('') + '</div>';
     window.T59.openOverlay(ov);
   }
@@ -4375,13 +4364,13 @@ window.T59_DHD="img/hero/t59-dhd.webp";
   var top = document.createElement('div'); top.className = 'ht';
   top.innerHTML =
     '<span class="ht-st"><i></i><b></b></span>' +
-    '<span class="ht-a">Пермь, ул. Революции, 22</span>' +
+    '<span class="ht-a">' + T59_S.city + ', ' + T59_S.addr + '</span>' +
     '<nav class="ht-n" aria-label="Разделы"><a href="#order">Заказ и доставка</a><a href="#tradein">Трейд-ин</a><a href="#repair">Ремонт</a><a href="#contacts">Контакты</a></nav>';
   function status(){
-    var d = new Date(), h = (d.getUTCHours() + 5) % 24 + d.getUTCMinutes() / 60; // Пермь, UTC+5
-    var open = h >= 10 && h < 22;
+    var d = new Date(), m = (d.getUTCHours() + 5) % 24 * 60 + d.getUTCMinutes(); // Пермь, UTC+5
+    var open = m >= T59_S.from && m < T59_S.to;
     top.classList.toggle('ht-closed', !open);
-    top.querySelector('.ht-st b').textContent = open ? 'Открыто до 22:00' : 'Закрыто · откроемся в 10:00';
+    top.querySelector('.ht-st b').textContent = open ? 'Открыто до ' + T59_S.close : 'Закрыто · откроемся в ' + T59_S.open;
   }
   status(); setInterval(status, 60000);
 
@@ -4477,21 +4466,7 @@ window.T59_DHD="img/hero/t59-dhd.webp";
   var TY = []; try { TY = TYPES; } catch(e){}
 
   /* ---- что сдаёте: тестовые цены выкупа за устройство в отличном состоянии, базовая память ---- */
-  var M3 = ['64 ГБ','128 ГБ','256 ГБ'], M4 = ['128 ГБ','256 ГБ','512 ГБ'], M5 = ['128 ГБ','256 ГБ','512 ГБ','1024 ГБ'], M6 = ['256 ГБ','512 ГБ','1024 ГБ'];
-  var OLD = {
-    Apple: [['iPhone 11',11000,M3],['iPhone 11 Pro',15000,['64 ГБ','256 ГБ','512 ГБ']],['iPhone 11 Pro Max',18000,['64 ГБ','256 ГБ','512 ГБ']],
-      ['iPhone 12',16000,M3],['iPhone 12 Pro',22000,M4],['iPhone 12 Pro Max',26000,M4],
-      ['iPhone 13',24000,M4],['iPhone 13 Pro',32000,M5],['iPhone 13 Pro Max',37000,M5],
-      ['iPhone 14',30000,M4],['iPhone 14 Plus',33000,M4],['iPhone 14 Pro',42000,M5],['iPhone 14 Pro Max',48000,M5],
-      ['iPhone 15',40000,M4],['iPhone 15 Plus',44000,M4],['iPhone 15 Pro',55000,M5],['iPhone 15 Pro Max',63000,M6],
-      ['iPhone 16e',38000,M4],['iPhone 16',50000,M4],['iPhone 16 Plus',55000,M4],['iPhone 16 Pro',68000,M5],['iPhone 16 Pro Max',78000,M6],
-      ['iPhone 17',62000,['256 ГБ','512 ГБ']],['iPhone Air',68000,M6],['iPhone 17 Pro',84000,M6],['iPhone 17 Pro Max',96000,['256 ГБ','512 ГБ','1024 ГБ','2048 ГБ']]],
-    Samsung: [['Galaxy S22',17000,['128 ГБ','256 ГБ']],['Galaxy S22 Ultra',26000,M5],['Galaxy S23',24000,['128 ГБ','256 ГБ','512 ГБ']],['Galaxy S23 Ultra',38000,['256 ГБ','512 ГБ','1024 ГБ']],
-      ['Galaxy S24',34000,['128 ГБ','256 ГБ','512 ГБ']],['Galaxy S24 Ultra',52000,M6],['Galaxy S25',45000,['128 ГБ','256 ГБ','512 ГБ']],['Galaxy S25 Ultra',70000,M6],
-      ['Galaxy Z Flip6',40000,['256 ГБ','512 ГБ']],['Galaxy Z Fold6',70000,M6]],
-    Xiaomi: [['Redmi Note 13 Pro',9000,['256 ГБ','512 ГБ']],['Xiaomi 13',14000,['256 ГБ','512 ГБ']],['Xiaomi 13T Pro',18000,['256 ГБ','512 ГБ','1024 ГБ']],
-      ['Xiaomi 14',22000,['256 ГБ','512 ГБ']],['Xiaomi 14 Ultra',34000,['512 ГБ','1024 ГБ']],['Xiaomi 15',30000,['256 ГБ','512 ГБ']],['Xiaomi 15 Ultra',50000,['512 ГБ','1024 ГБ']]]
-  };
+  var OLD = SITE.tradein;
   var BRANDS = ['Apple','Samsung','Xiaomi','Другое'];
   /* компактный выбор: сначала серия, потом модель внутри серии */
   function grp(brand, name){
@@ -4515,6 +4490,7 @@ window.T59_DHD="img/hero/t59-dhd.webp";
     ty:'phones', want:'', wm:0, ws:0, how:'shop', sent:false };
 
   function oldItem(){ var L = OLD[st.brand] || []; for (var i = 0; i < L.length; i++) if (L[i][0] === st.model) return L[i]; return null; }
+  if (!oldItem()) st.model = (OLD.Apple[0] || [''])[0];
   function estimate(){
     var o = oldItem(); if (!o) return null;
     var v = o[1] * (1 + .1 * st.mem);
@@ -4531,8 +4507,8 @@ window.T59_DHD="img/hero/t59-dhd.webp";
   /* ---- разметка ---- */
   var el = document.createElement('div'); el.className = 'ti';
   el.innerHTML =
-    '<div class="x-hd ti-hd"><span class="kick">Обмен старого на новое</span><h2 class="h2 ti-title">Трейд-ин</h2>' +
-      '<p class="muted">Сдайте старый телефон — заберите новый с доплатой. Выберите, что сдаёте и что хотите получить, — сразу покажем примерную оценку и доплату. Точную сумму мастер назовёт после осмотра.</p></div>' +
+    '<div class="x-hd ti-hd"><span class="kick">Обмен старого на новое</span><h2 class="h2 ti-title">' + esc(TX.tiTitle) + '</h2>' +
+      '<p class="muted">' + esc(TX.tiLead) + '</p></div>' +
     '<div class="ti-grid"><div class="ti-steps">' +
       '<div class="ti-card"><div class="ti-h"><i>1</i><b>Что сдаёте</b></div><div data-p="old"></div></div>' +
       '<div class="ti-card"><div class="ti-h"><i>2</i><b>Состояние</b><small>Ответьте честно — так оценка будет точнее</small></div><div data-p="cond"></div></div>' +
@@ -5049,7 +5025,7 @@ document.addEventListener('click', function(e){
     '<li><i>1</i><span><b>Устройство и модель</b>Выберите выше, что ремонтируем</span></li>' +
     '<li><i>2</i><span><b>Что случилось</b>Отметьте проблему или опишите своими словами</span></li>' +
     '<li><i>3</i><span><b>Мастер перезвонит</b>Стоимость назовём до начала ремонта</span></li></ol>' +
-    '<p><span>Приём ежедневно 10:00–22:00, ул. Революции, 22</span><span>Можно сдать в <a href="#tradein">трейд-ин</a> вместо ремонта</span></p>';
+    '<p><span>Приём ежедневно ' + T59_S.hours + ', ' + T59_S.addr + '</span><span>Можно сдать в <a href="#tradein">трейд-ин</a> вместо ремонта</span></p>';
   function mount(){ var m = document.querySelector('#repair .r7-main'); if (m && info.parentNode !== m || (m && m.lastElementChild !== info)) m.appendChild(info); }
   mount(); var root = document.getElementById('root'); if (root) new MutationObserver(mount).observe(root, { childList: true, subtree: true });
 })();
@@ -5064,7 +5040,7 @@ window.T59_YMAPS_KEY = window.T59_YMAPS_KEY || 'aef40eef-5e98-440e-9ad1-0b9f7ded
   function shown(){ ok = true; if (box && box.parentNode) box.parentNode.classList.add('c5-ok'); }
   function widget(){
     var fr = document.createElement('iframe');
-    fr.className = 'c5-ymap'; fr.title = 'Trade59 на Яндекс Картах: Пермь, ул. Революции, 22'; fr.loading = 'lazy';
+    fr.className = 'c5-ymap'; fr.title = 'Trade59 на Яндекс Картах: ' + T59_S.city + ', ' + T59_S.addr; fr.loading = 'lazy';
     fr.src = 'https://yandex.ru/map-widget/v1/?ll=' + LON + '%2C' + LAT + '&z=16&pt=' + LON + '%2C' + LAT + '%2Cpm2rdm';
     fr.onload = shown;
     return fr;
@@ -5081,7 +5057,7 @@ window.T59_YMAPS_KEY = window.T59_YMAPS_KEY || 'aef40eef-5e98-440e-9ad1-0b9f7ded
         map.addChild(new ymaps3.YMapDefaultSchemeLayer({}));
         map.addChild(new ymaps3.YMapDefaultFeaturesLayer({}));
         var pin = document.createElement('div'); pin.className = 'c5-pin';
-        pin.innerHTML = '<b>Trade59<small>ул. Революции, 22</small></b><svg width="30" height="38" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 37C7 28 1 21 1 14a14 14 0 0 1 28 0c0 7-6 14-14 23z" fill="#FF3B24"/><circle cx="15" cy="14" r="5" fill="#fff"/></svg>';
+        pin.innerHTML = '<b>Trade59<small>' + T59_S.addr + '</small></b><svg width="30" height="38" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 37C7 28 1 21 1 14a14 14 0 0 1 28 0c0 7-6 14-14 23z" fill="#FF3B24"/><circle cx="15" cy="14" r="5" fill="#fff"/></svg>';
         map.addChild(new ymaps3.YMapMarker({ coordinates: [LON, LAT] }, pin)); shown();
       }).catch(fallback);
     };
