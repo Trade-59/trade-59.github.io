@@ -1247,6 +1247,8 @@ a,a:hover,a:focus,a:visited,button,button:hover,.lnk,.lnk:hover,.ci-rm,.ci-rm:ho
 .t59 #catalog .x-hd{margin-bottom:24px}
 .k7-types{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 10px;margin:0 -2px 6px;scroll-snap-type:x proximity}
 .k7-types::-webkit-scrollbar{display:none}
+/* мышью ряд не пролистать, поэтому на широком экране разделы переносятся на вторую строку */
+@media(min-width:761px){.k7-types{flex-wrap:wrap;gap:6px;overflow:visible}.t59 .k7-types .k7-t{padding:0 11px!important}}
 .k7-t{flex:0 0 auto;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:128px;padding:14px 14px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));color:#C9CCD1;font:inherit;cursor:pointer;position:relative;transition:border-color .25s,background .25s,transform .3s cubic-bezier(.25,1,.5,1),color .2s}
 .k7-t:hover{border-color:rgba(255,255,255,.2);color:#fff;transform:translateY(-2px)}
 .k7-t.on{border-color:rgba(255,59,36,.65);background:linear-gradient(160deg,rgba(255,59,36,.2),rgba(255,59,36,.04));color:#fff;box-shadow:0 14px 30px -18px rgba(255,59,36,.8)}
@@ -2830,12 +2832,16 @@ function proc(node,scope,out){
  out.appendChild(el);}
 function render(){
  const ae=document.activeElement,id=ae&&ae.id;let ss=null,se=null;try{if(ae&&'selectionStart' in ae){ss=ae.selectionStart;se=ae.selectionEnd;}}catch(e){}
- const y=window.scrollY;
+ const y=window.scrollY,rows=['.k7-types','.k7-brands'],xs=rows.map(q=>{const e=document.querySelector(q);return e?e.scrollLeft:0;});
  VALS=inst.renderVals();
  const frag=document.createDocumentFragment();
  TPL.content.childNodes.forEach(c=>proc(c,{},frag));
  const root=document.getElementById('root');root.replaceChildren(frag);
  const keepY=()=>window.scrollTo({top:y,behavior:'instant'});keepY();queueMicrotask(keepY);
+ /* ряды разделов и брендов остаются там, куда их пролистали; выбранная кнопка видна целиком */
+ rows.forEach((q,i)=>{const e=document.querySelector(q);if(!e||e.scrollWidth<=e.clientWidth)return;e.scrollTo({left:xs[i],behavior:'instant'});
+  const on=e.querySelector('.on');if(!on)return;const a=e.getBoundingClientRect(),b=on.getBoundingClientRect();
+  if(b.left<a.left||b.right>a.right)e.scrollTo({left:e.scrollLeft+b.left-a.left-(a.width-b.width)/2,behavior:'instant'});});
  if(id){const n=document.getElementById(id);if(n&&n.focus){n.focus();try{if(ss!=null&&n.setSelectionRange)n.setSelectionRange(ss,se);}catch(e){}}}
 }
 const inst=new Component({});
@@ -3704,11 +3710,14 @@ window.T59_LOGO_W={"Apple": "img/logo/w-apple.svg", "PlayStation": "img/logo/w-p
 
 </script>
 <script>
+/* Главный экран: пока только четыре iPhone 18 Pro, без смены картинок и без переключателя.
+   Чтобы вернуть случайный выбор с iPhone Duo, поставьте false. */
+window.T59_HERO_ONE=true;
+if(!window.T59_HERO_ONE){
 window.T59_D3P="img/hero/t59-d3p.webp";
 window.T59_DHP="img/hero/t59-dhp.webp";
 window.T59_DHD="img/hero/t59-dhd.webp";
-/* v20: главный экран — iPhone Duo (3D) или четыре iPhone 18 Pro.
-   Вариант выбирается случайно при каждом входе на страницу. */
+}
 (function(){
   /* ---------- учёт нажатий ----------
      Сайт ничего не записывает и не отправляет. Если появится Яндекс Метрика, счётчик (window.ym, window.T59_YM_ID)
@@ -3717,7 +3726,7 @@ window.T59_DHD="img/hero/t59-dhd.webp";
   window.T59_track = track;
 
   /* ---------- вариант на этот вход: случайный, в браузере ничего не хранится ---------- */
-  var MODES = window.T59_NO3D ? ['dph', 'dhd', 'p18'] : ['duo', 'dph', 'dhd', 'p18'], mode = MODES[Math.floor(Math.random() * MODES.length)];
+  var MODES = window.T59_HERO_ONE ? ['p18'] : window.T59_NO3D ? ['dph', 'dhd', 'p18'] : ['duo', 'dph', 'dhd', 'p18'], mode = MODES[Math.floor(Math.random() * MODES.length)];
 
   /* ---------- iPhone Duo ---------- */
   var el = document.createElement('div'); el.className = 'd3'; el.setAttribute('aria-label', 'Новинка: iPhone Duo');
@@ -3810,6 +3819,7 @@ window.T59_DHD="img/hero/t59-dhd.webp";
   var bg = document.createElement('div'); bg.className = 'hvb'; bg.setAttribute('aria-hidden', 'true');
   bg.innerHTML = '<i class="hvb-glow"></i><i class="hvb-core"></i><i class="hvb-ring r1"></i><i class="hvb-ring r2"></i><i class="hvb-ring r3"></i><i class="hvb-floor"></i><i class="hvb-pool"></i><i class="hvb-beam"></i>';
   function mount(){
+    if (window.T59_HERO_ONE) return;
     var slot = document.querySelector('.d3-slot'); if (slot && el.parentNode !== slot) slot.appendChild(el);
     var s2 = document.querySelector('.hsw-slot'); if (s2 && sw.parentNode !== s2){ s2.appendChild(sw); requestAnimationFrame(pill); }
     var s3 = document.querySelector('.dp-slot'); if (s3 && dp.parentNode !== s3) s3.appendChild(dp);
