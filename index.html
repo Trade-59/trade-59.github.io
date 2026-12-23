@@ -3220,7 +3220,7 @@ function itemMatch(i, q) {
 function cat7(self, s) {
   const type = s.kCat || 'all', brand = s.kBrand || 'all', q = (s.kQ || '').trim().toLowerCase(), sort = s.kSort || 'pop', lim = s.kLim || 8;
   const all = { id: 'all', label: 'Всё', ic: 'all' };
-  const kTypes = [all].concat(TYPES).map((t) => ({ ...t, n: t.id === 'all' ? ITEMS.length : ITEMS.filter((i) => i.cat === t.id).length,
+  const kTypes = [all].concat(TYPES).map((t) => ({ ...t, n: t.id === 'all' ? ITEMS.length : ITEMS.filter((i) => i.cat === t.id).length })).filter((t) => t.n > 0).map((t) => ({ ...t,
     cls: 'k7-t' + (t.id === type ? ' on' : ''), pick: () => self.setState({ kCat: t.id, kBrand: 'all', kLim: 8 }) }));
   const inType = ITEMS.filter((i) => type === 'all' || i.cat === type);
   const bk = (i) => (i.cat === 'dyson' && type !== 'dyson' ? 'Dyson' : i.brand);
