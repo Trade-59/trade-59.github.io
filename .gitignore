@@ -1,0 +1,23 @@
+# Сайт публикуется прямо из main, поэтому всё закоммиченное видно всем
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.sql
+*.sqlite
+*.db
+*.bak
+*.old
+*.orig
+*.swp
+*~
+*.log
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+.DS_Store
+node_modules/

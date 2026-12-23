@@ -1,0 +1,7 @@
+{
+  "name": "trade59-tests",
+  "private": true,
+  "type": "commonjs",
+  "scripts": { "test": "node --test security.test.js" },
+  "devDependencies": { "playwright-core": "^1.63.0" }
+}
