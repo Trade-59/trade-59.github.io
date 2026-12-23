@@ -157,10 +157,23 @@ dl{margin:0}dl div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16
 </div>
 </div>
 </main>
+<script src="data/site.js"></script>
+<script>
+/* телефоны, адрес, часы и ссылки берутся из data/site.js (их правит админка) */
+(function(){
+  var s = window.T59_SITE.shop, tel = function(n){ return n.replace(/^\+7(\d{3})(\d{3})(\d\d)(\d\d)$/, '+7 ($1) $2-$3-$4'); };
+  var MAP = [['+7 (909) 114-59-59', tel(s.tel)], ['+7 (342) 287-18-82', tel(s.tel2)], ['Пермь, ул. Революции, 22', s.city + ', ' + s.addr], ['ул. Революции, 22', s.addr], ['10:00–22:00', s.open + '–' + s.close],
+    ['https://wa.me/79091145959', s.wa], ['https://t.me/Trade59', s.tg], ['+79091145959', s.tel], ['+73422871882', s.tel2]];
+  function fix(t){ return MAP.reduce(function(a, m){ return a.split(m[0]).join(m[1]); }, t); }
+  var w = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT), n;
+  while ((n = w.nextNode())) { var v = fix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+  document.querySelectorAll('main a[href]').forEach(function(a){ var h = a.getAttribute('href'), v = fix(h); if (v !== h) a.setAttribute('href', v); });
+})();
+</script>
 <script>
 (function(){
-  var t = encodeURIComponent('Прошу прекратить обработку и удалить мои персональные данные. Номер, который я указывал(а) в заявке: \nСообщите, пожалуйста, о результате.');
-  document.getElementById('req').innerHTML = [['sms:+79091145959?&body=' + t, 'СМС'], ['https://t.me/Trade59?text=' + t, 'Telegram'], ['https://wa.me/79091145959?text=' + t, 'WhatsApp'], ['tel:+79091145959', 'Позвонить']]
+  var s = window.T59_SITE.shop, t = encodeURIComponent('Прошу прекратить обработку и удалить мои персональные данные. Номер, который я указывал(а) в заявке: \nСообщите, пожалуйста, о результате.');
+  document.getElementById('req').innerHTML = [['sms:' + s.tel + '?&body=' + t, 'СМС'], [s.tg + '?text=' + t, 'Telegram'], [s.wa + '?text=' + t, 'WhatsApp'], ['tel:' + s.tel, 'Позвонить']]
     .map(function(a){ return '<a href="' + a[0] + '"' + (/^http/.test(a[0]) ? ' target="_blank" rel="noopener"' : '') + '>' + a[1] + '</a>'; }).join('');
   document.getElementById('wipe').addEventListener('click', function(){
     var ok = true; try { localStorage.removeItem('t59-cart'); } catch(e){ ok = false; }
