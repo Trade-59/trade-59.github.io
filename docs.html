@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Условия и данные — Trade59</title>
-<link rel="stylesheet" href="privacy.css">
 <style>
 @font-face{font-family:"T59 Display";src:url(fonts/sofia-sans-extra-condensed-cyrillic.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"T59 Display";src:url(fonts/sofia-sans-extra-condensed-latin.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2122,U+2212}
@@ -90,7 +89,7 @@ dl{margin:0}dl div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16
 <li>Магазин: в сообщении, которое отправляете вы.</li>
 <li>Оператор связи, Telegram или WhatsApp: смотря что вы выбрали. У каждого сервиса свои правила.</li>
 <li>GitHub Pages, где размещён сайт: как любой хостинг, видит IP-адрес и сведения о браузере.</li>
-<li>Яндекс: только если вы разрешили карту или перешли по ссылке.</li>
+<li>Яндекс: когда на главной странице загружается карта или вы переходите по ссылке.</li>
 </ul>
 <h3>Реклама</h3>
 <p>Рассылок на сайте нет, на рекламу вас здесь не подписывают.</p>
@@ -110,13 +109,13 @@ dl{margin:0}dl div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16
 
 <section id="cookie">
 <h2>Cookie</h2>
-<p>Своих cookie у сайта нет. В памяти браузера он хранит две записи, они никуда не отправляются:</p>
-<div class="tb" tabindex="0" role="region" aria-label="Записи в памяти браузера"><table>
+<p>Своих cookie у сайта нет. В памяти браузера он хранит одну запись, она никуда не отправляется:</p>
+<div class="tb" tabindex="0" role="region" aria-label="Запись в памяти браузера"><table>
 <tr><th scope="col">Запись</th><th scope="col">Зачем</th><th scope="col">Срок</th></tr>
 <tr><td>t59-cart</td><td>Товары в корзине</td><td>Пока вы не очистите корзину или память браузера</td></tr>
-<tr><td>t59-consent</td><td>Ваш выбор о карте и его дата</td><td>Пока вы не измените выбор или не очистите память браузера</td></tr>
 </table></div>
-<h3>Карта Яндекса, только с вашего разрешения</h3>
+<h3>Карта Яндекса</h3>
+<p>В разделе «Контакты» на главной странице карта загружается сама, когда вы до неё долистываете. Яндекс при этом получает ваш IP-адрес и сведения о браузере и может сохранить свои cookie.</p>
 <p>Проверка 23 декабря 2026 года показала такие cookie домена yandex.ru. Яндекс может менять этот список. Для чего он их использует, описано в <a href="https://yandex.ru/legal/confidential/">его политике</a>.</p>
 <div class="tb" tabindex="0" role="region" aria-label="Cookie Яндекса"><table>
 <tr><th scope="col">Cookie</th><th scope="col">Срок</th></tr>
@@ -125,14 +124,13 @@ dl{margin:0}dl div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16
 <tr><td>bh</td><td>Около 13 месяцев</td></tr>
 <tr><td>_yasc</td><td>10 лет</td></tr>
 </table></div>
-<p>Если запретить карту после разрешения, сайт перестанет обращаться к Яндексу. Уже сохранённые cookie Яндекса удаляются в настройках браузера.</p>
-<div class="bt"><button type="button" data-ck-open>Настройки cookie</button></div>
+<p>Cookie Яндекса можно удалить или запретить в настройках браузера.</p>
 </section>
 
 <section id="delete">
 <h2>Удалить данные</h2>
 <h3>На этом устройстве</h3>
-<p>Кнопка удалит корзину и ваш выбор о карте.</p>
+<p>Кнопка удалит корзину.</p>
 <div class="bt"><button type="button" id="wipe">Очистить память сайта</button></div>
 <p id="wiped" role="status"></p>
 <h3>У магазина</h3>
@@ -155,15 +153,14 @@ dl{margin:0}dl div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16
 </div>
 </div>
 </main>
-<script src="privacy.js"></script>
 <script>
 (function(){
   var t = encodeURIComponent('Прошу прекратить обработку и удалить мои персональные данные. Номер, который я указывал(а) в заявке: \nСообщите, пожалуйста, о результате.');
   document.getElementById('req').innerHTML = [['sms:+79091145959?&body=' + t, 'СМС'], ['https://t.me/Trade59?text=' + t, 'Telegram'], ['https://wa.me/79091145959?text=' + t, 'WhatsApp'], ['tel:+79091145959', 'Позвонить']]
     .map(function(a){ return '<a href="' + a[0] + '"' + (/^http/.test(a[0]) ? ' target="_blank" rel="noopener"' : '') + '>' + a[1] + '</a>'; }).join('');
   document.getElementById('wipe').addEventListener('click', function(){
-    var ok = true; try { ['t59-cart', 't59-consent'].forEach(function(k){ localStorage.removeItem(k); }); } catch(e){ ok = false; }
-    document.getElementById('wiped').textContent = ok ? 'Готово: корзина и выбор о карте удалены.' : 'Браузер не дал очистить память. Удалите данные сайта в настройках браузера.';
+    var ok = true; try { localStorage.removeItem('t59-cart'); } catch(e){ ok = false; }
+    document.getElementById('wiped').textContent = ok ? 'Готово: корзина удалена.' : 'Браузер не дал очистить память. Удалите данные сайта в настройках браузера.';
   });
 })();
 </script>

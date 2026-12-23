@@ -27,7 +27,7 @@ before(async () => {
 after(async () => { if (browser) await browser.close(); if (server) server.close(); });
 
 /* mocks: { 'начало адреса': ответ }. Остальные внешние запросы обрываются и попадают в page.external */
-async function open(url, { cart, consent, mocks = {} } = {}) {
+async function open(url, { cart, mocks = {} } = {}) {
   const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 900 } });
   const page = await ctx.newPage(); page.problems = []; page.external = [];
   page.on('pageerror', (e) => page.problems.push(String(e)));
@@ -36,11 +36,10 @@ async function open(url, { cart, consent, mocks = {} } = {}) {
     const u = r.request().url(); page.external.push(u);
     const k = Object.keys(mocks).find((x) => u.startsWith(x)); return k ? r.fulfill(mocks[k]) : r.abort();
   });
-  await ctx.addInitScript(([c, s]) => {
+  await ctx.addInitScript((c) => {
     if (sessionStorage.seeded) return; sessionStorage.seeded = '1';
-    localStorage.setItem('t59-consent', JSON.stringify(s || { map: false }));
     if (c !== null) localStorage.setItem('t59-cart', c);
-  }, [cart === undefined ? null : typeof cart === 'string' ? cart : JSON.stringify(cart), consent]);
+  }, cart === undefined ? null : typeof cart === 'string' ? cart : JSON.stringify(cart));
   await page.goto(base + url); await page.waitForFunction(() => window.T59);
   return page;
 }
@@ -149,17 +148,15 @@ test('10. политика безопасности: чужой код и адр
   }
 });
 
-test('10. карта: без разрешения Яндекс не вызывается, с разрешением политика её пропускает', async () => {
-  const no = await open('/'); await no.evaluate(() => document.querySelector('.c5-map').scrollIntoView()); await no.waitForTimeout(500);
-  assert.deepEqual(no.external, []); await no.context().close();
+test('10. карта показывается сразу, политика безопасности её пропускает', async () => {
   /* имитация API карты: скрипт, eval, запрос тайла */
   const cors = { 'access-control-allow-origin': '*' };
   const api = `window.ymaps3={ready:Promise.resolve(),YMap:function(el){this.addChild=function(){};window.evalOk=eval('1+1')===2;fetch('https://core-renderer-tiles.maps.yandex.net/t').then(function(){window.tileOk=true})},YMapDefaultSchemeLayer:function(){},YMapDefaultFeaturesLayer:function(){},YMapMarker:function(){}}`;
-  const yes = await open('/', { consent: { map: true }, mocks: { 'https://api-maps.yandex.ru/v3/': { contentType: 'text/javascript', body: api }, 'https://core-renderer-tiles.maps.yandex.net/': { headers: cors, body: 'ok' } } });
+  const yes = await open('/', { mocks: { 'https://api-maps.yandex.ru/v3/': { contentType: 'text/javascript', body: api }, 'https://core-renderer-tiles.maps.yandex.net/': { headers: cors, body: 'ok' } } });
   await yes.evaluate(() => document.querySelector('.c5-map').scrollIntoView()); await yes.waitForSelector('.c5-map.c5-ok');
   await yes.waitForFunction(() => window.evalOk && window.tileOk); assert.deepEqual(yes.problems, []); await yes.context().close();
   /* API недоступен — вместо него открывается виджет в рамке */
-  const wid = await open('/', { consent: { map: true }, mocks: { 'https://yandex.ru/map-widget/': { contentType: 'text/html', body: 'карта' } } });
+  const wid = await open('/', { mocks: { 'https://yandex.ru/map-widget/': { contentType: 'text/html', body: 'карта' } } });
   await wid.evaluate(() => document.querySelector('.c5-map').scrollIntoView()); await wid.waitForSelector('.c5-map.c5-widget.c5-ok');
   assert.ok(!wid.problems.some((p) => /Content Security Policy/.test(p))); await wid.context().close();
 });
